@@ -220,6 +220,39 @@ void main() {
     expect((t.accountId, t.toAccountId), ('card', 'cash'));
   });
 
+  testWidgets('parts of a split can be added and removed', (tester) async {
+    await start(tester);
+    await tester.push('/transaction/new');
+    await tester.typeAmount('90');
+    await tester.tapText('Food');
+    await tester.tapText('Split');
+    final amounts = find.widgetWithText(TextField, 'Amount');
+    Future<void> choose(String category) async {
+      await tester.tapText('Choose');
+      await tester.tapText(category);
+    }
+
+    await tester.enterText(amounts.first, '50');
+    await choose('Home');
+    await tester.enterText(amounts.last, '30');
+    await tester.pumpAndSettle();
+    // A new part starts with what is left.
+    await tester.tapText('Add a part');
+    await choose('Gifts');
+    expect(find.text('The parts match the total.'), findsOneWidget);
+    await tester.tapOn(find.byTooltip('Remove this part').first);
+    expect(amounts, findsNWidgets(2));
+    expect(find.text('Left to divide: ₴50.00'), findsOneWidget);
+    await tester.enterText(amounts.first, '80');
+    await tester.pumpAndSettle();
+    await tester.tapText('Done');
+    await tester.tapText('Save');
+    expect((await saved(tester)).single.splits, [
+      (categoryId: 'home', minor: -8000),
+      (categoryId: 'gifts', minor: -1000),
+    ]);
+  });
+
   testWidgets('splits must add up, and follow a changed total', (tester) async {
     await start(tester);
     await tester.push('/transaction/new');
