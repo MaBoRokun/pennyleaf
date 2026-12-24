@@ -155,10 +155,7 @@ final class FilesRepository extends Repository {
       return const Err(BackupUnreadable());
     }
     final result = await write(() async {
-      await store.clear();
-      for (final type in RecordType.values) {
-        await _insert(records[type]!);
-      }
+      await store.replaceAll(records);
     });
     // The file was authentic but its records do not fit together.
     return switch (result) {

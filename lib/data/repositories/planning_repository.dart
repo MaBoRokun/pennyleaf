@@ -194,7 +194,7 @@ final class PlanningRepository extends Repository {
     final now = clock().millisecondsSinceEpoch;
     await transactions.saveAll([
       for (final o in due) o.rule.occurrence(o.date, createdAt: now),
-    ]);
+    ], generated: true);
     return due.length;
   });
 

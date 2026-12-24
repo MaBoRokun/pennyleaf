@@ -3,6 +3,7 @@ import '../../domain/calendar_date.dart';
 import '../../domain/currency.dart';
 import '../../domain/entities.dart';
 import '../../domain/money.dart';
+import '../records.dart';
 import 'csv_codec.dart';
 import 'csv_export.dart';
 
@@ -445,7 +446,9 @@ final class _Planner {
         ? _account(restoreCell(cells[6]), _currency(cells[8]))
         : null;
     final t = Transaction(
-      id: restoreCell(cells[0]).isEmpty ? _id() : restoreCell(cells[0]),
+      id: isValidRecordId(restoreCell(cells[0]))
+          ? restoreCell(cells[0])
+          : _id(),
       kind: kind,
       date:
           CalendarDate.tryParse(cells[1]) ??
@@ -473,7 +476,6 @@ final class _Planner {
       createdAt: context.now - _nextId++,
     );
     _validate(t);
-    if (t.id.length > 64) throw const _RowProblem(CsvProblem.textTooLong);
     _add(t);
   }
 }

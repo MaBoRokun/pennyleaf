@@ -4667,6 +4667,1767 @@ class DraftsCompanion extends UpdateCompanion<DraftRow> {
   }
 }
 
+class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OutboxTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _seqMeta = const VerificationMeta('seq');
+  @override
+  late final GeneratedColumn<int> seq = GeneratedColumn<int>(
+    'seq',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priorityMeta = const VerificationMeta(
+    'priority',
+  );
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+    'priority',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _generatedMeta = const VerificationMeta(
+    'generated',
+  );
+  @override
+  late final GeneratedColumn<bool> generated = GeneratedColumn<bool>(
+    'generated',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("generated" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _sentPayloadMeta = const VerificationMeta(
+    'sentPayload',
+  );
+  @override
+  late final GeneratedColumn<String> sentPayload = GeneratedColumn<String>(
+    'sent_payload',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _problemMeta = const VerificationMeta(
+    'problem',
+  );
+  @override
+  late final GeneratedColumn<String> problem = GeneratedColumn<String>(
+    'problem',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    seq,
+    operationId,
+    type,
+    recordId,
+    priority,
+    generated,
+    sentPayload,
+    problem,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'outbox';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OutboxRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('seq')) {
+      context.handle(
+        _seqMeta,
+        seq.isAcceptableOrUnknown(data['seq']!, _seqMeta),
+      );
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('priority')) {
+      context.handle(
+        _priorityMeta,
+        priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priorityMeta);
+    }
+    if (data.containsKey('generated')) {
+      context.handle(
+        _generatedMeta,
+        generated.isAcceptableOrUnknown(data['generated']!, _generatedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_generatedMeta);
+    }
+    if (data.containsKey('sent_payload')) {
+      context.handle(
+        _sentPayloadMeta,
+        sentPayload.isAcceptableOrUnknown(
+          data['sent_payload']!,
+          _sentPayloadMeta,
+        ),
+      );
+    }
+    if (data.containsKey('problem')) {
+      context.handle(
+        _problemMeta,
+        problem.isAcceptableOrUnknown(data['problem']!, _problemMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {seq};
+  @override
+  OutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OutboxRow(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      priority: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}priority'],
+      )!,
+      generated: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}generated'],
+      )!,
+      sentPayload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sent_payload'],
+      ),
+      problem: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}problem'],
+      ),
+    );
+  }
+
+  @override
+  $OutboxTable createAlias(String alias) {
+    return $OutboxTable(attachedDatabase, alias);
+  }
+}
+
+class OutboxRow extends DataClass implements Insertable<OutboxRow> {
+  final int seq;
+  final String operationId;
+  final String type;
+  final String recordId;
+
+  /// Position of the type, so that parents are sent before children.
+  final int priority;
+
+  /// Generated by the app and not by the user. It never replaces a version
+  /// that the server already has.
+  final bool generated;
+
+  /// The operation exactly as it was sent. A retry must repeat it unchanged,
+  /// or the server's stored answer would hide a newer edit.
+  final String? sentPayload;
+
+  /// Why the server refused it, for the sync screen.
+  final String? problem;
+  const OutboxRow({
+    required this.seq,
+    required this.operationId,
+    required this.type,
+    required this.recordId,
+    required this.priority,
+    required this.generated,
+    this.sentPayload,
+    this.problem,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['operation_id'] = Variable<String>(operationId);
+    map['type'] = Variable<String>(type);
+    map['record_id'] = Variable<String>(recordId);
+    map['priority'] = Variable<int>(priority);
+    map['generated'] = Variable<bool>(generated);
+    if (!nullToAbsent || sentPayload != null) {
+      map['sent_payload'] = Variable<String>(sentPayload);
+    }
+    if (!nullToAbsent || problem != null) {
+      map['problem'] = Variable<String>(problem);
+    }
+    return map;
+  }
+
+  OutboxCompanion toCompanion(bool nullToAbsent) {
+    return OutboxCompanion(
+      seq: Value(seq),
+      operationId: Value(operationId),
+      type: Value(type),
+      recordId: Value(recordId),
+      priority: Value(priority),
+      generated: Value(generated),
+      sentPayload: sentPayload == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentPayload),
+      problem: problem == null && nullToAbsent
+          ? const Value.absent()
+          : Value(problem),
+    );
+  }
+
+  factory OutboxRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OutboxRow(
+      seq: serializer.fromJson<int>(json['seq']),
+      operationId: serializer.fromJson<String>(json['operationId']),
+      type: serializer.fromJson<String>(json['type']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      priority: serializer.fromJson<int>(json['priority']),
+      generated: serializer.fromJson<bool>(json['generated']),
+      sentPayload: serializer.fromJson<String?>(json['sentPayload']),
+      problem: serializer.fromJson<String?>(json['problem']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'operationId': serializer.toJson<String>(operationId),
+      'type': serializer.toJson<String>(type),
+      'recordId': serializer.toJson<String>(recordId),
+      'priority': serializer.toJson<int>(priority),
+      'generated': serializer.toJson<bool>(generated),
+      'sentPayload': serializer.toJson<String?>(sentPayload),
+      'problem': serializer.toJson<String?>(problem),
+    };
+  }
+
+  OutboxRow copyWith({
+    int? seq,
+    String? operationId,
+    String? type,
+    String? recordId,
+    int? priority,
+    bool? generated,
+    Value<String?> sentPayload = const Value.absent(),
+    Value<String?> problem = const Value.absent(),
+  }) => OutboxRow(
+    seq: seq ?? this.seq,
+    operationId: operationId ?? this.operationId,
+    type: type ?? this.type,
+    recordId: recordId ?? this.recordId,
+    priority: priority ?? this.priority,
+    generated: generated ?? this.generated,
+    sentPayload: sentPayload.present ? sentPayload.value : this.sentPayload,
+    problem: problem.present ? problem.value : this.problem,
+  );
+  OutboxRow copyWithCompanion(OutboxCompanion data) {
+    return OutboxRow(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      type: data.type.present ? data.type.value : this.type,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      priority: data.priority.present ? data.priority.value : this.priority,
+      generated: data.generated.present ? data.generated.value : this.generated,
+      sentPayload: data.sentPayload.present
+          ? data.sentPayload.value
+          : this.sentPayload,
+      problem: data.problem.present ? data.problem.value : this.problem,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxRow(')
+          ..write('seq: $seq, ')
+          ..write('operationId: $operationId, ')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('priority: $priority, ')
+          ..write('generated: $generated, ')
+          ..write('sentPayload: $sentPayload, ')
+          ..write('problem: $problem')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    seq,
+    operationId,
+    type,
+    recordId,
+    priority,
+    generated,
+    sentPayload,
+    problem,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OutboxRow &&
+          other.seq == this.seq &&
+          other.operationId == this.operationId &&
+          other.type == this.type &&
+          other.recordId == this.recordId &&
+          other.priority == this.priority &&
+          other.generated == this.generated &&
+          other.sentPayload == this.sentPayload &&
+          other.problem == this.problem);
+}
+
+class OutboxCompanion extends UpdateCompanion<OutboxRow> {
+  final Value<int> seq;
+  final Value<String> operationId;
+  final Value<String> type;
+  final Value<String> recordId;
+  final Value<int> priority;
+  final Value<bool> generated;
+  final Value<String?> sentPayload;
+  final Value<String?> problem;
+  const OutboxCompanion({
+    this.seq = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.priority = const Value.absent(),
+    this.generated = const Value.absent(),
+    this.sentPayload = const Value.absent(),
+    this.problem = const Value.absent(),
+  });
+  OutboxCompanion.insert({
+    this.seq = const Value.absent(),
+    required String operationId,
+    required String type,
+    required String recordId,
+    required int priority,
+    required bool generated,
+    this.sentPayload = const Value.absent(),
+    this.problem = const Value.absent(),
+  }) : operationId = Value(operationId),
+       type = Value(type),
+       recordId = Value(recordId),
+       priority = Value(priority),
+       generated = Value(generated);
+  static Insertable<OutboxRow> custom({
+    Expression<int>? seq,
+    Expression<String>? operationId,
+    Expression<String>? type,
+    Expression<String>? recordId,
+    Expression<int>? priority,
+    Expression<bool>? generated,
+    Expression<String>? sentPayload,
+    Expression<String>? problem,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (operationId != null) 'operation_id': operationId,
+      if (type != null) 'type': type,
+      if (recordId != null) 'record_id': recordId,
+      if (priority != null) 'priority': priority,
+      if (generated != null) 'generated': generated,
+      if (sentPayload != null) 'sent_payload': sentPayload,
+      if (problem != null) 'problem': problem,
+    });
+  }
+
+  OutboxCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? operationId,
+    Value<String>? type,
+    Value<String>? recordId,
+    Value<int>? priority,
+    Value<bool>? generated,
+    Value<String?>? sentPayload,
+    Value<String?>? problem,
+  }) {
+    return OutboxCompanion(
+      seq: seq ?? this.seq,
+      operationId: operationId ?? this.operationId,
+      type: type ?? this.type,
+      recordId: recordId ?? this.recordId,
+      priority: priority ?? this.priority,
+      generated: generated ?? this.generated,
+      sentPayload: sentPayload ?? this.sentPayload,
+      problem: problem ?? this.problem,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    if (generated.present) {
+      map['generated'] = Variable<bool>(generated.value);
+    }
+    if (sentPayload.present) {
+      map['sent_payload'] = Variable<String>(sentPayload.value);
+    }
+    if (problem.present) {
+      map['problem'] = Variable<String>(problem.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxCompanion(')
+          ..write('seq: $seq, ')
+          ..write('operationId: $operationId, ')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('priority: $priority, ')
+          ..write('generated: $generated, ')
+          ..write('sentPayload: $sentPayload, ')
+          ..write('problem: $problem')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncRevisionsTable extends SyncRevisions
+    with TableInfo<$SyncRevisionsTable, RevisionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncRevisionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta(
+    'revision',
+  );
+  @override
+  late final GeneratedColumn<int> revision = GeneratedColumn<int>(
+    'revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [type, recordId, revision];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_revisions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RevisionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {type, recordId};
+  @override
+  RevisionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RevisionRow(
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      revision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}revision'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncRevisionsTable createAlias(String alias) {
+    return $SyncRevisionsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get withoutRowId => true;
+}
+
+class RevisionRow extends DataClass implements Insertable<RevisionRow> {
+  final String type;
+  final String recordId;
+  final int revision;
+  const RevisionRow({
+    required this.type,
+    required this.recordId,
+    required this.revision,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['type'] = Variable<String>(type);
+    map['record_id'] = Variable<String>(recordId);
+    map['revision'] = Variable<int>(revision);
+    return map;
+  }
+
+  SyncRevisionsCompanion toCompanion(bool nullToAbsent) {
+    return SyncRevisionsCompanion(
+      type: Value(type),
+      recordId: Value(recordId),
+      revision: Value(revision),
+    );
+  }
+
+  factory RevisionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RevisionRow(
+      type: serializer.fromJson<String>(json['type']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      revision: serializer.fromJson<int>(json['revision']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'type': serializer.toJson<String>(type),
+      'recordId': serializer.toJson<String>(recordId),
+      'revision': serializer.toJson<int>(revision),
+    };
+  }
+
+  RevisionRow copyWith({String? type, String? recordId, int? revision}) =>
+      RevisionRow(
+        type: type ?? this.type,
+        recordId: recordId ?? this.recordId,
+        revision: revision ?? this.revision,
+      );
+  RevisionRow copyWithCompanion(SyncRevisionsCompanion data) {
+    return RevisionRow(
+      type: data.type.present ? data.type.value : this.type,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      revision: data.revision.present ? data.revision.value : this.revision,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RevisionRow(')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('revision: $revision')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(type, recordId, revision);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RevisionRow &&
+          other.type == this.type &&
+          other.recordId == this.recordId &&
+          other.revision == this.revision);
+}
+
+class SyncRevisionsCompanion extends UpdateCompanion<RevisionRow> {
+  final Value<String> type;
+  final Value<String> recordId;
+  final Value<int> revision;
+  const SyncRevisionsCompanion({
+    this.type = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.revision = const Value.absent(),
+  });
+  SyncRevisionsCompanion.insert({
+    required String type,
+    required String recordId,
+    required int revision,
+  }) : type = Value(type),
+       recordId = Value(recordId),
+       revision = Value(revision);
+  static Insertable<RevisionRow> custom({
+    Expression<String>? type,
+    Expression<String>? recordId,
+    Expression<int>? revision,
+  }) {
+    return RawValuesInsertable({
+      if (type != null) 'type': type,
+      if (recordId != null) 'record_id': recordId,
+      if (revision != null) 'revision': revision,
+    });
+  }
+
+  SyncRevisionsCompanion copyWith({
+    Value<String>? type,
+    Value<String>? recordId,
+    Value<int>? revision,
+  }) {
+    return SyncRevisionsCompanion(
+      type: type ?? this.type,
+      recordId: recordId ?? this.recordId,
+      revision: revision ?? this.revision,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<int>(revision.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncRevisionsCompanion(')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('revision: $revision')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncDeferredTable extends SyncDeferred
+    with TableInfo<$SyncDeferredTable, DeferredRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncDeferredTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta(
+    'revision',
+  );
+  @override
+  late final GeneratedColumn<int> revision = GeneratedColumn<int>(
+    'revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    type,
+    recordId,
+    revision,
+    deleted,
+    data,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_deferred';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DeferredRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedMeta);
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {type, recordId};
+  @override
+  DeferredRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeferredRow(
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      revision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}revision'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncDeferredTable createAlias(String alias) {
+    return $SyncDeferredTable(attachedDatabase, alias);
+  }
+}
+
+class DeferredRow extends DataClass implements Insertable<DeferredRow> {
+  final String type;
+  final String recordId;
+  final int revision;
+  final bool deleted;
+  final String data;
+  const DeferredRow({
+    required this.type,
+    required this.recordId,
+    required this.revision,
+    required this.deleted,
+    required this.data,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['type'] = Variable<String>(type);
+    map['record_id'] = Variable<String>(recordId);
+    map['revision'] = Variable<int>(revision);
+    map['deleted'] = Variable<bool>(deleted);
+    map['data'] = Variable<String>(data);
+    return map;
+  }
+
+  SyncDeferredCompanion toCompanion(bool nullToAbsent) {
+    return SyncDeferredCompanion(
+      type: Value(type),
+      recordId: Value(recordId),
+      revision: Value(revision),
+      deleted: Value(deleted),
+      data: Value(data),
+    );
+  }
+
+  factory DeferredRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeferredRow(
+      type: serializer.fromJson<String>(json['type']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      revision: serializer.fromJson<int>(json['revision']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      data: serializer.fromJson<String>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'type': serializer.toJson<String>(type),
+      'recordId': serializer.toJson<String>(recordId),
+      'revision': serializer.toJson<int>(revision),
+      'deleted': serializer.toJson<bool>(deleted),
+      'data': serializer.toJson<String>(data),
+    };
+  }
+
+  DeferredRow copyWith({
+    String? type,
+    String? recordId,
+    int? revision,
+    bool? deleted,
+    String? data,
+  }) => DeferredRow(
+    type: type ?? this.type,
+    recordId: recordId ?? this.recordId,
+    revision: revision ?? this.revision,
+    deleted: deleted ?? this.deleted,
+    data: data ?? this.data,
+  );
+  DeferredRow copyWithCompanion(SyncDeferredCompanion data) {
+    return DeferredRow(
+      type: data.type.present ? data.type.value : this.type,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      revision: data.revision.present ? data.revision.value : this.revision,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeferredRow(')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('revision: $revision, ')
+          ..write('deleted: $deleted, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(type, recordId, revision, deleted, data);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeferredRow &&
+          other.type == this.type &&
+          other.recordId == this.recordId &&
+          other.revision == this.revision &&
+          other.deleted == this.deleted &&
+          other.data == this.data);
+}
+
+class SyncDeferredCompanion extends UpdateCompanion<DeferredRow> {
+  final Value<String> type;
+  final Value<String> recordId;
+  final Value<int> revision;
+  final Value<bool> deleted;
+  final Value<String> data;
+  final Value<int> rowid;
+  const SyncDeferredCompanion({
+    this.type = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.revision = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.data = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncDeferredCompanion.insert({
+    required String type,
+    required String recordId,
+    required int revision,
+    required bool deleted,
+    required String data,
+    this.rowid = const Value.absent(),
+  }) : type = Value(type),
+       recordId = Value(recordId),
+       revision = Value(revision),
+       deleted = Value(deleted),
+       data = Value(data);
+  static Insertable<DeferredRow> custom({
+    Expression<String>? type,
+    Expression<String>? recordId,
+    Expression<int>? revision,
+    Expression<bool>? deleted,
+    Expression<String>? data,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (type != null) 'type': type,
+      if (recordId != null) 'record_id': recordId,
+      if (revision != null) 'revision': revision,
+      if (deleted != null) 'deleted': deleted,
+      if (data != null) 'data': data,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncDeferredCompanion copyWith({
+    Value<String>? type,
+    Value<String>? recordId,
+    Value<int>? revision,
+    Value<bool>? deleted,
+    Value<String>? data,
+    Value<int>? rowid,
+  }) {
+    return SyncDeferredCompanion(
+      type: type ?? this.type,
+      recordId: recordId ?? this.recordId,
+      revision: revision ?? this.revision,
+      deleted: deleted ?? this.deleted,
+      data: data ?? this.data,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<int>(revision.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncDeferredCompanion(')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('revision: $revision, ')
+          ..write('deleted: $deleted, ')
+          ..write('data: $data, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ConflictsTable extends Conflicts
+    with TableInfo<$ConflictsTable, ConflictRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _byDeletionMeta = const VerificationMeta(
+    'byDeletion',
+  );
+  @override
+  late final GeneratedColumn<bool> byDeletion = GeneratedColumn<bool>(
+    'by_deletion',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("by_deletion" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    type,
+    recordId,
+    data,
+    byDeletion,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'conflicts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ConflictRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataMeta);
+    }
+    if (data.containsKey('by_deletion')) {
+      context.handle(
+        _byDeletionMeta,
+        byDeletion.isAcceptableOrUnknown(data['by_deletion']!, _byDeletionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_byDeletionMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ConflictRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ConflictRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      )!,
+      byDeletion: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}by_deletion'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ConflictsTable createAlias(String alias) {
+    return $ConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class ConflictRow extends DataClass implements Insertable<ConflictRow> {
+  final int id;
+  final String type;
+  final String recordId;
+  final String data;
+
+  /// Whether a deletion won, and not another edit.
+  final bool byDeletion;
+  final int createdAt;
+  const ConflictRow({
+    required this.id,
+    required this.type,
+    required this.recordId,
+    required this.data,
+    required this.byDeletion,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['type'] = Variable<String>(type);
+    map['record_id'] = Variable<String>(recordId);
+    map['data'] = Variable<String>(data);
+    map['by_deletion'] = Variable<bool>(byDeletion);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  ConflictsCompanion toCompanion(bool nullToAbsent) {
+    return ConflictsCompanion(
+      id: Value(id),
+      type: Value(type),
+      recordId: Value(recordId),
+      data: Value(data),
+      byDeletion: Value(byDeletion),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ConflictRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ConflictRow(
+      id: serializer.fromJson<int>(json['id']),
+      type: serializer.fromJson<String>(json['type']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      data: serializer.fromJson<String>(json['data']),
+      byDeletion: serializer.fromJson<bool>(json['byDeletion']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'type': serializer.toJson<String>(type),
+      'recordId': serializer.toJson<String>(recordId),
+      'data': serializer.toJson<String>(data),
+      'byDeletion': serializer.toJson<bool>(byDeletion),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  ConflictRow copyWith({
+    int? id,
+    String? type,
+    String? recordId,
+    String? data,
+    bool? byDeletion,
+    int? createdAt,
+  }) => ConflictRow(
+    id: id ?? this.id,
+    type: type ?? this.type,
+    recordId: recordId ?? this.recordId,
+    data: data ?? this.data,
+    byDeletion: byDeletion ?? this.byDeletion,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ConflictRow copyWithCompanion(ConflictsCompanion data) {
+    return ConflictRow(
+      id: data.id.present ? data.id.value : this.id,
+      type: data.type.present ? data.type.value : this.type,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      data: data.data.present ? data.data.value : this.data,
+      byDeletion: data.byDeletion.present
+          ? data.byDeletion.value
+          : this.byDeletion,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConflictRow(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('data: $data, ')
+          ..write('byDeletion: $byDeletion, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, type, recordId, data, byDeletion, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ConflictRow &&
+          other.id == this.id &&
+          other.type == this.type &&
+          other.recordId == this.recordId &&
+          other.data == this.data &&
+          other.byDeletion == this.byDeletion &&
+          other.createdAt == this.createdAt);
+}
+
+class ConflictsCompanion extends UpdateCompanion<ConflictRow> {
+  final Value<int> id;
+  final Value<String> type;
+  final Value<String> recordId;
+  final Value<String> data;
+  final Value<bool> byDeletion;
+  final Value<int> createdAt;
+  const ConflictsCompanion({
+    this.id = const Value.absent(),
+    this.type = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.data = const Value.absent(),
+    this.byDeletion = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  ConflictsCompanion.insert({
+    this.id = const Value.absent(),
+    required String type,
+    required String recordId,
+    required String data,
+    required bool byDeletion,
+    required int createdAt,
+  }) : type = Value(type),
+       recordId = Value(recordId),
+       data = Value(data),
+       byDeletion = Value(byDeletion),
+       createdAt = Value(createdAt);
+  static Insertable<ConflictRow> custom({
+    Expression<int>? id,
+    Expression<String>? type,
+    Expression<String>? recordId,
+    Expression<String>? data,
+    Expression<bool>? byDeletion,
+    Expression<int>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (recordId != null) 'record_id': recordId,
+      if (data != null) 'data': data,
+      if (byDeletion != null) 'by_deletion': byDeletion,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  ConflictsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? type,
+    Value<String>? recordId,
+    Value<String>? data,
+    Value<bool>? byDeletion,
+    Value<int>? createdAt,
+  }) {
+    return ConflictsCompanion(
+      id: id ?? this.id,
+      type: type ?? this.type,
+      recordId: recordId ?? this.recordId,
+      data: data ?? this.data,
+      byDeletion: byDeletion ?? this.byDeletion,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (byDeletion.present) {
+      map['by_deletion'] = Variable<bool>(byDeletion.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('recordId: $recordId, ')
+          ..write('data: $data, ')
+          ..write('byDeletion: $byDeletion, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncValuesTable extends SyncValues
+    with TableInfo<$SyncValuesTable, SyncValueRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncValuesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<int> value = GeneratedColumn<int>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_values';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncValueRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  SyncValueRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncValueRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncValuesTable createAlias(String alias) {
+    return $SyncValuesTable(attachedDatabase, alias);
+  }
+}
+
+class SyncValueRow extends DataClass implements Insertable<SyncValueRow> {
+  final String key;
+  final int value;
+  const SyncValueRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<int>(value);
+    return map;
+  }
+
+  SyncValuesCompanion toCompanion(bool nullToAbsent) {
+    return SyncValuesCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory SyncValueRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncValueRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<int>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<int>(value),
+    };
+  }
+
+  SyncValueRow copyWith({String? key, int? value}) =>
+      SyncValueRow(key: key ?? this.key, value: value ?? this.value);
+  SyncValueRow copyWithCompanion(SyncValuesCompanion data) {
+    return SyncValueRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncValueRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncValueRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class SyncValuesCompanion extends UpdateCompanion<SyncValueRow> {
+  final Value<String> key;
+  final Value<int> value;
+  final Value<int> rowid;
+  const SyncValuesCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncValuesCompanion.insert({
+    required String key,
+    required int value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<SyncValueRow> custom({
+    Expression<String>? key,
+    Expression<int>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncValuesCompanion copyWith({
+    Value<String>? key,
+    Value<int>? value,
+    Value<int>? rowid,
+  }) {
+    return SyncValuesCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<int>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncValuesCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4684,6 +6445,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ExchangeRatesTable exchangeRates = $ExchangeRatesTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   late final $DraftsTable drafts = $DraftsTable(this);
+  late final $OutboxTable outbox = $OutboxTable(this);
+  late final $SyncRevisionsTable syncRevisions = $SyncRevisionsTable(this);
+  late final $SyncDeferredTable syncDeferred = $SyncDeferredTable(this);
+  late final $ConflictsTable conflicts = $ConflictsTable(this);
+  late final $SyncValuesTable syncValues = $SyncValuesTable(this);
   late final Index categoriesParent = Index(
     'categories_parent',
     'CREATE INDEX categories_parent ON categories (parent_id)',
@@ -4712,6 +6478,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'tags_tag',
     'CREATE INDEX tags_tag ON transaction_tags (tag)',
   );
+  late final Index outboxRecord = Index(
+    'outbox_record',
+    'CREATE INDEX outbox_record ON outbox (type, record_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4728,6 +6498,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     exchangeRates,
     settings,
     drafts,
+    outbox,
+    syncRevisions,
+    syncDeferred,
+    conflicts,
+    syncValues,
     categoriesParent,
     transactionsByDate,
     transactionsByAccount,
@@ -4735,6 +6510,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactionsRule,
     splitsCategory,
     tagsTag,
+    outboxRecord,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -8755,6 +10531,1003 @@ typedef $$DraftsTableProcessedTableManager =
       DraftRow,
       PrefetchHooks Function()
     >;
+typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
+  Value<int> seq,
+  required String operationId,
+  required String type,
+  required String recordId,
+  required int priority,
+  required bool generated,
+  Value<String?> sentPayload,
+  Value<String?> problem,
+});
+typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
+  Value<int> seq,
+  Value<String> operationId,
+  Value<String> type,
+  Value<String> recordId,
+  Value<int> priority,
+  Value<bool> generated,
+  Value<String?> sentPayload,
+  Value<String?> problem,
+});
+
+class $$OutboxTableFilterComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get generated => $composableBuilder(
+    column: $table.generated,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get problem => $composableBuilder(
+    column: $table.problem,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$OutboxTableOrderingComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get seq => $composableBuilder(
+    column: $table.seq,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get generated => $composableBuilder(
+    column: $table.generated,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get problem => $composableBuilder(
+    column: $table.problem,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$OutboxTableAnnotationComposer
+    extends Composer<_$AppDatabase, $OutboxTable> {
+  $$OutboxTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get seq =>
+      $composableBuilder(column: $table.seq, builder: (column) => column);
+
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+
+  GeneratedColumn<bool> get generated =>
+      $composableBuilder(column: $table.generated, builder: (column) => column);
+
+  GeneratedColumn<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get problem =>
+      $composableBuilder(column: $table.problem, builder: (column) => column);
+}
+
+class $$OutboxTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OutboxTable,
+          OutboxRow,
+          $$OutboxTableFilterComposer,
+          $$OutboxTableOrderingComposer,
+          $$OutboxTableAnnotationComposer,
+          $$OutboxTableCreateCompanionBuilder,
+          $$OutboxTableUpdateCompanionBuilder,
+          (OutboxRow, BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow>),
+          OutboxRow,
+          PrefetchHooks Function()
+        > {
+  $$OutboxTableTableManager(_$AppDatabase db, $OutboxTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$OutboxTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OutboxTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$OutboxTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                Value<String> operationId = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int> priority = const Value.absent(),
+                Value<bool> generated = const Value.absent(),
+                Value<String?> sentPayload = const Value.absent(),
+                Value<String?> problem = const Value.absent(),
+              }) => OutboxCompanion(
+                seq: seq,
+                operationId: operationId,
+                type: type,
+                recordId: recordId,
+                priority: priority,
+                generated: generated,
+                sentPayload: sentPayload,
+                problem: problem,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> seq = const Value.absent(),
+                required String operationId,
+                required String type,
+                required String recordId,
+                required int priority,
+                required bool generated,
+                Value<String?> sentPayload = const Value.absent(),
+                Value<String?> problem = const Value.absent(),
+              }) => OutboxCompanion.insert(
+                seq: seq,
+                operationId: operationId,
+                type: type,
+                recordId: recordId,
+                priority: priority,
+                generated: generated,
+                sentPayload: sentPayload,
+                problem: problem,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$OutboxTable, OutboxRow>(table),
+                  BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OutboxTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OutboxTable,
+      OutboxRow,
+      $$OutboxTableFilterComposer,
+      $$OutboxTableOrderingComposer,
+      $$OutboxTableAnnotationComposer,
+      $$OutboxTableCreateCompanionBuilder,
+      $$OutboxTableUpdateCompanionBuilder,
+      (OutboxRow, BaseReferences<_$AppDatabase, $OutboxTable, OutboxRow>),
+      OutboxRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncRevisionsTableCreateCompanionBuilder =
+    SyncRevisionsCompanion Function({
+      required String type,
+      required String recordId,
+      required int revision,
+    });
+typedef $$SyncRevisionsTableUpdateCompanionBuilder =
+    SyncRevisionsCompanion Function({
+      Value<String> type,
+      Value<String> recordId,
+      Value<int> revision,
+    });
+
+class $$SyncRevisionsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncRevisionsTable> {
+  $$SyncRevisionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncRevisionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncRevisionsTable> {
+  $$SyncRevisionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncRevisionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncRevisionsTable> {
+  $$SyncRevisionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+}
+
+class $$SyncRevisionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncRevisionsTable,
+          RevisionRow,
+          $$SyncRevisionsTableFilterComposer,
+          $$SyncRevisionsTableOrderingComposer,
+          $$SyncRevisionsTableAnnotationComposer,
+          $$SyncRevisionsTableCreateCompanionBuilder,
+          $$SyncRevisionsTableUpdateCompanionBuilder,
+          (
+            RevisionRow,
+            BaseReferences<_$AppDatabase, $SyncRevisionsTable, RevisionRow>,
+          ),
+          RevisionRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncRevisionsTableTableManager(_$AppDatabase db, $SyncRevisionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncRevisionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncRevisionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncRevisionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> type = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int> revision = const Value.absent(),
+              }) => SyncRevisionsCompanion(
+                type: type,
+                recordId: recordId,
+                revision: revision,
+              ),
+          createCompanionCallback:
+              ({
+                required String type,
+                required String recordId,
+                required int revision,
+              }) => SyncRevisionsCompanion.insert(
+                type: type,
+                recordId: recordId,
+                revision: revision,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncRevisionsTable, RevisionRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncRevisionsTable,
+                    RevisionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncRevisionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncRevisionsTable,
+      RevisionRow,
+      $$SyncRevisionsTableFilterComposer,
+      $$SyncRevisionsTableOrderingComposer,
+      $$SyncRevisionsTableAnnotationComposer,
+      $$SyncRevisionsTableCreateCompanionBuilder,
+      $$SyncRevisionsTableUpdateCompanionBuilder,
+      (
+        RevisionRow,
+        BaseReferences<_$AppDatabase, $SyncRevisionsTable, RevisionRow>,
+      ),
+      RevisionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncDeferredTableCreateCompanionBuilder =
+    SyncDeferredCompanion Function({
+      required String type,
+      required String recordId,
+      required int revision,
+      required bool deleted,
+      required String data,
+      Value<int> rowid,
+    });
+typedef $$SyncDeferredTableUpdateCompanionBuilder =
+    SyncDeferredCompanion Function({
+      Value<String> type,
+      Value<String> recordId,
+      Value<int> revision,
+      Value<bool> deleted,
+      Value<String> data,
+      Value<int> rowid,
+    });
+
+class $$SyncDeferredTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncDeferredTable> {
+  $$SyncDeferredTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncDeferredTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncDeferredTable> {
+  $$SyncDeferredTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncDeferredTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncDeferredTable> {
+  $$SyncDeferredTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+}
+
+class $$SyncDeferredTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncDeferredTable,
+          DeferredRow,
+          $$SyncDeferredTableFilterComposer,
+          $$SyncDeferredTableOrderingComposer,
+          $$SyncDeferredTableAnnotationComposer,
+          $$SyncDeferredTableCreateCompanionBuilder,
+          $$SyncDeferredTableUpdateCompanionBuilder,
+          (
+            DeferredRow,
+            BaseReferences<_$AppDatabase, $SyncDeferredTable, DeferredRow>,
+          ),
+          DeferredRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncDeferredTableTableManager(_$AppDatabase db, $SyncDeferredTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncDeferredTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncDeferredTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncDeferredTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> type = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int> revision = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredCompanion(
+                type: type,
+                recordId: recordId,
+                revision: revision,
+                deleted: deleted,
+                data: data,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String type,
+                required String recordId,
+                required int revision,
+                required bool deleted,
+                required String data,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredCompanion.insert(
+                type: type,
+                recordId: recordId,
+                revision: revision,
+                deleted: deleted,
+                data: data,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncDeferredTable, DeferredRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncDeferredTable,
+                    DeferredRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncDeferredTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncDeferredTable,
+      DeferredRow,
+      $$SyncDeferredTableFilterComposer,
+      $$SyncDeferredTableOrderingComposer,
+      $$SyncDeferredTableAnnotationComposer,
+      $$SyncDeferredTableCreateCompanionBuilder,
+      $$SyncDeferredTableUpdateCompanionBuilder,
+      (
+        DeferredRow,
+        BaseReferences<_$AppDatabase, $SyncDeferredTable, DeferredRow>,
+      ),
+      DeferredRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ConflictsTableCreateCompanionBuilder = ConflictsCompanion Function({
+  Value<int> id,
+  required String type,
+  required String recordId,
+  required String data,
+  required bool byDeletion,
+  required int createdAt,
+});
+typedef $$ConflictsTableUpdateCompanionBuilder = ConflictsCompanion Function({
+  Value<int> id,
+  Value<String> type,
+  Value<String> recordId,
+  Value<String> data,
+  Value<bool> byDeletion,
+  Value<int> createdAt,
+});
+
+class $$ConflictsTableFilterComposer
+    extends Composer<_$AppDatabase, $ConflictsTable> {
+  $$ConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get byDeletion => $composableBuilder(
+    column: $table.byDeletion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ConflictsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ConflictsTable> {
+  $$ConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get byDeletion => $composableBuilder(
+    column: $table.byDeletion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ConflictsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ConflictsTable> {
+  $$ConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+
+  GeneratedColumn<bool> get byDeletion => $composableBuilder(
+    column: $table.byDeletion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$ConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ConflictsTable,
+          ConflictRow,
+          $$ConflictsTableFilterComposer,
+          $$ConflictsTableOrderingComposer,
+          $$ConflictsTableAnnotationComposer,
+          $$ConflictsTableCreateCompanionBuilder,
+          $$ConflictsTableUpdateCompanionBuilder,
+          (
+            ConflictRow,
+            BaseReferences<_$AppDatabase, $ConflictsTable, ConflictRow>,
+          ),
+          ConflictRow,
+          PrefetchHooks Function()
+        > {
+  $$ConflictsTableTableManager(_$AppDatabase db, $ConflictsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<bool> byDeletion = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+              }) => ConflictsCompanion(
+                id: id,
+                type: type,
+                recordId: recordId,
+                data: data,
+                byDeletion: byDeletion,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String type,
+                required String recordId,
+                required String data,
+                required bool byDeletion,
+                required int createdAt,
+              }) => ConflictsCompanion.insert(
+                id: id,
+                type: type,
+                recordId: recordId,
+                data: data,
+                byDeletion: byDeletion,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ConflictsTable, ConflictRow>(table),
+                  BaseReferences<_$AppDatabase, $ConflictsTable, ConflictRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ConflictsTable,
+      ConflictRow,
+      $$ConflictsTableFilterComposer,
+      $$ConflictsTableOrderingComposer,
+      $$ConflictsTableAnnotationComposer,
+      $$ConflictsTableCreateCompanionBuilder,
+      $$ConflictsTableUpdateCompanionBuilder,
+      (
+        ConflictRow,
+        BaseReferences<_$AppDatabase, $ConflictsTable, ConflictRow>,
+      ),
+      ConflictRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncValuesTableCreateCompanionBuilder = SyncValuesCompanion Function({
+  required String key,
+  required int value,
+  Value<int> rowid,
+});
+typedef $$SyncValuesTableUpdateCompanionBuilder = SyncValuesCompanion Function({
+  Value<String> key,
+  Value<int> value,
+  Value<int> rowid,
+});
+
+class $$SyncValuesTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncValuesTable> {
+  $$SyncValuesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncValuesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncValuesTable> {
+  $$SyncValuesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncValuesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncValuesTable> {
+  $$SyncValuesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<int> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$SyncValuesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncValuesTable,
+          SyncValueRow,
+          $$SyncValuesTableFilterComposer,
+          $$SyncValuesTableOrderingComposer,
+          $$SyncValuesTableAnnotationComposer,
+          $$SyncValuesTableCreateCompanionBuilder,
+          $$SyncValuesTableUpdateCompanionBuilder,
+          (
+            SyncValueRow,
+            BaseReferences<_$AppDatabase, $SyncValuesTable, SyncValueRow>,
+          ),
+          SyncValueRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncValuesTableTableManager(_$AppDatabase db, $SyncValuesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncValuesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncValuesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncValuesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<int> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => SyncValuesCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required int value,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncValuesCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncValuesTable, SyncValueRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncValuesTable, SyncValueRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncValuesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncValuesTable,
+      SyncValueRow,
+      $$SyncValuesTableFilterComposer,
+      $$SyncValuesTableOrderingComposer,
+      $$SyncValuesTableAnnotationComposer,
+      $$SyncValuesTableCreateCompanionBuilder,
+      $$SyncValuesTableUpdateCompanionBuilder,
+      (
+        SyncValueRow,
+        BaseReferences<_$AppDatabase, $SyncValuesTable, SyncValueRow>,
+      ),
+      SyncValueRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8781,4 +11554,14 @@ class $AppDatabaseManager {
       $$SettingsTableTableManager(_db, _db.settings);
   $$DraftsTableTableManager get drafts =>
       $$DraftsTableTableManager(_db, _db.drafts);
+  $$OutboxTableTableManager get outbox =>
+      $$OutboxTableTableManager(_db, _db.outbox);
+  $$SyncRevisionsTableTableManager get syncRevisions =>
+      $$SyncRevisionsTableTableManager(_db, _db.syncRevisions);
+  $$SyncDeferredTableTableManager get syncDeferred =>
+      $$SyncDeferredTableTableManager(_db, _db.syncDeferred);
+  $$ConflictsTableTableManager get conflicts =>
+      $$ConflictsTableTableManager(_db, _db.conflicts);
+  $$SyncValuesTableTableManager get syncValues =>
+      $$SyncValuesTableTableManager(_db, _db.syncValues);
 }

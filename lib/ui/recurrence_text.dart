@@ -1,10 +1,18 @@
 import '../domain/recurrence.dart';
 import '../l10n/l10n.dart';
 
-/// `Every 2 weeks`, in the right plural form.
-String scheduleText(AppLocalizations l10n, Schedule s) => switch (s.frequency) {
-  Frequency.daily => l10n.everyDays(s.interval),
-  Frequency.weekly => l10n.everyWeeks(s.interval),
-  Frequency.monthly => l10n.everyMonths(s.interval),
-  Frequency.yearly => l10n.everyYears(s.interval),
-};
+/// `Monthly` or `Every 2 months`, in the right plural form.
+///
+/// An interval of one has its own words: in Ukrainian the plural form "one"
+/// also covers 21 and 31, so it cannot say "every month".
+String scheduleText(AppLocalizations l10n, Schedule s) =>
+    switch ((s.frequency, s.interval)) {
+      (Frequency.daily, 1) => l10n.daily,
+      (Frequency.weekly, 1) => l10n.weekly,
+      (Frequency.monthly, 1) => l10n.monthly,
+      (Frequency.yearly, 1) => l10n.yearly,
+      (Frequency.daily, final n) => l10n.everyDays(n),
+      (Frequency.weekly, final n) => l10n.everyWeeks(n),
+      (Frequency.monthly, final n) => l10n.everyMonths(n),
+      (Frequency.yearly, final n) => l10n.everyYears(n),
+    };

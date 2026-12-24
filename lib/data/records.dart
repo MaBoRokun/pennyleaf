@@ -42,6 +42,10 @@ enum RecordType {
 
 typedef Json = Map<String, Object?>;
 
+/// The server checks IDs with the same pattern.
+bool isValidRecordId(String id) =>
+    RegExp(r'^[A-Za-z0-9_-]{1,64}$').hasMatch(id);
+
 String recordId(Object value) => switch (value) {
   Setting(:final key) => key,
   Account(:final id) ||
@@ -122,6 +126,7 @@ Json recordToJson(Object value) => switch (value) {
 /// Reads the wire form. Throws [FormatException] for anything malformed, so
 /// callers handle one error type for damaged or hostile input.
 Object recordFromJson(RecordType type, String id, Json json) {
+  if (!isValidRecordId(id)) throw FormatException('Bad ID in ${type.name}');
   try {
     return _fromJson(type, id, json);
   } on TypeError {
@@ -217,14 +222,66 @@ typedef StoredRecord = ({Object value, bool deleted});
 /// The only code that writes user records. Repositories, backup and sync all
 /// go through it, inside a transaction they open themselves.
 final class RecordStore {
-  RecordStore(this.db);
+  RecordStore(this.db, {this.newOperationId});
 
   final AppDatabase db;
 
-  /// Inserts or replaces one record together with its child rows.
-  Future<void> put(Object value, {bool deleted = false}) =>
-      write(value, deleted: deleted);
+  /// Set for databases that sync. Every change then also adds an outbox entry
+  /// in the same transaction.
+  final String Function()? newOperationId;
 
+  /// Inserts or replaces one record together with its child rows.
+  ///
+  /// [generated] marks records that every device creates for itself, such as
+  /// default categories: they never replace what the server already has.
+  Future<void> put(
+    Object value, {
+    bool deleted = false,
+    bool generated = false,
+  }) async {
+    await write(value, deleted: deleted);
+    await _track(value, generated: generated);
+  }
+
+  Future<void> _track(Object value, {required bool generated}) async {
+    if (newOperationId == null) return;
+    final type = RecordType.of(value).name;
+    final id = recordId(value);
+    final unsent =
+        await (db.select(db.outbox)..where(
+              (o) =>
+                  o.type.equals(type) &
+                  o.recordId.equals(id) &
+                  o.sentPayload.isNull(),
+            ))
+            .getSingleOrNull();
+    if (unsent == null) {
+      await db.into(db.outbox).insert(_outboxRow(value, generated: generated));
+    } else {
+      // The data is read when it is sent, so one entry covers many edits.
+      await (db.update(
+        db.outbox,
+      )..where((o) => o.seq.equals(unsent.seq))).write(
+        OutboxCompanion(
+          generated: Value(unsent.generated && generated),
+          problem: const Value(null),
+        ),
+      );
+    }
+  }
+
+  OutboxCompanion _outboxRow(Object value, {required bool generated}) {
+    final type = RecordType.of(value);
+    return OutboxCompanion.insert(
+      operationId: newOperationId!(),
+      type: type.name,
+      recordId: recordId(value),
+      priority: type.index,
+      generated: generated,
+    );
+  }
+
+  /// Writes the rows only, without telling the sync engine.
   Future<void> write(Object value, {required bool deleted}) async {
     final [row, ...children] = _rows(value, deleted);
     // Not INSERT OR REPLACE: that deletes the row first, and deleting cascades.
@@ -253,10 +310,38 @@ final class RecordStore {
       for (final row in _rows(record.value, record.deleted)) {
         batch.insert(row.table, row.values);
       }
+      if (newOperationId != null) {
+        batch.insert(db.outbox, _outboxRow(record.value, generated: false));
+      }
     }
   });
 
-  /// Removes every record, children first. Only restore uses it.
+  /// Replaces the whole content, for restoring a backup.
+  Future<void> replaceAll(Map<RecordType, List<StoredRecord>> records) async {
+    if (newOperationId == null) {
+      await clear();
+      for (final type in RecordType.values) {
+        await insertAll(records[type]!);
+      }
+      return;
+    }
+    // Other devices have to learn what is gone, so rows are marked as deleted
+    // instead of removed.
+    for (final type in RecordType.values) {
+      final kept = {for (final r in records[type]!) recordId(r.value)};
+      for (final r in records[type]!) {
+        await put(r.value, deleted: r.deleted);
+      }
+      for (final old in await list(type)) {
+        if (!old.deleted && !kept.contains(recordId(old.value))) {
+          await put(old.value, deleted: true);
+        }
+      }
+    }
+  }
+
+  /// Removes every record, children first. Never use it on a database that
+  /// syncs: the other devices would not hear about it.
   Future<void> clear() async {
     for (final table in <TableInfo<Table, Object?>>[
       db.transactionTags,

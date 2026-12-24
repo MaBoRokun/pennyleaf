@@ -7,6 +7,7 @@ import 'package:pennyleaf/data/repositories/categories_repository.dart';
 import 'package:pennyleaf/data/repositories/files_repository.dart';
 import 'package:pennyleaf/data/repositories/planning_repository.dart';
 import 'package:pennyleaf/data/repositories/settings_repository.dart';
+import 'package:pennyleaf/data/repositories/sync_repository.dart';
 import 'package:pennyleaf/data/repositories/transactions_repository.dart';
 import 'package:pennyleaf/domain/calendar_date.dart';
 import 'package:pennyleaf/domain/currency.dart';
@@ -21,7 +22,7 @@ CalendarDate d(String text) => CalendarDate.parse(text);
 /// Real repositories over a real in-memory SQLite database, with a clock and
 /// IDs that the test controls.
 final class World {
-  World({DateTime? now, AppDatabase? database})
+  World({DateTime? now, AppDatabase? database, this.operationPrefix})
     : now = now ?? DateTime(2026, 3, 15, 12),
       db =
           database ??
@@ -34,10 +35,19 @@ final class World {
   DateTime now;
   int _next = 0;
   final AppDatabase db;
-  late final store = RecordStore(db);
+
+  /// Set for a device that syncs.
+  final String? operationPrefix;
+  int _operations = 0;
+  late final store = RecordStore(
+    db,
+    newOperationId: operationPrefix == null
+        ? null
+        : () => '$operationPrefix-op${_operations++}',
+  );
   DateTime clock() => now;
   CalendarDate get today => CalendarDate.of(now);
-  String newId() => 'id-${_next++}';
+  String newId() => '${operationPrefix ?? 'id'}-${_next++}';
 
   late final accounts = AccountsRepository(store, clock: clock, newId: newId);
   late final categories = CategoriesRepository(
@@ -63,6 +73,7 @@ final class World {
     transactions: transactions,
     backupIterations: 10,
   );
+  late final sync = SyncRepository(store, clock: clock, newId: newId);
   late final settings = SettingsRepository(store, clock: clock, newId: newId);
 
   /// Base currency, default categories and two UAH accounts, `a` and `b`,

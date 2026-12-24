@@ -7,6 +7,7 @@ import 'repositories/files_repository.dart';
 import 'repositories/planning_repository.dart';
 import 'repositories/repository.dart';
 import 'repositories/settings_repository.dart';
+import 'repositories/sync_repository.dart';
 import 'repositories/transactions_repository.dart';
 
 /// All repositories over one open database.
@@ -16,13 +17,20 @@ final class Ledger {
     required Clock clock,
     required IdGenerator newId,
     Background background = runInBackground,
-  }) : this._(RecordStore(db), clock, newId, background);
+    bool syncs = false,
+  }) : this._(
+         RecordStore(db, newOperationId: syncs ? newId : null),
+         clock,
+         newId,
+         background,
+       );
 
   Ledger._(this.store, Clock clock, IdGenerator newId, Background background)
     : accounts = AccountsRepository(store, clock: clock, newId: newId),
       categories = CategoriesRepository(store, clock: clock, newId: newId),
       transactions = TransactionsRepository(store, clock: clock, newId: newId),
-      settings = SettingsRepository(store, clock: clock, newId: newId) {
+      settings = SettingsRepository(store, clock: clock, newId: newId),
+      sync = SyncRepository(store, clock: clock, newId: newId) {
     planning = PlanningRepository(
       store,
       clock: clock,
@@ -43,6 +51,7 @@ final class Ledger {
   final CategoriesRepository categories;
   final TransactionsRepository transactions;
   final SettingsRepository settings;
+  final SyncRepository sync;
   late final PlanningRepository planning;
   late final FilesRepository files;
 

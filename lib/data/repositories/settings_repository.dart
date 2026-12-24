@@ -30,10 +30,10 @@ final class SettingsRepository extends Repository {
   /// fixed, so two devices that set up separately end up with one set.
   Future<Result<void>> setUp(Currency base, String languageCode) =>
       write(() async {
-        await store.put(Setting(_base, base.code));
-        await store.put(const Setting(_monthStart, '1'));
+        await store.put(Setting(_base, base.code), generated: true);
+        await store.put(const Setting(_monthStart, '1'), generated: true);
         for (final category in defaultCategories(languageCode)) {
-          await store.put(category);
+          await store.put(category, generated: true);
         }
       });
 

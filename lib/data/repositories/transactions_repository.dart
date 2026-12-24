@@ -156,7 +156,10 @@ final class TransactionsRepository extends Repository {
       write(() async => (await saveAll([t])).single);
 
   /// Saves inside a transaction that the caller already opened.
-  Future<List<Transaction>> saveAll(List<Transaction> all) async {
+  Future<List<Transaction>> saveAll(
+    List<Transaction> all, {
+    bool generated = false,
+  }) async {
     final accounts = {
       for (final r in await db.select(db.accounts).get())
         r.id: accountFromRow(r),
@@ -176,7 +179,7 @@ final class TransactionsRepository extends Repository {
           InvalidTransaction(TransactionProblem.wrongTransferSign),
         );
       }
-      await store.put(t);
+      await store.put(t, generated: generated);
     }
     await checkTotals({
       for (final t in all) ...[t.accountId, ?t.toAccountId],
