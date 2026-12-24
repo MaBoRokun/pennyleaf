@@ -146,6 +146,16 @@ void main() {
     );
   });
 
+  testWidgets('a file that cannot be written is reported', (tester) async {
+    await start(tester);
+    app.files.full = true;
+    await tester.open('/settings');
+    await tester.tapText('Export to CSV');
+    await tester.tapText('Save to a file');
+    expect(find.textContaining('could not be written'), findsOneWidget);
+    expect(find.textContaining('Saved '), findsNothing);
+  });
+
   testWidgets('backup needs a good password and restores everything', (
     tester,
   ) async {

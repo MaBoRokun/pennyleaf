@@ -1,8 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/data/repositories/transactions_repository.dart';
 import 'package:pennyleaf/domain/entities.dart';
+import 'package:pennyleaf/domain/recurrence.dart';
+import 'package:pennyleaf/features/transactions/editor_state.dart';
 import 'package:pennyleaf/features/transactions/keypad.dart';
 
 import '../support/app.dart';
@@ -106,6 +110,62 @@ void main() {
     await tester.tapText('Save');
     expect((await saved(tester)).single.minor, -4200);
     expect(find.text('You have an unsaved entry.'), findsNothing);
+  });
+
+  test('a draft keeps every field', () {
+    final state = EditorState(
+      id: 'x',
+      isNew: false,
+      kind: TransactionKind.expense,
+      date: d('2026-02-28'),
+      amountText: '10+5',
+      receivedText: '3',
+      accountId: 'cash',
+      toAccountId: 'card',
+      splits: const [
+        (categoryId: 'food', minor: -1000),
+        (categoryId: 'home', minor: -500),
+      ],
+      refund: true,
+      payee: 'Shop',
+      note: 'Line 1\nLine 2',
+      tags: const ['a', 'b'],
+      ruleId: 'rule',
+      createdAt: 7,
+      repeat: RepeatInput(
+        frequency: Frequency.weekly,
+        interval: 2,
+        until: d('2027-01-31'),
+        count: 9,
+        automatic: false,
+      ),
+    );
+    final restored = EditorState.fromDraft(
+      jsonDecode(jsonEncode(state.toDraft())) as Map<String, Object?>,
+    );
+    Object fields(EditorState s) => (
+      (s.id, s.isNew, s.kind, s.date, s.amountText, s.receivedText),
+      (s.accountId, s.toAccountId, s.categoryId, '${s.splits}', s.refund),
+      (s.payee, s.note, '${s.tags}', s.ruleId, s.createdAt),
+      (s.repeat?.frequency, s.repeat?.interval, s.repeat?.until),
+      (s.repeat?.count, s.repeat?.automatic),
+    );
+    expect(fields(restored), fields(state));
+    expect((restored.changed, restored.restored), (true, true));
+  });
+
+  testWidgets('choosing the receiver as the sender swaps them', (tester) async {
+    await start(tester);
+    await tester.tapTooltip('Add entry');
+    await tester.tapText('Transfer');
+    await tester.typeAmount('5');
+    await tester.tapText('Where to?');
+    await tester.tapText('Card');
+    await tester.tapText('Cash');
+    await tester.tapOn(find.widgetWithText(ListTile, 'Card').last);
+    await tester.tapText('Save');
+    final t = (await saved(tester)).single;
+    expect((t.accountId, t.toAccountId), ('card', 'cash'));
   });
 
   testWidgets('leaving asks first and then forgets the input', (tester) async {

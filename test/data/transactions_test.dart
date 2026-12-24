@@ -171,6 +171,15 @@ void main() {
     expect(await w.transactions.payees('кав'), ['Кав’ЯРНЯ']);
   });
 
+  test('suggests payees whose names contain wildcards', () async {
+    for (final (i, payee) in ['100% Juice', '1000 Things', 'a_b'].indexed) {
+      ok(await w.transactions.save(expense('$i', -100, payee: payee)));
+    }
+    expect(await w.transactions.payees('100%'), ['100% Juice']);
+    expect(await w.transactions.payees('a_'), ['a_b']);
+    expect(await w.transactions.payees('_'), isEmpty);
+  });
+
   test('report lines cover splits and skip transfers', () async {
     ok(await w.transactions.save(transfer('1', 'a', 'b', 900)));
     ok(

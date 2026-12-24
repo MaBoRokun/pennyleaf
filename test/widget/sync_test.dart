@@ -196,6 +196,35 @@ void main() {
     expect(find.text('Everything is synced'), findsOneWidget);
   });
 
+  testWidgets('returning to the app fetches changes at once', (tester) async {
+    await start(tester);
+    await signIn(tester);
+    await tester.tapText('Cancel');
+    await tester.tapText('Start');
+    // The app sends its own first changes before anything else happens.
+    await tester.pump(SyncController.changeDelay);
+    await tester.pumpAndSettle();
+    final other = Device('other', server);
+    await other.sync();
+    ok(await other.w.accounts.save(account('new', name: 'From the tablet')));
+    await other.sync();
+    await tester.pump(const Duration(minutes: 20));
+    expect(find.text('From the tablet'), findsNothing);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('From the tablet'), findsWidgets);
+    await other.w.close();
+  });
+
   testWidgets('signing out warns about unsent changes', (tester) async {
     await start(tester);
     await signIn(tester);

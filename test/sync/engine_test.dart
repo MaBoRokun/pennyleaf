@@ -237,6 +237,23 @@ void main() {
     expect((counts.waiting, counts.refused), (0, 0));
   });
 
+  test('an edit during a refused request is sent, not the old one', () async {
+    ok(await a.w.transactions.save(expense('t', -100)));
+    a.server
+      ..refuse = 'zero_amount'
+      ..duringPush = () async =>
+          ok(await a.w.transactions.save(expense('t', -200)));
+    await a.sync();
+    expect((await a.w.sync.counts()).waiting, 1);
+    a.server
+      ..refuse = null
+      ..duringPush = null;
+    await a.sync();
+    await b.sync();
+    expect((await onB('t'))!.minor, -200);
+    expect((await a.w.sync.counts()).waiting, 0);
+  });
+
   test(
     'a late copy of a refused entry does not swallow the correction',
     () async {

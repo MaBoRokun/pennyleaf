@@ -41,10 +41,14 @@ final class Connection implements SyncServer {
   SyncProblem? problem;
   List<Json>? lastPush;
 
+  /// Runs while a push is on its way.
+  Future<void> Function()? duringPush;
+
   @override
   Future<List<Json>> push(int schema, List<Json> operations) async {
     _check();
     lastPush = operations;
+    await duringPush?.call();
     if (refuse case final reason?) {
       return [
         for (final op in operations)

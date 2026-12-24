@@ -186,5 +186,8 @@ void main() {
     app.auth.outcome = AuthOutcome.cancelled;
     await tester.tapText('App lock');
     expect(app.preferences.value.lockEnabled, isTrue, reason: 'needs proof');
+    app.auth.outcome = AuthOutcome.success;
+    await tester.tapText('App lock');
+    expect(app.preferences.value.lockEnabled, isFalse);
   });
 }

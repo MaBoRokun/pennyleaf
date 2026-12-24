@@ -283,6 +283,29 @@ void main() {
       failed<InvalidCategoryLevel>(await w.categories.merge('home', 'salary'));
     });
 
+    test('a budget moves with its category, or goes with it', () async {
+      final march = budgetPeriod(d('2026-03-15'), 1);
+      ok(
+        await w.planning.saveBudget(
+          id: null,
+          categoryId: 'food',
+          currency: uah,
+          rollover: true,
+          period: march,
+          minor: 1000,
+        ),
+      );
+      ok(await w.categories.merge('food', 'travel'));
+      final moved = (await w.planning.budgetViews(march)).single;
+      expect(moved.budget.categoryId, 'travel');
+      expect((moved.budget.rollover, moved.status!.limit), (true, 1000));
+      for (final child in ['cafes', 'groceries']) {
+        ok(await w.categories.delete(child));
+      }
+      ok(await w.categories.delete('travel'));
+      expect(await w.planning.budgetViews(march), isEmpty);
+    });
+
     test('merging a parent into its own child promotes the child', () async {
       ok(await w.categories.merge('food', 'cafes'));
       final all = await w.categories.watchAll().first;

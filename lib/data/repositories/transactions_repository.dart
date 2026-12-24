@@ -258,32 +258,19 @@ final class TransactionsRepository extends Repository {
     return [for (final r in rows) r.read<String>('tag')];
   });
 
-  Stream<List<ReportLine>> watchReportLines(
-    DateRange range, {
-    String? accountId,
-  }) => watch([
-    db.transactions,
-    db.transactionSplits,
-  ], () => reportLines(range, accountId: accountId));
+  Stream<List<ReportLine>> watchReportLines(DateRange range) =>
+      watch([db.transactions, db.transactionSplits], () => reportLines(range));
 
   /// Categorized parts of income and expenses, the input of all reports.
-  Future<List<ReportLine>> reportLines(
-    DateRange range, {
-    String? accountId,
-  }) async {
+  Future<List<ReportLine>> reportLines(DateRange range) async {
     final rows = await db
         .customSelect(
           'SELECT t.id, t.date, t.kind, s.category_id, s.minor, a.currency '
           'FROM transactions t '
           'JOIN transaction_splits s ON s.transaction_id = t.id '
           'JOIN accounts a ON a.id = t.account_id '
-          'WHERE t.deleted = 0 AND t.date BETWEEN ? AND ?'
-          '${accountId == null ? '' : ' AND t.account_id = ?'}',
-          variables: [
-            Variable('${range.start}'),
-            Variable('${range.end}'),
-            if (accountId != null) Variable(accountId),
-          ],
+          'WHERE t.deleted = 0 AND t.date BETWEEN ? AND ?',
+          variables: [Variable('${range.start}'), Variable('${range.end}')],
         )
         .get();
     // Few distinct dates and currencies repeat over many rows.

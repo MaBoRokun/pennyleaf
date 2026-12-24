@@ -97,6 +97,19 @@ void main() {
     expect(await w.accounts.transactionCount('b'), 2);
   });
 
+  test('joining accounts keeps the difference inside a transfer', () async {
+    // Sync can bring this: one device changes the currency of an empty account
+    // while another adds a transfer to it.
+    await w.db.transaction(
+      () => w.store.put(transfer('t', 'a', 'b', 500, received: 480)),
+    );
+    final before = await w.balance('a') + await w.balance('b');
+    ok(await w.accounts.delete('a', const MoveTransactions('b')));
+    expect(await w.balance('b'), before);
+    final rest = (await w.transactions.list(const TransactionFilter())).single;
+    expect((rest.kind, rest.minor), (TransactionKind.adjustment, -20));
+  });
+
   test('recurring entries move or go with their account', () async {
     RecurringRule rule(String id, Transaction template) => RecurringRule(
       id: id,

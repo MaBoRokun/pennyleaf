@@ -79,6 +79,7 @@ final class FakeFiles implements FileGateway {
 
   /// Runs while the picker is open, to imitate leaving the app.
   void Function()? whileOpen;
+  bool full = false;
 
   @override
   Future<Uint8List?> pick() async {
@@ -89,6 +90,7 @@ final class FakeFiles implements FileGateway {
   @override
   Future<bool> save(String name, Uint8List bytes, String mimeType) async {
     whileOpen?.call();
+    if (full) throw const FileSystemException('No space left on device');
     saved[name] = bytes;
     return true;
   }
