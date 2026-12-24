@@ -71,8 +71,12 @@ final sessionProvider = AsyncNotifierProvider<SessionController, Session>(
 /// Opens one database at a time: local data, sample data or an account's data.
 /// They are separate files, so leaving one never touches another.
 final class SessionController extends AsyncNotifier<Session> {
+  Future<void>? _closing;
+
   @override
   Future<Session> build() async {
+    // Two connections to one file must never overlap.
+    await _closing;
     final preferences = ref.read(preferencesProvider);
     final kind = ref.read(isDemoProvider)
         ? SessionKind.sample
@@ -96,9 +100,10 @@ final class SessionController extends AsyncNotifier<Session> {
       clock: ref.read(clockProvider),
       newId: ref.read(idGeneratorProvider),
       background: ref.read(backgroundProvider),
+      syncs: kind == SessionKind.account,
     );
     if (kind == SessionKind.sample) await _fillSample(ledger);
-    ref.onDispose(ledger.close);
+    ref.onDispose(() => _closing = ledger.close());
     return Session(kind, ledger, userId: userId);
   }
 

@@ -777,5 +777,91 @@
   "remindPrivate": "Open Pennyleaf to see it.",
   "remindBudgetPrivate": "A budget",
   "remindBudgetNear": "80% of the budget is used.",
-  "remindBudgetOver": "The budget is used up."
+  "remindBudgetOver": "The budget is used up.",
+  "sync": "Sync",
+  "syncIntro": "An account keeps your own devices in step. The server stores your entries, but they are not end-to-end encrypted.",
+  "syncFirst": "Fetching your data…",
+  "signIn": "Sign in",
+  "signUp": "Create account",
+  "email": "Email",
+  "forgotPassword": "Forgot your password?",
+  "resetSent": "If there is an account for this address, an email with a link is on its way.",
+  "newPassword": "New password",
+  "accountConfirmEmail": "Open the link in the email we sent you, then sign in.",
+  "accountWrongCredentials": "The email or password is wrong.",
+  "accountEmailTaken": "There is an account for this address already. Sign in instead.",
+  "accountWeakPassword": "Choose a different password with at least 8 characters.",
+  "accountInvalidEmail": "Enter a valid email address.",
+  "accountNotConfirmed": "Confirm your address with the link in the email first.",
+  "accountTooMany": "Too many attempts. Wait a few minutes.",
+  "accountOffline": "There is no connection to the server. Try again when you are online.",
+  "accountFailed": "The server could not do this. Try again later.",
+  "syncRunning": "Syncing…",
+  "syncUpToDate": "Everything is synced",
+  "syncWaiting": "{count, plural, one{1 change waits to be sent} other{{count} changes wait to be sent}}",
+  "@syncWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRefused": "{count, plural, one{The server refused 1 change. It stays on this device. Edit the entry to try again.} other{The server refused {count} changes. They stay on this device. Edit the entries to try again.}}",
+  "@syncRefused": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncLast": "Last synced {time}",
+  "@syncLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNow": "Sync now",
+  "syncOffline": "No connection. Your changes are safe and will be sent later.",
+  "syncSignedOut": "Your session ended. Sign in again to continue syncing.",
+  "syncUpdateApp": "Update the app to continue syncing. Another device already uses a newer version.",
+  "syncUpdateServer": "The server has to be updated before this version can sync.",
+  "syncFailed": "Sync did not finish. It will be tried again.",
+  "copyTitle": "Copy the data of this device into the account?",
+  "copyText": "Your accounts and entries stay on this device as well. Nothing in the account is replaced.",
+  "copyAction": "Copy",
+  "copyDone": "The data of this device is in your account now.",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutText": "Do you want to keep the data of this account on this device? It opens again when you sign in.",
+  "signOutUnsynced": "{count, plural, one{1 change has not been sent yet. It is lost if you remove the data.} other{{count} changes have not been sent yet. They are lost if you remove the data.}}",
+  "@signOutUnsynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutKeep": "Keep",
+  "signOutRemove": "Remove",
+  "accountDeletion": "Delete account",
+  "accountDeletionTitle": "Delete your account?",
+  "accountDeletionText": "The server deletes your account and all of its data, and this device removes its copy. This cannot be undone. Create a backup first if you want to keep the data.",
+  "conflicts": "Conflicts",
+  "conflictsCount": "{count, plural, =0{No conflicts} one{1 version was replaced} other{{count} versions were replaced}}",
+  "@conflictsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conflictsText": "These versions lost, because another device changed the same thing. Nothing here is counted until you restore it.",
+  "conflictsEmptyTitle": "No conflicts",
+  "conflictsEmptyText": "When two devices change the same entry, the version that lost appears here.",
+  "conflictReplaced": "Replaced by another device",
+  "conflictDeleted": "Deleted on another device",
+  "conflictRestore": "Restore this version",
+  "conflictDismiss": "Dismiss"
 }

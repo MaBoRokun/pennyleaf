@@ -143,7 +143,7 @@ Set<(String, String)> parentsOf(Object value) {
 final class UnreliableServer implements SyncServer {
   UnreliableServer(this.inner, this.random);
 
-  final FakeSyncServer inner;
+  final SyncServer inner;
   final Random random;
 
   /// Turned off for the final rounds, when everybody is online again.

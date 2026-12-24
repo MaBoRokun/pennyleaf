@@ -1478,4 +1478,226 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get remindBudgetOver => 'Бюджет вичерпано.';
+
+  @override
+  String get sync => 'Синхронізація';
+
+  @override
+  String get syncIntro =>
+      'Обліковий запис узгоджує ваші пристрої. Сервер зберігає ваші записи, але без наскрізного шифрування.';
+
+  @override
+  String get syncFirst => 'Завантажуємо ваші дані…';
+
+  @override
+  String get signIn => 'Увійти';
+
+  @override
+  String get signUp => 'Створити обліковий запис';
+
+  @override
+  String get email => 'Електронна пошта';
+
+  @override
+  String get forgotPassword => 'Забули пароль?';
+
+  @override
+  String get resetSent =>
+      'Якщо для цієї адреси є обліковий запис, лист із посиланням уже в дорозі.';
+
+  @override
+  String get newPassword => 'Новий пароль';
+
+  @override
+  String get accountConfirmEmail =>
+      'Відкрийте посилання в листі, а потім увійдіть.';
+
+  @override
+  String get accountWrongCredentials => 'Неправильна пошта або пароль.';
+
+  @override
+  String get accountEmailTaken =>
+      'Для цієї адреси вже є обліковий запис. Увійдіть.';
+
+  @override
+  String get accountWeakPassword =>
+      'Виберіть інший пароль, щонайменше 8 символів.';
+
+  @override
+  String get accountInvalidEmail => 'Введіть дійсну адресу електронної пошти.';
+
+  @override
+  String get accountNotConfirmed =>
+      'Спершу підтвердьте адресу за посиланням у листі.';
+
+  @override
+  String get accountTooMany => 'Забагато спроб. Зачекайте кілька хвилин.';
+
+  @override
+  String get accountOffline =>
+      'Немає з’єднання із сервером. Спробуйте, коли буде інтернет.';
+
+  @override
+  String get accountFailed =>
+      'Сервер не зміг цього зробити. Спробуйте пізніше.';
+
+  @override
+  String get syncRunning => 'Синхронізуємо…';
+
+  @override
+  String get syncUpToDate => 'Усе синхронізовано';
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count зміни чекають на надсилання',
+      many: '$count змін чекають на надсилання',
+      few: '$count зміни чекають на надсилання',
+      one: '$count зміна чекає на надсилання',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Сервер відхилив $count зміни. Вони залишаються на пристрої. Змініть записи, щоб спробувати ще раз.',
+      many:
+          'Сервер відхилив $count змін. Вони залишаються на пристрої. Змініть записи, щоб спробувати ще раз.',
+      few:
+          'Сервер відхилив $count зміни. Вони залишаються на пристрої. Змініть записи, щоб спробувати ще раз.',
+      one:
+          'Сервер відхилив $count зміну. Вона залишається на пристрої. Змініть запис, щоб спробувати ще раз.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncLast(String time) {
+    return 'Востаннє: $time';
+  }
+
+  @override
+  String get syncNow => 'Синхронізувати зараз';
+
+  @override
+  String get syncOffline =>
+      'Немає з’єднання. Зміни збережено, їх буде надіслано пізніше.';
+
+  @override
+  String get syncSignedOut =>
+      'Сеанс завершено. Увійдіть знову, щоб продовжити синхронізацію.';
+
+  @override
+  String get syncUpdateApp =>
+      'Оновіть застосунок, щоб продовжити. Інший пристрій уже має новішу версію.';
+
+  @override
+  String get syncUpdateServer =>
+      'Перш ніж ця версія зможе синхронізуватися, треба оновити сервер.';
+
+  @override
+  String get syncFailed => 'Синхронізація не завершилася. Буде ще одна спроба.';
+
+  @override
+  String get copyTitle => 'Скопіювати дані цього пристрою в обліковий запис?';
+
+  @override
+  String get copyText =>
+      'Ваші рахунки й записи залишаться й на пристрої. В обліковому записі нічого не буде замінено.';
+
+  @override
+  String get copyAction => 'Копіювати';
+
+  @override
+  String get copyDone =>
+      'Дані цього пристрою тепер у вашому обліковому записі.';
+
+  @override
+  String get signOut => 'Вийти';
+
+  @override
+  String get signOutTitle => 'Вийти?';
+
+  @override
+  String get signOutText =>
+      'Залишити дані цього облікового запису на пристрої? Вони відкриються, коли ви знову ввійдете.';
+
+  @override
+  String signOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count зміни ще не надіслано. Їх буде втрачено, якщо прибрати дані.',
+      many:
+          '$count змін ще не надіслано. Їх буде втрачено, якщо прибрати дані.',
+      few:
+          '$count зміни ще не надіслано. Їх буде втрачено, якщо прибрати дані.',
+      one:
+          '$count зміну ще не надіслано. Її буде втрачено, якщо прибрати дані.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutKeep => 'Залишити';
+
+  @override
+  String get signOutRemove => 'Прибрати';
+
+  @override
+  String get accountDeletion => 'Видалити обліковий запис';
+
+  @override
+  String get accountDeletionTitle => 'Видалити обліковий запис?';
+
+  @override
+  String get accountDeletionText =>
+      'Сервер видалить обліковий запис і всі його дані, а цей пристрій прибере свою копію. Скасувати це неможливо. Якщо дані ще потрібні, спершу створіть резервну копію.';
+
+  @override
+  String get conflicts => 'Конфлікти';
+
+  @override
+  String conflictsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count версії замінено',
+      many: '$count версій замінено',
+      few: '$count версії замінено',
+      one: '$count версію замінено',
+      zero: 'Немає',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictsText =>
+      'Ці версії поступилися змінам з іншого пристрою. Вони не враховуються, доки ви їх не відновите.';
+
+  @override
+  String get conflictsEmptyTitle => 'Конфліктів немає';
+
+  @override
+  String get conflictsEmptyText =>
+      'Якщо два пристрої змінять один запис, тут з’явиться версія, що поступилася.';
+
+  @override
+  String get conflictReplaced => 'Замінено іншим пристроєм';
+
+  @override
+  String get conflictDeleted => 'Видалено на іншому пристрої';
+
+  @override
+  String get conflictRestore => 'Відновити цю версію';
+
+  @override
+  String get conflictDismiss => 'Прибрати';
 }

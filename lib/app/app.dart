@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/database_opener.dart';
 import '../data/preferences.dart';
+import '../data/sync/account_service.dart';
 import '../features/lock/lock.dart';
 import '../features/onboarding/onboarding.dart';
 import '../l10n/l10n.dart';
@@ -12,6 +15,8 @@ import '../ui/widgets.dart';
 import 'providers.dart';
 import 'reminder_service.dart';
 import 'router.dart';
+import 'routes.dart';
+import 'sync_controller.dart';
 
 class PennyleafApp extends ConsumerWidget {
   const PennyleafApp({super.key});
@@ -64,9 +69,52 @@ class _DataGate extends ConsumerWidget {
     final settings = ref.watch(ledgerSettingsProvider);
     if (!settings.hasValue) return const BrandScreen();
     if (settings.value == null) {
+      // A new device of an existing account: the settings are on their way.
+      if (ref.watch(syncProvider) is SyncRunning) {
+        return BrandScreen(
+          children: [Text(context.l10n.syncFirst, textAlign: TextAlign.center)],
+        );
+      }
       return const _WithDialogs(child: WelcomeScreen());
     }
-    return ReminderService(child: child);
+    return ReminderService(child: _AccountEvents(child: child));
+  }
+}
+
+/// Keeps sync alive and reacts to links from emails.
+class _AccountEvents extends ConsumerStatefulWidget {
+  const _AccountEvents({required this.child});
+
+  final Widget child;
+
+  @override
+  ConsumerState<_AccountEvents> createState() => _AccountEventsState();
+}
+
+class _AccountEventsState extends ConsumerState<_AccountEvents> {
+  StreamSubscription<AccountEvent>? _events;
+
+  @override
+  void initState() {
+    super.initState();
+    _events = ref.read(accountServiceProvider)?.events.listen((event) {
+      if (event == AccountEvent.passwordRecovery) {
+        ref.read(routerProvider).go(Routes.newPassword);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_events?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Watching keeps the controller running. The child does not rebuild.
+    ref.watch(syncProvider);
+    return widget.child;
   }
 }
 

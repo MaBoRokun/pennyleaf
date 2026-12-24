@@ -10,22 +10,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/app/app.dart';
 import 'package:pennyleaf/app/providers.dart';
 import 'package:pennyleaf/app/router.dart';
+import 'package:pennyleaf/app/sync_controller.dart';
 import 'package:pennyleaf/data/database.dart';
 import 'package:pennyleaf/data/database_opener.dart';
 import 'package:pennyleaf/data/ledger.dart';
 import 'package:pennyleaf/data/platform/platform.dart';
 import 'package:pennyleaf/data/preferences.dart';
 import 'package:pennyleaf/data/sample_data.dart';
+import 'package:pennyleaf/data/sync/account_service.dart';
 import 'package:pennyleaf/domain/calendar_date.dart';
 import 'package:pennyleaf/domain/entities.dart' as domain;
 import 'package:pennyleaf/features/transactions/keypad.dart';
 import 'package:sqlite3/sqlite3.dart' show Database, sqlite3;
 
 import 'world.dart';
+import 'world.dart' as world show account;
+
+/// [world.account] under a name that does not clash with [TestApp.account].
+const testAccount = world.account;
 
 /// Databases that live as long as the test, like files do on a device.
 final class MemoryDatabases implements DatabaseOpener {
   final _raw = <String, Database>{};
+  Iterable<String> get names => _raw.keys;
   DatabaseProblem? problem;
   bool setAsideCalled = false;
 
@@ -148,6 +155,7 @@ final class TestApp {
   final auth = FakeAuth();
   final privacy = FakePrivacy();
   final reminders = FakeReminders();
+  AccountService? account;
   int _nextId = 0;
 
   CalendarDate get today => CalendarDate.of(now);
@@ -172,7 +180,7 @@ final class TestApp {
   /// Base currency, categories, and the accounts Cash and Card in UAH.
   Future<void> prepareEmpty() => prepare((ledger) async {
     ok(await ledger.settings.setUp(uah, 'en'));
-    ok(await ledger.accounts.save(account('cash', name: 'Cash')));
+    ok(await ledger.accounts.save(testAccount('cash', name: 'Cash')));
     ok(
       await ledger.accounts.save(
         domain.Account(
@@ -195,6 +203,7 @@ final class TestApp {
       deviceAuthProvider.overrideWithValue(auth),
       screenPrivacyProvider.overrideWithValue(privacy),
       remindersProvider.overrideWithValue(reminders),
+      accountServiceProvider.overrideWithValue(account),
       clockProvider.overrideWithValue(() => now),
       backgroundProvider.overrideWithValue(
         <M, R>(task, message) async => task(message),

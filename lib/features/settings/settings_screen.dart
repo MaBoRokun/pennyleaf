@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
 import '../../app/routes.dart';
+import '../../app/sync_controller.dart';
 import '../../data/platform/platform.dart';
 import '../../data/preferences.dart';
 import '../../l10n/l10n.dart';
@@ -120,6 +121,8 @@ class SettingsScreen extends ConsumerWidget {
               title: l10n.importCsv,
               route: Routes.importCsv,
             ),
+            if (ref.watch(accountServiceProvider) != null)
+              _Link(icon: Icons.sync, title: l10n.sync, route: Routes.sync),
             SectionHeader(l10n.settingsLook),
             ListTile(
               leading: const Icon(Icons.brightness_6_outlined),

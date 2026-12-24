@@ -41,9 +41,12 @@ final class World {
   int _operations = 0;
   late final store = RecordStore(
     db,
+    // A valid UUID, because the real server insists on one.
     newOperationId: operationPrefix == null
         ? null
-        : () => '$operationPrefix-op${_operations++}',
+        : () =>
+              '${operationPrefix.hashCode.toRadixString(16).padLeft(8, '0')}'
+              '-0000-4000-8000-${'${_operations++}'.padLeft(12, '0')}',
   );
   DateTime clock() => now;
   CalendarDate get today => CalendarDate.of(now);

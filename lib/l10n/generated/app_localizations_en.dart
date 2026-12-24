@@ -1438,4 +1438,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindBudgetOver => 'The budget is used up.';
+
+  @override
+  String get sync => 'Sync';
+
+  @override
+  String get syncIntro =>
+      'An account keeps your own devices in step. The server stores your entries, but they are not end-to-end encrypted.';
+
+  @override
+  String get syncFirst => 'Fetching your data…';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get resetSent =>
+      'If there is an account for this address, an email with a link is on its way.';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get accountConfirmEmail =>
+      'Open the link in the email we sent you, then sign in.';
+
+  @override
+  String get accountWrongCredentials => 'The email or password is wrong.';
+
+  @override
+  String get accountEmailTaken =>
+      'There is an account for this address already. Sign in instead.';
+
+  @override
+  String get accountWeakPassword =>
+      'Choose a different password with at least 8 characters.';
+
+  @override
+  String get accountInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get accountNotConfirmed =>
+      'Confirm your address with the link in the email first.';
+
+  @override
+  String get accountTooMany => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get accountOffline =>
+      'There is no connection to the server. Try again when you are online.';
+
+  @override
+  String get accountFailed => 'The server could not do this. Try again later.';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncUpToDate => 'Everything is synced';
+
+  @override
+  String syncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes wait to be sent',
+      one: '1 change waits to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The server refused $count changes. They stay on this device. Edit the entries to try again.',
+      one: 'The server refused 1 change. It stays on this device. Edit the entry to try again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncLast(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncOffline =>
+      'No connection. Your changes are safe and will be sent later.';
+
+  @override
+  String get syncSignedOut =>
+      'Your session ended. Sign in again to continue syncing.';
+
+  @override
+  String get syncUpdateApp =>
+      'Update the app to continue syncing. Another device already uses a newer version.';
+
+  @override
+  String get syncUpdateServer =>
+      'The server has to be updated before this version can sync.';
+
+  @override
+  String get syncFailed => 'Sync did not finish. It will be tried again.';
+
+  @override
+  String get copyTitle => 'Copy the data of this device into the account?';
+
+  @override
+  String get copyText =>
+      'Your accounts and entries stay on this device as well. Nothing in the account is replaced.';
+
+  @override
+  String get copyAction => 'Copy';
+
+  @override
+  String get copyDone => 'The data of this device is in your account now.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutText =>
+      'Do you want to keep the data of this account on this device? It opens again when you sign in.';
+
+  @override
+  String signOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count changes have not been sent yet. They are lost if you remove the data.',
+      one: '1 change has not been sent yet. It is lost if you remove the data.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutKeep => 'Keep';
+
+  @override
+  String get signOutRemove => 'Remove';
+
+  @override
+  String get accountDeletion => 'Delete account';
+
+  @override
+  String get accountDeletionTitle => 'Delete your account?';
+
+  @override
+  String get accountDeletionText =>
+      'The server deletes your account and all of its data, and this device removes its copy. This cannot be undone. Create a backup first if you want to keep the data.';
+
+  @override
+  String get conflicts => 'Conflicts';
+
+  @override
+  String conflictsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versions were replaced',
+      one: '1 version was replaced',
+      zero: 'No conflicts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get conflictsText =>
+      'These versions lost, because another device changed the same thing. Nothing here is counted until you restore it.';
+
+  @override
+  String get conflictsEmptyTitle => 'No conflicts';
+
+  @override
+  String get conflictsEmptyText =>
+      'When two devices change the same entry, the version that lost appears here.';
+
+  @override
+  String get conflictReplaced => 'Replaced by another device';
+
+  @override
+  String get conflictDeleted => 'Deleted on another device';
+
+  @override
+  String get conflictRestore => 'Restore this version';
+
+  @override
+  String get conflictDismiss => 'Dismiss';
 }

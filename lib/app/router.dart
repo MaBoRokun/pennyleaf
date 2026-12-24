@@ -9,6 +9,7 @@ import '../features/files/files.dart';
 import '../features/home/home.dart';
 import '../features/reports/reports.dart';
 import '../features/settings/settings.dart';
+import '../features/sync/sync.dart';
 import '../features/transactions/transactions.dart';
 import '../l10n/l10n.dart';
 import 'filter_query.dart';
@@ -119,5 +120,13 @@ GoRouter createRouter({String initialLocation = Routes.home}) => GoRouter(
     GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
     GoRoute(path: Routes.importCsv, builder: (_, _) => const ImportScreen()),
     GoRoute(path: Routes.backup, builder: (_, _) => const BackupScreen()),
+    GoRoute(
+      path: Routes.sync,
+      builder: (_, _) => const SyncScreen(),
+      routes: [
+        GoRoute(path: 'conflicts', builder: (_, _) => const ConflictsScreen()),
+        GoRoute(path: 'password', builder: (_, _) => const NewPasswordScreen()),
+      ],
+    ),
   ],
 );

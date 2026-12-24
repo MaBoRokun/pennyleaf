@@ -33,14 +33,17 @@ final class Device {
 final class Connection implements SyncServer {
   Connection(this.inner);
 
-  final SyncServer inner;
+  SyncServer inner;
   bool loseNextAnswer = false;
   String? refuse;
   int? pageSize;
+  bool offline = false;
+  SyncProblem? problem;
   List<Json>? lastPush;
 
   @override
   Future<List<Json>> push(int schema, List<Json> operations) async {
+    _check();
     lastPush = operations;
     if (refuse case final reason?) {
       return [
@@ -61,5 +64,13 @@ final class Connection implements SyncServer {
     int schema,
     int after, {
     required int limit,
-  }) => inner.pull(schema, after, limit: pageSize ?? limit);
+  }) async {
+    _check();
+    return inner.pull(schema, after, limit: pageSize ?? limit);
+  }
+
+  void _check() {
+    if (offline) throw const SyncException(SyncProblem.offline);
+    if (problem case final p?) throw SyncException(p);
+  }
 }

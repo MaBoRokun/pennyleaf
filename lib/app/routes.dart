@@ -16,6 +16,7 @@ abstract final class Routes {
   static const backup = '/settings/backup';
   static const sync = '/settings/sync';
   static const syncConflicts = '/settings/sync/conflicts';
+  static const newPassword = '/settings/sync/password';
   static const newBudget = '/budgets/new';
   static const newRule = '/rules/new';
 

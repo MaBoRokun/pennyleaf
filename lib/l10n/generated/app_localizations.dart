@@ -2422,6 +2422,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The budget is used up.'**
   String get remindBudgetOver;
+
+  /// No description provided for @sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get sync;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'An account keeps your own devices in step. The server stores your entries, but they are not end-to-end encrypted.'**
+  String get syncIntro;
+
+  /// No description provided for @syncFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching your data…'**
+  String get syncFirst;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUp;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account for this address, an email with a link is on its way.'**
+  String get resetSent;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @accountConfirmEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link in the email we sent you, then sign in.'**
+  String get accountConfirmEmail;
+
+  /// No description provided for @accountWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is wrong.'**
+  String get accountWrongCredentials;
+
+  /// No description provided for @accountEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'There is an account for this address already. Sign in instead.'**
+  String get accountEmailTaken;
+
+  /// No description provided for @accountWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different password with at least 8 characters.'**
+  String get accountWeakPassword;
+
+  /// No description provided for @accountInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get accountInvalidEmail;
+
+  /// No description provided for @accountNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your address with the link in the email first.'**
+  String get accountNotConfirmed;
+
+  /// No description provided for @accountTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes.'**
+  String get accountTooMany;
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no connection to the server. Try again when you are online.'**
+  String get accountOffline;
+
+  /// No description provided for @accountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not do this. Try again later.'**
+  String get accountFailed;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncRunning;
+
+  /// No description provided for @syncUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is synced'**
+  String get syncUpToDate;
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change waits to be sent} other{{count} changes wait to be sent}}'**
+  String syncWaiting(int count);
+
+  /// No description provided for @syncRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The server refused 1 change. It stays on this device. Edit the entry to try again.} other{The server refused {count} changes. They stay on this device. Edit the entries to try again.}}'**
+  String syncRefused(int count);
+
+  /// No description provided for @syncLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String syncLast(String time);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your changes are safe and will be sent later.'**
+  String get syncOffline;
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again to continue syncing.'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncUpdateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app to continue syncing. Another device already uses a newer version.'**
+  String get syncUpdateApp;
+
+  /// No description provided for @syncUpdateServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server has to be updated before this version can sync.'**
+  String get syncUpdateServer;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync did not finish. It will be tried again.'**
+  String get syncFailed;
+
+  /// No description provided for @copyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the data of this device into the account?'**
+  String get copyTitle;
+
+  /// No description provided for @copyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accounts and entries stay on this device as well. Nothing in the account is replaced.'**
+  String get copyText;
+
+  /// No description provided for @copyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyAction;
+
+  /// No description provided for @copyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The data of this device is in your account now.'**
+  String get copyDone;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to keep the data of this account on this device? It opens again when you sign in.'**
+  String get signOutText;
+
+  /// No description provided for @signOutUnsynced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 change has not been sent yet. It is lost if you remove the data.} other{{count} changes have not been sent yet. They are lost if you remove the data.}}'**
+  String signOutUnsynced(int count);
+
+  /// No description provided for @signOutKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get signOutKeep;
+
+  /// No description provided for @signOutRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get signOutRemove;
+
+  /// No description provided for @accountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get accountDeletion;
+
+  /// No description provided for @accountDeletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get accountDeletionTitle;
+
+  /// No description provided for @accountDeletionText.
+  ///
+  /// In en, this message translates to:
+  /// **'The server deletes your account and all of its data, and this device removes its copy. This cannot be undone. Create a backup first if you want to keep the data.'**
+  String get accountDeletionText;
+
+  /// No description provided for @conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get conflicts;
+
+  /// No description provided for @conflictsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No conflicts} one{1 version was replaced} other{{count} versions were replaced}}'**
+  String conflictsCount(int count);
+
+  /// No description provided for @conflictsText.
+  ///
+  /// In en, this message translates to:
+  /// **'These versions lost, because another device changed the same thing. Nothing here is counted until you restore it.'**
+  String get conflictsText;
+
+  /// No description provided for @conflictsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No conflicts'**
+  String get conflictsEmptyTitle;
+
+  /// No description provided for @conflictsEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'When two devices change the same entry, the version that lost appears here.'**
+  String get conflictsEmptyText;
+
+  /// No description provided for @conflictReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by another device'**
+  String get conflictReplaced;
+
+  /// No description provided for @conflictDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted on another device'**
+  String get conflictDeleted;
+
+  /// No description provided for @conflictRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this version'**
+  String get conflictRestore;
+
+  /// No description provided for @conflictDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get conflictDismiss;
 }
 
 class _AppLocalizationsDelegate
