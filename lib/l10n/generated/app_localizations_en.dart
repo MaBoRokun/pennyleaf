@@ -1569,6 +1569,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copyAction => 'Copy';
 
   @override
+  String get copyNotDone => 'Nothing was copied.';
+
+  @override
   String get copyDone => 'The data of this device is in your account now.';
 
   @override

@@ -1618,6 +1618,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get copyAction => 'Копіювати';
 
   @override
+  String get copyNotDone => 'Нічого не скопійовано.';
+
+  @override
   String get copyDone =>
       'Дані цього пристрою тепер у вашому обліковому записі.';
 

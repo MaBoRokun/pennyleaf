@@ -2615,6 +2615,12 @@ abstract class AppLocalizations {
   /// **'Copy'**
   String get copyAction;
 
+  /// No description provided for @copyNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was copied.'**
+  String get copyNotDone;
+
   /// No description provided for @copyDone.
   ///
   /// In en, this message translates to:

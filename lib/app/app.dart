@@ -77,7 +77,7 @@ class _DataGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
-    if (session.isLoading) return const BrandScreen();
+    if (session.isLoading) return const _Waiting();
     if (session.hasError) {
       // Only in debug builds, because a message could contain user data.
       assert(() {
@@ -91,11 +91,11 @@ class _DataGate extends ConsumerWidget {
       return _WithDialogs(child: RecoveryScreen(problem: problem));
     }
     final settings = ref.watch(ledgerSettingsProvider);
-    if (!settings.hasValue) return const BrandScreen();
+    if (!settings.hasValue) return const _Waiting();
     if (settings.value == null) {
       // A new device of an existing account: the settings are on their way.
       if (ref.watch(syncProvider) is SyncRunning) {
-        return BrandScreen(
+        return _Waiting(
           children: [Text(context.l10n.syncFirst, textAlign: TextAlign.center)],
         );
       }
@@ -103,6 +103,18 @@ class _DataGate extends ConsumerWidget {
     }
     return ReminderService(child: _AccountEvents(child: child));
   }
+}
+
+/// A scaffold, so that a message from work that continues in the background
+/// has a place to appear.
+class _Waiting extends StatelessWidget {
+  const _Waiting({this.children = const []});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) =>
+      Scaffold(body: BrandScreen(children: children));
 }
 
 /// Keeps sync alive and reacts to links from emails.

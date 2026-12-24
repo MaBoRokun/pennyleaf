@@ -143,6 +143,22 @@ void main() {
     expect(app.databases.names, contains('account-user1'));
   });
 
+  testWidgets('copies nothing before the account was fetched', (tester) async {
+    await start(tester);
+    account_.server.offline = true;
+    await signIn(tester);
+    await tester.tapText('Copy');
+    expect(find.textContaining('Nothing was copied.'), findsOneWidget);
+    expect((await tester.ledger.accounts.all()), isEmpty);
+    account_.server.offline = false;
+    await tester.pump(const Duration(minutes: 1));
+    await tester.pumpAndSettle();
+    await tester.tapText('Start');
+    await tester.open('/settings/sync');
+    await tester.tapOn(find.byIcon(Icons.drive_file_move_outline));
+    expect(await tester.ledger.accounts.all(), hasLength(2));
+  });
+
   testWidgets('a new device fetches the account and skips the setup', (
     tester,
   ) async {

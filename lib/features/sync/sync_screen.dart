@@ -9,6 +9,7 @@ import '../../app/sync_controller.dart';
 import '../../data/preferences.dart';
 import '../../data/sync/account_service.dart';
 import '../../data/sync/sync_server.dart';
+import '../../domain/failure.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/failure_text.dart';
 import '../../ui/theme.dart';
@@ -107,18 +108,12 @@ class _SignInState extends ConsumerState<_SignIn> {
           action: l10n.copyAction,
           destructive: false,
         );
-    final sync = container.read(syncProvider.notifier);
-    await sync.openAccount();
+    await container.read(syncProvider.notifier).openAccount();
     router.go(Routes.home);
     if (!copy) return;
-    final failure = await sync.copyLocalData();
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          failure == null ? l10n.copyDone : failureText(l10n, failure),
-        ),
-      ),
-    );
+    // Read again: the controller now belongs to the account's database.
+    final result = await container.read(syncProvider.notifier).copyLocalData();
+    messenger.showSnackBar(SnackBar(content: Text(_copyText(l10n, result))));
   }
 
   Future<void> _forgot() async {
@@ -196,6 +191,16 @@ class _SignInState extends ConsumerState<_SignIn> {
   }
 }
 
+String _copyText(
+  AppLocalizations l10n,
+  ({SyncProblem? problem, AppFailure? failure}) result,
+) => switch (result) {
+  (problem: final problem?, failure: _) =>
+    '${l10n.copyNotDone} ${syncProblemText(l10n, problem)}',
+  (problem: _, failure: final failure?) => failureText(l10n, failure),
+  _ => l10n.copyDone,
+};
+
 class _Status extends ConsumerWidget {
   const _Status({required this.status});
 
@@ -263,12 +268,9 @@ class _Status extends ConsumerWidget {
           leading: const Icon(Icons.drive_file_move_outline),
           title: Text(l10n.copyTitle),
           onTap: () async {
-            final failure = await controller.copyLocalData();
+            final result = await controller.copyLocalData();
             if (!context.mounted) return;
-            showMessage(
-              context,
-              failure == null ? l10n.copyDone : failureText(l10n, failure),
-            );
+            showMessage(context, _copyText(l10n, result));
           },
         ),
         ListTile(

@@ -831,6 +831,7 @@
   "copyTitle": "Copy the data of this device into the account?",
   "copyText": "Your accounts and entries stay on this device as well. Nothing in the account is replaced.",
   "copyAction": "Copy",
+  "copyNotDone": "Nothing was copied.",
   "copyDone": "The data of this device is in your account now.",
   "signOut": "Sign out",
   "signOutTitle": "Sign out?",

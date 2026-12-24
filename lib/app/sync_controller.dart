@@ -159,9 +159,14 @@ final class SyncController extends Notifier<SyncStatus> {
   }
 
   /// Copies what this device had before into the account. Fetches the account
-  /// first, so that nothing newer is replaced.
-  Future<AppFailure?> copyLocalData() async {
-    await syncNow();
+  /// first, so that nothing newer is replaced, and copies nothing if that did
+  /// not work. Both parts of the result are null after success.
+  Future<({SyncProblem? problem, AppFailure? failure})> copyLocalData() async {
+    // Without an engine nothing was fetched, so nothing may be copied.
+    final problem = _engine == null ? SyncProblem.failed : await syncNow();
+    if (problem != null) {
+      return (problem: problem, failure: null);
+    }
     final db = await ref
         .read(databaseOpenerProvider)
         .open(SessionController.databaseName(SessionKind.local, null));
@@ -171,8 +176,8 @@ final class SyncController extends Notifier<SyncStatus> {
           .sync
           .copyFrom(RecordStore(db));
       return switch (result) {
-        Ok() => null,
-        Err(:final failure) => failure,
+        Ok() => (problem: null, failure: null),
+        Err(:final failure) => (problem: null, failure: failure),
       };
     } finally {
       await db.close();
