@@ -1,0 +1,9 @@
+targets:
+  $default:
+    # Only the database is generated. Scanning less keeps the build fast.
+    sources:
+      - pubspec.yaml
+      - $package$
+      - lib/$lib$
+      - lib/data/**
+      - lib/domain/**

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.wasm binary
+*.jar binary
+*.jks binary
+web/drift_worker.js -diff linguist-generated
+*.g.dart linguist-generated
