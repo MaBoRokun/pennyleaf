@@ -24,15 +24,14 @@ abstract final class BackupCodec {
   static const version = 1;
 
   /// OWASP's recommendation for Argon2id. Files of version 1 always use it, so
-  /// other values need a new version. It runs in the background already, so it
-  /// needs neither isolates nor pauses of its own.
+  /// other values need a new version. It runs in the background already and
+  /// needs no isolates of its own.
   static const _keyDerivation = DartArgon2id(
     memory: 19 * 1024,
     iterations: 2,
     parallelism: 1,
     hashLength: 32,
     maxIsolates: 0,
-    blocksPerProcessingChunk: -1,
   );
 
   static final _magic = ascii.encode('PENNYLEAF');

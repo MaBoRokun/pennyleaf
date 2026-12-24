@@ -36,6 +36,18 @@ What changed:
 Reading balances did not get faster. The difference is within what repeated runs
 show on this machine.
 
+## Backup
+
+Time from choosing "Save to a file" until the system's save dialog is open, with
+455 entries, release build, same emulator:
+
+| Key derivation | Time |
+|---|---|
+| PBKDF2, 600,000 rounds | 11.6 and 11.7 s |
+| Argon2id, 19 MiB, 2 passes | 5.0 s right after the start, then 0.9 and 0.8 s |
+
+In JavaScript, opening a small backup took about 2 s.
+
 ## How to repeat it
 
 ```sh
