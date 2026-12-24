@@ -216,6 +216,17 @@ final class TransactionsRepository extends Repository {
         await store.put(record.value, deleted: deleted);
       });
 
+  /// The account of the entry that was added last.
+  Future<String?> latestAccount() async {
+    final row = await db
+        .customSelect(
+          'SELECT account_id FROM transactions WHERE deleted = 0 '
+          'ORDER BY date DESC, created_at DESC, id LIMIT 1',
+        )
+        .getSingleOrNull();
+    return row?.read<String>('account_id');
+  }
+
   Future<List<String>> payees(String prefix) async {
     final escaped = prefix.toLowerCase().replaceAllMapped(
       RegExp(r'[\\%_]'),
@@ -243,6 +254,14 @@ final class TransactionsRepository extends Repository {
         .get();
     return [for (final r in rows) r.read<String>('tag')];
   });
+
+  Stream<List<ReportLine>> watchReportLines(
+    DateRange range, {
+    String? accountId,
+  }) => watch([
+    db.transactions,
+    db.transactionSplits,
+  ], () => reportLines(range, accountId: accountId));
 
   /// Categorized parts of income and expenses, the input of all reports.
   Future<List<ReportLine>> reportLines(

@@ -34,8 +34,12 @@ AmountResult parseAmount(
   Currency currency, {
   String groupSeparator = ',',
 }) {
+  final normalized = _normalize(text);
+  if (normalized.isEmpty && text.trim().isNotEmpty) {
+    return const AmountInvalid(AmountProblem.notANumber);
+  }
   try {
-    final minor = _Parser(_normalize(text), currency, groupSeparator).parse();
+    final minor = _Parser(normalized, currency, groupSeparator).parse();
     return minor.abs() > maxAmountMinor
         ? const AmountInvalid(AmountProblem.tooLarge)
         : AmountValue(minor);
@@ -52,8 +56,8 @@ String _normalize(String text) => text
     .replaceAll('\u2212', '-')
     .replaceAll('×', '*')
     .replaceAll('÷', '/')
-    // A currency symbol or code may lead or trail the number.
-    .replaceFirst(RegExp(r'^[^\d.,+\-*/]+'), '')
+    // A currency symbol or code may lead, follow a sign, or trail the number.
+    .replaceFirstMapped(RegExp(r'^([+\-]?)[^\d.,+\-*/]+'), (match) => match[1]!)
     .replaceFirst(RegExp(r'[^\d.,+\-*/]+\.?$'), '');
 
 final class _Problem implements Exception {
@@ -164,4 +168,38 @@ final class _Parser {
     }
     return (whole.replaceAll(other, ''), literal.substring(last + 1));
   }
+}
+
+/// Keys of the amount keypad, apart from the digits.
+abstract final class AmountKey {
+  static const separator = '.';
+  static const backspace = '<';
+  static const operators = ['÷', '×', '-', '+'];
+}
+
+/// The keypad text after one key press. Keys that would make the text invalid
+/// are ignored, so the user cannot type a third decimal by accident. The text
+/// always uses a decimal point; the display translates it.
+String pressAmountKey(String text, String key, Currency currency) {
+  if (key == AmountKey.backspace) {
+    return text.isEmpty ? text : text.substring(0, text.length - 1);
+  }
+  final start = text.lastIndexOf(RegExp(r'[÷×+\-]')) + 1;
+  final literal = text.substring(start);
+  if (AmountKey.operators.contains(key)) {
+    if (literal.isNotEmpty) return '$text$key';
+    // The last operator can be changed, but nothing may start with one.
+    return text.isEmpty ? text : '${text.substring(0, text.length - 1)}$key';
+  }
+  final point = literal.indexOf('.');
+  if (key == AmountKey.separator) {
+    if (point >= 0 || currency.decimals == 0) return text;
+    return literal.isEmpty ? '${text}0.' : '$text.';
+  }
+  if (point >= 0) {
+    return literal.length - point > currency.decimals ? text : '$text$key';
+  }
+  if (literal == '0') return '${text.substring(0, start)}$key';
+  // 13 digits exceed the largest amount in every currency.
+  return literal.length >= 13 ? text : '$text$key';
 }

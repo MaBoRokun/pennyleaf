@@ -534,7 +534,7 @@ final class RecordStore {
     List<TransactionRow> rows, {
     bool all = false,
   }) async {
-    final splits = <String, List<Split>>{};
+    final splits = <String, List<SplitPart>>{};
     final tags = <String, List<String>>{};
     // SQLite limits the number of variables in one statement.
     const chunk = 500;

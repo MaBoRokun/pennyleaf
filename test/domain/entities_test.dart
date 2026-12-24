@@ -12,7 +12,7 @@ final day = CalendarDate(2026, 1, 31);
 Transaction tx({
   TransactionKind kind = TransactionKind.expense,
   int minor = -100,
-  List<Split>? splits,
+  List<SplitPart>? splits,
   String? to,
   int? toMinor,
   String payee = '',

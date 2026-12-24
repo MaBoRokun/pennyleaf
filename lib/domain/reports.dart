@@ -208,7 +208,7 @@ typedef BalancePoint = ({CalendarDate date, int minor});
 /// [changes] must also be in ascending order.
 List<BalancePoint> balanceSeries(
   int opening,
-  List<({CalendarDate date, int minor})> changes,
+  List<BalanceChange> changes,
   List<CalendarDate> dates,
 ) {
   var balance = opening;
@@ -225,6 +225,43 @@ List<BalancePoint> balanceSeries(
         }(),
       ),
   ];
+}
+
+typedef BalanceChange = ({CalendarDate date, int minor});
+
+/// Total balance at the end of each of [dates], over several accounts. There
+/// is one series in [base], or one per currency when any rate is missing.
+Map<Currency, List<BalancePoint>> balanceHistory(
+  List<({Money opening, List<BalanceChange> changes})> accounts, {
+  required List<CalendarDate> dates,
+  required RateTable rates,
+  required Currency base,
+}) {
+  final original = <Currency, List<int>>{};
+  for (final account in accounts) {
+    final series = balanceSeries(account.opening.minor, account.changes, dates);
+    final sums = original[account.opening.currency] ??= List.filled(
+      dates.length,
+      0,
+    );
+    for (final (i, point) in series.indexed) {
+      sums[i] = checkedAdd(sums[i], point.minor);
+    }
+  }
+  List<BalancePoint> points(List<int> values) => [
+    for (final (i, date) in dates.indexed) (date: date, minor: values[i]),
+  ];
+  final converted = List.filled(dates.length, 0);
+  for (final MapEntry(key: currency, value: values) in original.entries) {
+    for (final (i, date) in dates.indexed) {
+      final amount = rates.convert(Money(values[i], currency), base, date);
+      if (amount == null) {
+        return {for (final e in original.entries) e.key: points(e.value)};
+      }
+      converted[i] = checkedAdd(converted[i], amount.minor);
+    }
+  }
+  return {base: points(converted)};
 }
 
 /// Change against the previous period in whole percent, or null when there is

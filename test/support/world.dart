@@ -101,7 +101,7 @@ Transaction expense(
   String date = '2026-03-10',
   String category = 'food',
   String accountId = 'a',
-  List<Split>? splits,
+  List<SplitPart>? splits,
   String payee = '',
   String note = '',
   List<String> tags = const [],

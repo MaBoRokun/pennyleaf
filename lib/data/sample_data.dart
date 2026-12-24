@@ -12,7 +12,7 @@ import 'records.dart';
 /// Twelve months of invented data that end on [today]. The same day and
 /// language always give the same records.
 List<Object> sampleRecords(CalendarDate today, String languageCode) {
-  final random = Random(20260);
+  final random = Random(20262);
   final uk = languageCode == 'uk';
   String t(String en, String ukrainian) => uk ? ukrainian : en;
   final uah = Currency.of('UAH');
@@ -95,7 +95,7 @@ List<Object> sampleRecords(CalendarDate today, String languageCode) {
     String accountId,
     int minor, {
     String? category,
-    List<Split>? splits,
+    List<SplitPart>? splits,
     String payee = '',
     String note = '',
     List<String> tags = const [],
@@ -206,7 +206,7 @@ List<Object> sampleRecords(CalendarDate today, String languageCode) {
       toMinor: dollars,
       note: t('Save first', 'Спершу заощадити'),
     );
-    add(on(7), transfer, 'card', -between(2000, 3500), to: 'cash', toMinor: 0);
+    add(on(7), transfer, 'card', -between(3900, 4700), to: 'cash', toMinor: 0);
 
     for (var day = 1; day <= days; day++) {
       if (random.nextInt(5) < 3) {
@@ -366,7 +366,7 @@ List<Object> sampleRecords(CalendarDate today, String languageCode) {
       ),
       rule('music', 9, -19900, 'subscriptions', 'Music', automatic: true),
       budget('b-all', null, 4500000),
-      budget('b-food', 'food', 1500000),
+      budget('b-food', 'food', 1400000),
       budget('b-transport', 'transport', 150000, rollover: true),
       budget('b-clothes', 'clothes', 250000),
     ])

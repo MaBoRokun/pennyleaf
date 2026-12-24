@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart';
-import 'package:flutter/foundation.dart' show compute;
 
 import '../../domain/entities.dart';
 import '../../domain/failure.dart';
+import '../background.dart';
 import '../backup/backup_codec.dart';
 import '../csv/csv_codec.dart';
 import '../csv/csv_export.dart';
@@ -27,10 +27,12 @@ final class FilesRepository extends Repository {
     required super.clock,
     required super.newId,
     required this.transactions,
+    this.background = runInBackground,
     this.backupIterations = BackupCodec.defaultIterations,
   });
 
   final TransactionsRepository transactions;
+  final Background background;
 
   /// Lower only in tests; the value is stored in each file.
   final int backupIterations;
@@ -47,7 +49,7 @@ final class FilesRepository extends Repository {
       for (final r in await store.list(RecordType.category))
         recordId(r.value): r.value as Category,
     };
-    return compute(_encodeCsv, (all, accounts, categories));
+    return background(_encodeCsv, (all, accounts, categories));
   });
 
   Future<Result<CsvInspection>> inspect(
@@ -56,7 +58,7 @@ final class FilesRepository extends Repository {
     CsvEncoding? encoding,
   }) async {
     try {
-      final file = await compute(_inspect, (bytes, encoding, languageCode));
+      final file = await background(_inspect, (bytes, encoding, languageCode));
       return file.rows.isEmpty ? const Err(FileUnreadable()) : Ok(file);
     } on Object {
       return const Err(FileUnreadable());
@@ -76,7 +78,7 @@ final class FilesRepository extends Repository {
       for (final r in await store.list(RecordType.category))
         if (!r.deleted) r.value as Category,
     ];
-    return compute(_plan, (
+    return background(_plan, (
       file,
       mapping,
       CsvContext(
@@ -138,7 +140,7 @@ final class FilesRepository extends Repository {
     final records = {
       for (final type in RecordType.values) type: await store.list(type),
     };
-    return compute(_encodeBackup, (records, password, backupIterations));
+    return background(_encodeBackup, (records, password, backupIterations));
   });
 
   /// Checks the whole file first, then replaces everything in one database
@@ -146,7 +148,7 @@ final class FilesRepository extends Repository {
   Future<Result<void>> restoreBackup(Uint8List file, String password) async {
     final Map<RecordType, List<StoredRecord>> records;
     try {
-      records = await compute(_decodeBackup, (file, password));
+      records = await background(_decodeBackup, (file, password));
     } on AppFailure catch (failure) {
       return Err(failure);
     } on Object {

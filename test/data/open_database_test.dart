@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pennyleaf/data/database_opener.dart';
 import 'package:pennyleaf/data/open_database.dart';
 import 'package:pennyleaf/data/records.dart';
 import 'package:pennyleaf/domain/currency.dart';

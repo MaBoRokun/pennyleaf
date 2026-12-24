@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/database_opener.dart';
+import '../data/preferences.dart';
+import '../features/lock/lock.dart';
+import '../features/onboarding/onboarding.dart';
+import '../l10n/l10n.dart';
+import '../ui/brand.dart';
+import '../ui/theme.dart';
+import '../ui/widgets.dart';
+import 'providers.dart';
+import 'reminder_service.dart';
+import 'router.dart';
+
+class PennyleafApp extends ConsumerWidget {
+  const PennyleafApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preferences = ref.watch(preferencesProvider);
+    return MaterialApp.router(
+      onGenerateTitle: (context) => context.l10n.appName,
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: switch (preferences.theme) {
+        ThemeChoice.system => ThemeMode.system,
+        ThemeChoice.light => ThemeMode.light,
+        ThemeChoice.dark => ThemeMode.dark,
+      },
+      locale: switch (preferences.languageCode) {
+        final String code => Locale(code),
+        null => null,
+      },
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => AmountPrivacy(
+        hidden: preferences.hideAmounts,
+        child: LockGate(child: _DataGate(child: child!)),
+      ),
+    );
+  }
+}
+
+/// Shows the app only when its database is open and set up.
+class _DataGate extends ConsumerWidget {
+  const _DataGate({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionProvider);
+    if (session.isLoading) return const BrandScreen();
+    if (session.hasError) {
+      final problem = switch (session.error) {
+        DatabaseUnavailable(:final problem) => problem,
+        _ => DatabaseProblem.unreadable,
+      };
+      return _WithDialogs(child: RecoveryScreen(problem: problem));
+    }
+    final settings = ref.watch(ledgerSettingsProvider);
+    if (!settings.hasValue) return const BrandScreen();
+    if (settings.value == null) {
+      return const _WithDialogs(child: WelcomeScreen());
+    }
+    return ReminderService(child: child);
+  }
+}
+
+/// These screens replace the router, so they bring their own navigator.
+class _WithDialogs extends StatelessWidget {
+  const _WithDialogs({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => HeroControllerScope.none(
+    child: Navigator(
+      onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => child),
+    ),
+  );
+}

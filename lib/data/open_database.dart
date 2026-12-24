@@ -8,15 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/common.dart';
 
 import 'database.dart';
-
-/// Why the database cannot be used. The app shows a recovery screen and leaves
-/// the files alone until the user decides.
-enum DatabaseProblem { keyLost, unreadable }
-
-final class DatabaseUnavailable implements Exception {
-  const DatabaseUnavailable(this.problem);
-  final DatabaseProblem problem;
-}
+import 'database_opener.dart';
 
 /// Small seam over secure storage, so tests can lose the key.
 abstract interface class KeyStore {
@@ -45,7 +37,7 @@ final class SecureKeyStore implements KeyStore {
 }
 
 /// Opens the encrypted database files of this device.
-final class DatabaseFiles {
+final class DatabaseFiles implements DatabaseOpener {
   DatabaseFiles({
     required this.keys,
     Future<Directory> Function()? directory,
@@ -63,6 +55,7 @@ final class DatabaseFiles {
       File(p.join((await _directory()).path, '$name.db'));
 
   /// Opens [name] and proves that it can be read.
+  @override
   Future<AppDatabase> open(String name) async {
     final target = await file(name);
     final key = await _key();
@@ -114,6 +107,7 @@ final class DatabaseFiles {
 
   /// Moves unreadable files aside for a fresh start. They are kept, because a
   /// later version or a specialist may still recover them.
+  @override
   Future<void> setAside(DateTime now) async {
     final directory = await _directory();
     final target = Directory(
@@ -127,6 +121,7 @@ final class DatabaseFiles {
     }
   }
 
+  @override
   Future<void> delete(String name) async {
     final target = await file(name);
     for (final suffix in ['', '-wal', '-shm', '-journal']) {

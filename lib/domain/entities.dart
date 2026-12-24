@@ -60,7 +60,7 @@ final class Category {
 enum TransactionKind { expense, income, transfer, adjustment }
 
 /// Part of a transaction that belongs to one category.
-typedef Split = ({String categoryId, int minor});
+typedef SplitPart = ({String categoryId, int minor});
 
 /// One financial event.
 ///
@@ -92,7 +92,7 @@ final class Transaction {
   final int minor;
   final String? toAccountId;
   final int? toMinor;
-  final List<Split> splits;
+  final List<SplitPart> splits;
   final String payee;
   final String note;
   final List<String> tags;
@@ -146,7 +146,8 @@ TransactionProblem? validateTransaction(Transaction t) {
       if (t.splits.isEmpty || t.splits.length > maxSplits) {
         return TransactionProblem.missingCategory;
       }
-      if (t.splits.any((s) => s.minor == 0) ||
+      // One sign for all parts, so that scaling them to a new total is safe.
+      if (t.splits.any((s) => s.minor.sign != t.minor.sign) ||
           checkedSum(t.splits.map((s) => s.minor)) != t.minor) {
         return TransactionProblem.splitMismatch;
       }
@@ -157,7 +158,11 @@ TransactionProblem? validateTransaction(Transaction t) {
 }
 
 /// Rescales splits after the total changed, keeping their proportions.
-List<Split> rescaleSplits(List<Split> splits, int newTotal, Currency currency) {
+List<SplitPart> rescaleSplits(
+  List<SplitPart> splits,
+  int newTotal,
+  Currency currency,
+) {
   if (splits.isEmpty) return const [];
   final parts = Money(
     newTotal,

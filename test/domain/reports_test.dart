@@ -152,6 +152,31 @@ void main() {
     expect(series.last.date, d('2026-01-04'));
   });
 
+  test('balance history adds accounts and falls back to each currency', () {
+    final accounts = [
+      (
+        opening: Money(1000, uah),
+        changes: [(date: d('2026-01-06'), minor: -100)],
+      ),
+      (opening: Money(500, uah), changes: <BalanceChange>[]),
+      (opening: Money(10, usd), changes: [(date: d('2026-01-06'), minor: 5)]),
+    ];
+    Map<Currency, List<int>> history(List<String> dates) => balanceHistory(
+      accounts,
+      dates: [for (final date in dates) d(date)],
+      rates: rates,
+      base: uah,
+    ).map((c, points) => MapEntry(c, [for (final p in points) p.minor]));
+
+    expect(history(['2026-01-05', '2026-02-01']), {
+      uah: [1500 + 400, 1400 + 630],
+    });
+    expect(history(['2026-01-01', '2026-02-01']), {
+      uah: [1500, 1400],
+      usd: [10, 15],
+    });
+  });
+
   test('change is only given when it means something', () {
     expect(percentChange(150, 100), 50);
     expect(percentChange(0, 100), -100);

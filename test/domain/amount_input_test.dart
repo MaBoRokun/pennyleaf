@@ -32,6 +32,8 @@ void main() {
     '0,500': AmountProblem.tooManyDecimals,
     '1.234': AmountProblem.tooManyDecimals,
     '-5': -500,
+    '\u2212₴1,234.50': -123450,
+    '-USD 5': -500,
     '\u22125': -500,
     '+5': 500,
     '.5': 50,
@@ -54,7 +56,8 @@ void main() {
     '-': AmountProblem.incomplete,
     '': AmountProblem.empty,
     '  ': AmountProblem.empty,
-    'abc': AmountProblem.empty,
+    'abc': AmountProblem.notANumber,
+    '₴': AmountProblem.notANumber,
     '1a2': AmountProblem.notANumber,
     '1+*2': AmountProblem.notANumber,
     '12,34,567': AmountProblem.notANumber,
@@ -82,5 +85,38 @@ void main() {
       parse(Money(minor, currency).toDecimalString(), currency: currency),
       minor,
     );
+  });
+
+  group('keypad', () {
+    String type(String keys, [Currency? currency]) => keys
+        .split('')
+        .fold('', (text, key) => pressAmountKey(text, key, currency ?? uah));
+
+    test('builds only valid text', () {
+      expect(type('12.345'), '12.34');
+      expect(type('1.2.3'), '1.23');
+      expect(type('.5'), '0.5');
+      expect(type('007'), '7');
+      expect(type('1.5', jpy), '15');
+      expect(type('1' * 20), '1' * 13);
+      expect(type('+5'), '5');
+      expect(type('5+×3'), '5×3');
+      expect(type('5+.5'), '5+0.5');
+      expect(type('5+05'), '5+5');
+      expect(type('12<<<3'), '3');
+    });
+
+    forAll('never produces text that is not a number', (r) {
+      const keys = ['0', '1', '5', '9', '.', '<', '÷', '×', '-', '+'];
+      var text = '';
+      for (var i = 0; i < 30; i++) {
+        text = pressAmountKey(text, keys[r.nextInt(keys.length)], uah);
+        expect(
+          parse(text),
+          isNot(anyOf(AmountProblem.notANumber, AmountProblem.tooManyDecimals)),
+          reason: text,
+        );
+      }
+    });
   });
 }

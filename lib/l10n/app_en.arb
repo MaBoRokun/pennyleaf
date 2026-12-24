@@ -2,5 +2,780 @@
   "@@locale": "en",
   "appName": "Pennyleaf",
   "cancel": "Cancel",
-  "amountHidden": "Amount hidden"
+  "save": "Save",
+  "delete": "Delete",
+  "undo": "Undo",
+  "edit": "Edit",
+  "close": "Close",
+  "retry": "Try again",
+  "continueAction": "Continue",
+  "discard": "Discard",
+  "seeAll": "See all",
+  "add": "Add",
+  "amountHidden": "Amount hidden",
+  "loading": "Loading",
+  "lockTitle": "Pennyleaf is locked",
+  "lockReason": "Unlock Pennyleaf",
+  "unlock": "Unlock",
+  "lockCancelled": "Unlocking was cancelled. Press Unlock to try again.",
+  "lockLockedOut": "Too many attempts. Wait a moment, or unlock with your PIN, pattern or password.",
+  "lockNoCredentials": "This device has no screen lock. Set one up in the system settings, then come back.",
+  "lockUnavailable": "The device could not check your identity. Restart it and try again.",
+  "problemZeroAmount": "Enter an amount other than zero.",
+  "problemAmountTooLarge": "This amount is too large. Enter a smaller one.",
+  "problemSameAccount": "Choose two different accounts.",
+  "problemMissingReceiver": "Choose the receiving account and amount.",
+  "problemTransferAmounts": "Check both amounts of this transfer.",
+  "problemSplitMismatch": "The parts do not add up to the total. Change them or the total.",
+  "problemMissingCategory": "Choose a category.",
+  "problemTextTooLong": "The text is too long. Shorten the payee, note or tags.",
+  "failureInvalidName": "Enter a name of up to 80 characters.",
+  "failureCurrencyLocked": "{count, plural, one{The currency cannot change, because this account has 1 entry. Create a new account instead.} other{The currency cannot change, because this account has {count} entries. Create a new account instead.}}",
+  "@failureCurrencyLocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureDifferentCurrencies": "These two use different currencies. Choose one with the same currency.",
+  "failureCategoryInUse": "{count, plural, one{1 entry uses this category. Merge it into another category instead.} other{{count} entries use this category. Merge it into another category instead.}}",
+  "@failureCategoryInUse": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureCategoryLevel": "This would break the two category levels. Move or merge the subcategories first.",
+  "failureBudgetExists": "This category already has a budget. Edit that one instead.",
+  "failureTotalTooLarge": "The total would be too large to stay exact. Check the amount.",
+  "failureNotFound": "This entry no longer exists. Go back and refresh the list.",
+  "failureStorageFull": "Your device is out of storage, so nothing was saved. Free some space and try again.",
+  "failureBackupUnreadable": "This is not a Pennyleaf backup, or the file is damaged. Your data has not changed. Choose another file.",
+  "failureBackupPassword": "The password is wrong or the file was changed. Your data has not changed. Check the password and try again.",
+  "failureBackupTooNew": "A newer version of Pennyleaf made this backup. Update the app, then restore it.",
+  "failureFileUnreadable": "This file is empty or not a table. Choose a CSV file.",
+  "failureCancelled": "Cancelled. Nothing was saved.",
+  "failureUnexpected": "Something went wrong and nothing was saved. Try again.",
+  "welcomeTitle": "Know where your money goes",
+  "welcomeText": "Everything stays on this device, encrypted. No account needed.",
+  "welcomeCurrency": "Your main currency",
+  "welcomeStart": "Start",
+  "welcomeSample": "Explore with sample data",
+  "welcomeRestore": "Restore a backup",
+  "sampleBanner": "You are looking at sample data.",
+  "sampleLeave": "Use my own",
+  "demoBanner": "Web demo with sample data. App lock, reminders and sync work only in the phone app.",
+  "recoveryTitle": "Your data cannot be opened",
+  "recoveryKeyLost": "The key that protects your data is missing on this device. This happens after some system resets. Your files are still here, but they cannot be read without the key.",
+  "recoveryUnreadable": "The data file is damaged or cannot be read. Restarting the device sometimes helps.",
+  "recoveryRestore": "Restore from a backup",
+  "recoveryFresh": "Start with an empty app",
+  "recoveryFreshTitle": "Start over?",
+  "recoveryFreshText": "The app starts empty. The unreadable files are kept on this device, but the app will not use them.",
+  "recoveryFreshAction": "Start over",
+  "navHome": "Overview",
+  "navTransactions": "Entries",
+  "navPlan": "Plan",
+  "navReports": "Reports",
+  "settings": "Settings",
+  "hideAmounts": "Hide amounts",
+  "showAmounts": "Show amounts",
+  "addTransaction": "Add entry",
+  "currencySearch": "Search currencies",
+  "restoreRunning": "Restoring…",
+  "restoreDone": "Your data is restored.",
+  "password": "Password",
+  "passwordRepeat": "Repeat the password",
+  "passwordTitle": "Password of this backup",
+  "passwordNewTitle": "Protect the backup",
+  "passwordWarning": "Without this password nobody can open the backup, including you. It cannot be reset.",
+  "passwordEmpty": "Enter the password.",
+  "passwordTooShort": "Use at least 8 characters.",
+  "passwordMismatch": "The passwords are different.",
+  "passwordShow": "Show password",
+  "passwordHide": "Hide password",
+  "exportSave": "Save to a file",
+  "exportShare": "Share",
+  "exportRunning": "Preparing the file…",
+  "exportSaved": "Saved {name}",
+  "@exportSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "The file could not be written. Choose another place and try again.",
+  "backupTitle": "Backup",
+  "backupText": "A backup is one encrypted file with everything in the app. Keep it somewhere other than this phone.",
+  "backupCreate": "Create a backup",
+  "restoreText": "Restoring replaces everything in the app with the content of the file.",
+  "restoreAction": "Restore",
+  "restoreConfirmTitle": "Replace all current data?",
+  "restoreConfirmText": "Everything in the app now will be replaced by the backup. Create a backup of the current data first if you may need it.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "done": "Done",
+  "remove": "Remove",
+  "less": "Less",
+  "more": "More",
+  "paste": "Paste",
+  "date": "Date",
+  "amount": "Amount",
+  "amountSent": "You send",
+  "amountReceived": "They receive",
+  "amountInvalid": "Not an amount",
+  "amountDivisionByZero": "Cannot divide by zero",
+  "pasteFailed": "The copied text is not an amount.",
+  "keySeparator": "Decimal separator",
+  "keyBackspace": "Delete last digit. Hold to clear.",
+  "keyDivide": "Divide",
+  "keyMultiply": "Multiply",
+  "keyMinus": "Minus",
+  "keyPlus": "Plus",
+  "kindExpense": "Expense",
+  "kindIncome": "Income",
+  "kindTransfer": "Transfer",
+  "kindAdjustment": "Balance adjustment",
+  "account": "Account",
+  "fromAccount": "From account",
+  "toAccount": "To account",
+  "chooseAccount": "Choose an account",
+  "chooseReceiver": "Where to?",
+  "swapAccounts": "Swap accounts",
+  "category": "Category",
+  "chooseCategory": "Choose",
+  "split": "Split",
+  "splitTitle": "Split between categories",
+  "splitNeedsAmount": "Enter the total first.",
+  "splitTotal": "Total: {amount}",
+  "@splitTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitAdd": "Add a part",
+  "splitRemove": "Remove this part",
+  "splitFillRest": "Put the rest here",
+  "splitRest": "Left to divide: {amount}",
+  "@splitRest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitComplete": "The parts match the total.",
+  "payee": "Payee",
+  "note": "Note",
+  "tags": "Tags",
+  "tagsHint": "Separate with commas",
+  "refund": "Refund",
+  "refundHint": "Money came back, so it reduces spending.",
+  "incomeReturned": "Returned income",
+  "incomeReturnedHint": "You paid it back, so it reduces income.",
+  "editTransaction": "Edit entry",
+  "transactionDeleted": "Entry deleted",
+  "duplicate": "Duplicate",
+  "discardTitle": "Discard changes?",
+  "discardText": "What you entered will be lost.",
+  "draftRestored": "Your unsaved entry is back.",
+  "notFoundTitle": "Nothing here",
+  "repeat": "Repeat",
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "everyDays": "{count, plural, one{Every day} other{Every {count} days}}",
+  "@everyDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyWeeks": "{count, plural, one{Every week} other{Every {count} weeks}}",
+  "@everyWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyMonths": "{count, plural, one{Every month} other{Every {count} months}}",
+  "@everyMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "everyYears": "{count, plural, one{Every year} other{Every {count} years}}",
+  "@everyYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "endNever": "No end",
+  "endOnDate": "Until a date",
+  "endUntil": "Until {date}",
+  "@endUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endAfterCount": "A number of times",
+  "times": "{count, plural, one{1 time} other{{count} times}}",
+  "@times": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleAutomatic": "Add automatically",
+  "ruleAutomaticOn": "Entries appear on their date.",
+  "ruleAutomaticOff": "You confirm each entry first.",
+  "ruleNew": "New recurring entry",
+  "ruleEdit": "Edit recurring entry",
+  "splitInto": "{count, plural, one{1 category} other{{count} categories}}",
+  "@splitInto": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountDeletedName": "{name} (deleted)",
+  "@accountDeletedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Search payee, note or tag",
+  "filters": "Filters",
+  "filtersActive": "Filters, active",
+  "filtersClear": "Clear",
+  "filtersApply": "Show",
+  "clear": "Clear",
+  "any": "Any",
+  "dateRange": "Dates",
+  "amountFrom": "Amount from",
+  "amountTo": "Amount to",
+  "transactionsEmptyTitle": "No entries yet",
+  "transactionsEmptyText": "Add your first expense. It takes a few seconds.",
+  "searchEmptyTitle": "Nothing found",
+  "searchEmptyText": "Try other words or fewer filters.",
+  "loadFailedTitle": "This could not be loaded",
+  "loadFailedText": "Your data is safe. Go back and open this screen again.",
+  "totalBalance": "Total balance",
+  "addRateForTotal": "Add exchange rates to see one total in {currency}",
+  "@addRateForTotal": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "spending": "Spending",
+  "income": "Income",
+  "recent": "Recent",
+  "draftWaiting": "You have an unsaved entry.",
+  "waitingTitle": "Waiting for you",
+  "accounts": "Accounts",
+  "accountAdd": "Add account",
+  "accountEdit": "Edit account",
+  "accountsEmptyTitle": "Where is your money?",
+  "accountsEmptyText": "Add your first account: a card, cash or savings.",
+  "accountCash": "Cash",
+  "accountCard": "Card",
+  "accountSavings": "Savings",
+  "accountCredit": "Credit",
+  "accountNoEntries": "No entries on this account yet.",
+  "reorder": "Drag to reorder",
+  "archive": "Archive",
+  "unarchive": "Move out of the archive",
+  "archived": "Archived",
+  "adjustBalance": "Correct the balance",
+  "adjustBalanceText": "Enter how much is really there. The difference is added as a visible entry.",
+  "adjustBalanceField": "Real balance",
+  "accountDeleteTitle": "Delete “{name}”?",
+  "@accountDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteEmpty": "This account has no entries.",
+  "accountDeleteText": "{count, plural, one{It has 1 entry. What should happen to it?} other{It has {count} entries. What should happen to them?}}",
+  "@accountDeleteText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountDeleteMove": "Move them to another account",
+  "accountDeleteMoveText": "The balance moves with them.",
+  "accountDeleteAll": "Delete them too",
+  "accountDeleteAllText": "Balances of your other accounts stay the same.",
+  "name": "Name",
+  "currency": "Currency",
+  "openingBalance": "Opening balance",
+  "openingBalanceHint": "How much was there before your first entry.",
+  "openingBalanceCredit": "Enter debt as a negative amount, such as -500.",
+  "color": "Color",
+  "icon": "Icon",
+  "colorNumber": "Color {number}",
+  "@colorNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "iconNumber": "Icon {number}",
+  "@iconNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "categories": "Categories",
+  "categoryAdd": "Add category",
+  "categoryEdit": "Edit category",
+  "categoriesEmptyTitle": "No categories",
+  "categoriesEmptyText": "Add one to sort your entries.",
+  "categoryParent": "Part of",
+  "categoryNoParent": "Nothing, it is a main category",
+  "categoryMerge": "Merge into another",
+  "categoryMergeTitle": "Merge categories?",
+  "categoryMergeText": "Entries, recurring entries, subcategories and the budget of “{from}” move to “{to}”. This cannot be undone.",
+  "@categoryMergeText": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDeleteTitle": "Delete “{name}”?",
+  "@categoryDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDeleteText": "Its budget is deleted too. If entries use this category, you choose where they go.",
+  "budgets": "Budgets",
+  "budgetAdd": "Add budget",
+  "budgetEdit": "Edit budget",
+  "budgetEditNamed": "Edit budget {name}",
+  "@budgetEditNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverall": "All spending",
+  "budgetForCategory": "One category",
+  "budgetLimit": "Limit per month",
+  "budgetLimitInvalid": "Enter an amount above zero.",
+  "budgetLimitHint": "The new limit applies from this month. Earlier months keep theirs.",
+  "budgetRollover": "Carry over the difference",
+  "budgetRolloverText": "What you do not spend is added to the next month. Overspending is taken from it.",
+  "budgetDelete": "Delete budget",
+  "budgetDeleteTitle": "Delete this budget?",
+  "budgetDeleteText": "Your entries stay. The limits of earlier months are deleted too.",
+  "budgetsEmptyTitle": "No budgets yet",
+  "budgetsEmptyText": "Set a monthly limit and see early whether you are on track.",
+  "budgetsEmptyPast": "There was no budget in this month.",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "{amount} over",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOf": "{spent} of {limit}",
+  "@budgetOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPace": "At this pace: {amount}",
+  "@budgetPace": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCarried": "From earlier months: {amount}",
+  "@budgetCarried": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetUnconverted": "Not included, no exchange rate: {amount}",
+  "@budgetUnconverted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodPrevious": "Previous period",
+  "periodNext": "Next period",
+  "recurring": "Recurring",
+  "rulesTitle": "All recurring entries",
+  "rulesEmptyTitle": "Nothing repeats yet",
+  "rulesEmptyText": "Add rent, salary or subscriptions once and stop typing them.",
+  "ruleAdd": "Add recurring entry",
+  "ruleModeAutomatic": "automatic",
+  "ruleModeAsk": "asks first",
+  "ruleDeleteNamed": "Delete {name}",
+  "@ruleDeleteNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDeleteTitle": "Delete this recurring entry?",
+  "ruleDeleteText": "Entries it already created stay.",
+  "ruleDeleteFuture": "{count, plural, one{Past entries stay. 1 entry is dated in the future. Delete it too?} other{Past entries stay. {count} entries are dated in the future. Delete them too?}}",
+  "@ruleDeleteFuture": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleDeleteKeep": "Keep them",
+  "ruleDeleteWithFuture": "Delete them too",
+  "upcomingTitle": "Coming up",
+  "occurrenceConfirm": "Add it",
+  "occurrenceSkip": "Skip",
+  "editOccurrence": "Edit only this one",
+  "editRule": "Edit the whole rule",
+  "editRuleHint": "Past entries do not change.",
+  "spanMonth": "Month",
+  "spanQuarter": "3 months",
+  "spanYear": "Year",
+  "period": "Period",
+  "reportFlow": "Income and spending",
+  "reportBalance": "Balance",
+  "reportEmptyTitle": "Nothing to report yet",
+  "reportEmptyText": "Reports appear after your first entries.",
+  "reportEmptyPeriod": "No income or spending in this period.",
+  "reportMissingRate": "An exchange rate is missing, so each currency is shown separately. Add rates",
+  "otherCategories": "{count, plural, other{Other ({count} categories)}}",
+  "@otherCategories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sliceRefunds": "More came back than was spent",
+  "compareSame": "Same as the previous period",
+  "compareMore": "{percent} more than the previous period",
+  "@compareMore": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "compareLess": "{percent} less than the previous period",
+  "@compareLess": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "compareNothing": "Nothing to compare with in the previous period",
+  "donutSummary": "{title}: {total}. {parts}",
+  "@donutSummary": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "donutEmpty": "{title}: nothing in this period",
+  "@donutEmpty": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "flowSemantics": "{period}: income {income}, spending {spending}",
+  "@flowSemantics": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "spending": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceSemantics": "{date}: {amount}",
+  "@balanceSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showTable": "Show as a table",
+  "rates": "Exchange rates",
+  "rateAdd": "Add rate",
+  "ratesEmptyTitle": "No exchange rates",
+  "ratesEmptyText": "Add a rate to see all currencies in one total. The app never looks rates up.",
+  "rateLine": "1 {from} = {rate} {to}",
+  "@rateLine": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSince": "From {date}",
+  "@rateSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rateFrom": "Valid from",
+  "rateValue": "1 {from} in {to}",
+  "@rateValue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "rateInvalid": "Enter a rate above zero, such as 41.25.",
+  "rateSameCurrency": "Choose a currency other than your main one.",
+  "rateDeleted": "Rate deleted",
+  "settingsMoney": "Money",
+  "settingsPrivacy": "Privacy",
+  "settingsReminders": "Reminders",
+  "settingsData": "Your data",
+  "settingsLook": "Appearance",
+  "settingsAbout": "About",
+  "baseCurrency": "Main currency",
+  "monthStart": "Start of the month",
+  "monthStartDay": "Day {day}",
+  "@monthStartDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "monthStartText": "Budgets and reports count from this day, for example your payday.",
+  "hideAmountsText": "Amounts are masked until you show them again.",
+  "appLock": "App lock",
+  "appLockText": "Fingerprint, face or the device PIN",
+  "lockAtOnce": "At once",
+  "lockAfterMinute": "After 1 minute",
+  "lockAfterFive": "After 5 minutes",
+  "remindRecurring": "Upcoming recurring entries",
+  "remindBudgets": "Budgets at 80% and 100%",
+  "remindersDenied": "Notifications are off for Pennyleaf. Allow them in the system settings, then turn this on.",
+  "exportCsv": "Export to CSV",
+  "exportCsvText": "A table for spreadsheet programs. It is not encrypted.",
+  "importCsv": "Import from CSV",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "sampleSafe": "Your own data stays separate.",
+  "licenses": "Licenses",
+  "importTitle": "Bring your history with you",
+  "importText": "Choose a CSV file from your bank or another app. You see everything before it is saved.",
+  "importChoose": "Choose a file",
+  "importRunning": "Importing…",
+  "importDone": "{count, plural, one{1 entry imported} other{{count} entries imported}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneText": "They are in your list now.",
+  "importOwnFile": "This file was made by Pennyleaf, so no settings are needed.",
+  "importMapping": "What is in each column?",
+  "importAccount": "Account for rows without one",
+  "importColumn": "Column {number}",
+  "@importColumn": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoColumn": "Not in the file",
+  "importDateOrder": "How are dates written?",
+  "dateOrderYmd": "Year, month, day",
+  "dateOrderDmy": "Day, month, year",
+  "dateOrderMdy": "Month, day, year",
+  "importHeader": "The first row contains names",
+  "importDecimalComma": "Comma before decimals",
+  "importPositiveSpending": "Positive amounts are spending",
+  "importEncoding": "Text encoding",
+  "importEncodingAuto": "Detect automatically",
+  "importNeedsDateOrder": "Dates in this file can be read in more than one way. Choose the right order above.",
+  "importNeedsColumns": "Choose the columns with the date and the amount.",
+  "importPreview": "Preview",
+  "importNewEntries": "{count, plural, =0{No new entries} one{1 new entry} other{{count} new entries}}",
+  "@importNewEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importNewAccounts": "New accounts: {names}",
+  "@importNewAccounts": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "importNewCategories": "New categories: {names}",
+  "@importNewCategories": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "importDuplicates": "{count, plural, one{Import 1 duplicate too} other{Import {count} duplicates too}}",
+  "@importDuplicates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDuplicatesText": "The same date, amount, account and payee are already in the app.",
+  "importProblems": "{count, plural, one{1 row cannot be imported:} other{{count} rows cannot be imported:}}",
+  "@importProblems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importProblemLine": "Line {line}: {problem}",
+  "@importProblemLine": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "importProblemsMore": "{count, plural, other{and {count} more}}",
+  "@importProblemsMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importAction": "{count, plural, =0{Nothing to import} one{Import 1 entry} other{Import {count} entries}}",
+  "@importAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvBadDate": "the date is not readable",
+  "csvBadAmount": "the amount is not readable",
+  "csvZeroAmount": "the amount is zero",
+  "csvBadCurrency": "the currency code is unknown",
+  "csvCurrencyMismatch": "the account uses another currency",
+  "csvIncomplete": "something is missing",
+  "csvTextTooLong": "a text is too long",
+  "remindTitle": "{count, plural, one{A recurring entry is due today} other{{count} recurring entries are due today}}",
+  "@remindTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindPrivate": "Open Pennyleaf to see it.",
+  "remindBudgetPrivate": "A budget",
+  "remindBudgetNear": "80% of the budget is used.",
+  "remindBudgetOver": "The budget is used up."
 }
