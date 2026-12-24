@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart' show LiveWidgetController, find;
 import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/app/app.dart';
 import 'package:pennyleaf/app/providers.dart';
@@ -52,21 +52,20 @@ Future<void> main() async {
   final frames = <FrameTiming>[];
   SchedulerBinding.instance.addTimingsCallback(frames.addAll);
 
-  await _until(() => find.byType(TransactionTile).evaluate().isNotEmpty);
+  await _until(() => _find<TransactionTile>().isNotEmpty);
   _report('start', {'mainToEntriesMs': sinceMain.elapsedMilliseconds});
   await Future<void>.delayed(const Duration(seconds: 3));
 
-  final controller = LiveWidgetController(WidgetsBinding.instance);
   final router = container.read(routerProvider)..go('/transactions');
-  await _until(() => find.byType(TransactionTile).evaluate().length > 8);
+  await _until(() => _find<TransactionsScreen>().isNotEmpty);
   await Future<void>.delayed(const Duration(seconds: 2));
   frames.clear();
-  final list = find.byType(TransactionTile).evaluate().first;
-  final center = (list.renderObject! as RenderBox).localToGlobal(
-    const Offset(150, 300),
+  final view = PlatformDispatcher.instance.views.first;
+  final center = (view.physicalSize / view.devicePixelRatio).center(
+    Offset.zero,
   );
   for (var i = 0; i < 12; i++) {
-    await controller.flingFrom(center, const Offset(0, -400), 4000);
+    await _fling(center);
     await Future<void>.delayed(const Duration(milliseconds: 900));
   }
   _report('scroll', _summary(frames));
@@ -75,14 +74,16 @@ Future<void> main() async {
     final watch = Stopwatch()..start();
     if (span == 'Month') {
       router.go('/reports');
-      await _until(() => find.byType(DonutChart).evaluate().isNotEmpty);
+      await _until(() => _find<DonutChart>().isNotEmpty);
     } else {
-      final before = find.byType(DonutChart).evaluate().first.widget;
+      final before = _find<DonutChart>().first.widget;
       frames.clear();
-      await controller.tap(find.text('Year'));
-      await _until(
-        () => find.byType(DonutChart).evaluate().first.widget != before,
+      final year = _find<Text>().firstWhere(
+        (e) => (e.widget as Text).data == 'Year',
       );
+      final box = year.renderObject! as RenderBox;
+      await _tap(box.localToGlobal(box.size.center(Offset.zero)));
+      await _until(() => _find<DonutChart>().first.widget != before);
     }
     _report('report$span', {'ms': watch.elapsedMilliseconds});
     await Future<void>.delayed(const Duration(seconds: 2));
@@ -141,6 +142,54 @@ Future<bool> _fill(DatabaseFiles files) async {
   });
   await db.close();
   return true;
+}
+
+/// Elements with a widget of type [W] on the visible route.
+List<Element> _find<W extends Widget>() {
+  final found = <Element>[];
+  void visit(Element element) {
+    if (element.widget is W) found.add(element);
+    element.debugVisitOnstageChildren(visit);
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+  return found;
+}
+
+int _pointer = 100;
+
+void _send(PointerEvent event) =>
+    GestureBinding.instance.handlePointerEvent(event);
+
+Future<void> _tap(Offset at) async {
+  final pointer = _pointer++;
+  _send(PointerDownEvent(pointer: pointer, position: at));
+  await Future<void>.delayed(const Duration(milliseconds: 40));
+  _send(PointerUpEvent(pointer: pointer, position: at));
+}
+
+/// A quick swipe upwards: 400 pixels in 100 ms.
+Future<void> _fling(Offset from) async {
+  final pointer = _pointer++;
+  final watch = Stopwatch()..start();
+  var last = from;
+  _send(PointerDownEvent(pointer: pointer, position: from));
+  while (watch.elapsedMilliseconds < 100) {
+    await Future<void>.delayed(const Duration(milliseconds: 8));
+    final next = from - Offset(0, 4.0 * watch.elapsedMilliseconds);
+    _send(
+      PointerMoveEvent(
+        pointer: pointer,
+        position: next,
+        delta: next - last,
+        timeStamp: watch.elapsed,
+      ),
+    );
+    last = next;
+  }
+  _send(
+    PointerUpEvent(pointer: pointer, position: last, timeStamp: watch.elapsed),
+  );
 }
 
 Future<void> _until(bool Function() ready) async {
