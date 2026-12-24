@@ -184,7 +184,8 @@ final class AccountsRepository extends Repository {
           }
         }
         for (final rule in await _rulesUsing(id)) {
-          await store.put(rule, deleted: true);
+          final moved = target == null ? null : _moveRule(rule, id, target.id);
+          await store.put(moved ?? rule, deleted: moved == null);
         }
         if (target != null) {
           final opening = checkedAdd(target.openingMinor, account.openingMinor);
@@ -195,6 +196,19 @@ final class AccountsRepository extends Repository {
         }
         await store.put(account, deleted: true);
       });
+
+  /// The rule for another account, or null for a transfer between the two.
+  static RecurringRule? _moveRule(RecurringRule rule, String from, String to) {
+    final t = _moved(rule.template, from, to);
+    if (t.accountId == t.toAccountId) return null;
+    return RecurringRule(
+      id: rule.id,
+      schedule: rule.schedule,
+      template: t,
+      automatic: rule.automatic,
+      activeFrom: rule.activeFrom,
+    );
+  }
 
   /// The other side of a transfer becomes an adjustment, so deleting one
   /// account never changes the balance of another.
@@ -218,9 +232,8 @@ final class AccountsRepository extends Repository {
   }
 
   Future<void> _moveTo(String from, String to, Transaction t) async {
-    final accountId = t.accountId == from ? to : t.accountId;
-    final toAccountId = t.toAccountId == from ? to : t.toAccountId;
-    if (accountId == toAccountId) {
+    final moved = _moved(t, from, to);
+    if (moved.accountId == moved.toAccountId) {
       // A transfer between the two accounts is now internal. Both sides are in
       // one currency, but a difference, such as a fee, must not disappear.
       await store.put(t, deleted: true);
@@ -241,23 +254,7 @@ final class AccountsRepository extends Repository {
       );
       return;
     }
-    await store.put(
-      Transaction(
-        id: t.id,
-        kind: t.kind,
-        date: t.date,
-        accountId: accountId,
-        minor: t.minor,
-        toAccountId: toAccountId,
-        toMinor: t.toMinor,
-        splits: t.splits,
-        payee: t.payee,
-        note: t.note,
-        tags: t.tags,
-        ruleId: t.ruleId,
-        createdAt: t.createdAt,
-      ),
-    );
+    await store.put(moved);
   }
 
   /// What each day changed on one account, oldest first. Adding up in the
@@ -284,6 +281,22 @@ final class AccountsRepository extends Repository {
     ];
   }
 }
+
+Transaction _moved(Transaction t, String from, String to) => Transaction(
+  id: t.id,
+  kind: t.kind,
+  date: t.date,
+  accountId: t.accountId == from ? to : t.accountId,
+  minor: t.minor,
+  toAccountId: t.toAccountId == from ? to : t.toAccountId,
+  toMinor: t.toMinor,
+  splits: t.splits,
+  payee: t.payee,
+  note: t.note,
+  tags: t.tags,
+  ruleId: t.ruleId,
+  createdAt: t.createdAt,
+);
 
 Account _copy(
   Account a, {

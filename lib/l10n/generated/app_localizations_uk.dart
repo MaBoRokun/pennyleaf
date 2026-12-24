@@ -794,13 +794,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accountDeleteMove => 'Перенести на інший рахунок';
 
   @override
-  String get accountDeleteMoveText => 'Баланс перейде разом із ними.';
+  String get accountDeleteMoveText =>
+      'Баланс і регулярні записи перейдуть разом із ними.';
 
   @override
   String get accountDeleteAll => 'Видалити і їх';
 
   @override
-  String get accountDeleteAllText => 'Баланси інших рахунків не зміняться.';
+  String get accountDeleteAllText =>
+      'Його регулярні записи теж буде видалено. Баланси інших рахунків не зміняться.';
 
   @override
   String get name => 'Назва';

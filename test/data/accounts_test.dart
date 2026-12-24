@@ -4,6 +4,7 @@ import 'package:pennyleaf/data/repositories/transactions_repository.dart';
 import 'package:pennyleaf/domain/entities.dart';
 import 'package:pennyleaf/domain/failure.dart';
 import 'package:pennyleaf/domain/money.dart';
+import 'package:pennyleaf/domain/recurrence.dart';
 
 import '../support/property.dart';
 import '../support/world.dart';
@@ -94,6 +95,30 @@ void main() {
       await w.accounts.delete('b', const MoveTransactions('u')),
     );
     expect(await w.accounts.transactionCount('b'), 2);
+  });
+
+  test('recurring entries move or go with their account', () async {
+    RecurringRule rule(String id, Transaction template) => RecurringRule(
+      id: id,
+      schedule: Schedule(frequency: Frequency.monthly, start: d('2026-04-01')),
+      template: template,
+      automatic: true,
+      activeFrom: d('2026-04-01'),
+    );
+    ok(await w.planning.saveRule(rule('rent', expense('', -5))));
+    ok(
+      await w.planning.saveRule(
+        rule('save', transfer('', 'a', 'u', 40, received: 1)),
+      ),
+    );
+    ok(await w.planning.saveRule(rule('inner', transfer('', 'a', 'b', 40))));
+    ok(await w.accounts.delete('a', const MoveTransactions('b')));
+    final rules = {for (final r in await w.planning.rules()) r.id: r.template};
+    expect(rules.keys, unorderedEquals(['rent', 'save']));
+    expect(rules['rent']!.accountId, 'b');
+    expect((rules['save']!.accountId, rules['save']!.toAccountId), ('b', 'u'));
+    ok(await w.accounts.delete('b', const DeleteTransactions()));
+    expect(await w.planning.rules(), isEmpty);
   });
 
   test('daily changes add up to the balance', () async {

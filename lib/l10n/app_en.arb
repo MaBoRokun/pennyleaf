@@ -326,9 +326,9 @@
     }
   },
   "accountDeleteMove": "Move them to another account",
-  "accountDeleteMoveText": "The balance moves with them.",
+  "accountDeleteMoveText": "The balance and recurring entries move with them.",
   "accountDeleteAll": "Delete them too",
-  "accountDeleteAllText": "Balances of your other accounts stay the same.",
+  "accountDeleteAllText": "Its recurring entries are deleted as well. Balances of your other accounts stay the same.",
   "name": "Name",
   "currency": "Currency",
   "openingBalance": "Opening balance",

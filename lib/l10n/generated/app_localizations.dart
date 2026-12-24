@@ -1382,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleteMoveText.
   ///
   /// In en, this message translates to:
-  /// **'The balance moves with them.'**
+  /// **'The balance and recurring entries move with them.'**
   String get accountDeleteMoveText;
 
   /// No description provided for @accountDeleteAll.
@@ -1394,7 +1394,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleteAllText.
   ///
   /// In en, this message translates to:
-  /// **'Balances of your other accounts stay the same.'**
+  /// **'Its recurring entries are deleted as well. Balances of your other accounts stay the same.'**
   String get accountDeleteAllText;
 
   /// No description provided for @name.

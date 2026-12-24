@@ -108,7 +108,11 @@ class _ReminderServiceState extends ConsumerState<ReminderService> {
     );
     ref
       ..listenManual(todayProvider, (_, _) => _createDue())
-      ..listenManual(occurrencesProvider, (_, _) => _schedule())
+      ..listenManual(occurrencesProvider, (_, _) {
+        // Rules may also arrive through sync or a restored backup.
+        _createDue();
+        _schedule();
+      })
       ..listenManual(preferencesProvider, (before, after) {
         if (before?.recurringReminders != after.recurringReminders ||
             before?.hideAmounts != after.hideAmounts ||

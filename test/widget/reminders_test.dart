@@ -161,6 +161,26 @@ void main() {
     expect(app.reminders.shown, hasLength(1));
   });
 
+  testWidgets('a rule that arrives from elsewhere works at once', (
+    tester,
+  ) async {
+    final app = TestApp();
+    await app.prepareEmpty();
+    await tester.start(app);
+    await tester.ledger.store.write(
+      RecurringRule(
+        id: 'r',
+        schedule: Schedule(frequency: Frequency.daily, start: d('2026-12-24')),
+        template: expense('', -100, accountId: 'cash', payee: 'Bread'),
+        automatic: true,
+        activeFrom: d('2026-12-24'),
+      ),
+      deleted: false,
+    );
+    await tester.pumpAndSettle();
+    expect(await tester.ledger.transactions.find('r_2026-12-24'), isNotNull);
+  });
+
   testWidgets('automatic entries appear after midnight while open', (
     tester,
   ) async {

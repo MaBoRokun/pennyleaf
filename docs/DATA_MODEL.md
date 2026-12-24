@@ -94,6 +94,11 @@ or two devices, gives the same row. Skipping an occurrence stores a deleted row
 with that ID, so it is not created again. `active_from` marks where an edited
 rule starts to count.
 
+## CSV and backup
+
+A CSV export contains entries only: no opening balances, budgets, rules or rates.
+A backup contains everything.
+
 ## Indexes
 
 | Index | Used by |

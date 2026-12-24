@@ -775,14 +775,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountDeleteMove => 'Move them to another account';
 
   @override
-  String get accountDeleteMoveText => 'The balance moves with them.';
+  String get accountDeleteMoveText =>
+      'The balance and recurring entries move with them.';
 
   @override
   String get accountDeleteAll => 'Delete them too';
 
   @override
   String get accountDeleteAllText =>
-      'Balances of your other accounts stay the same.';
+      'Its recurring entries are deleted as well. Balances of your other accounts stay the same.';
 
   @override
   String get name => 'Name';
