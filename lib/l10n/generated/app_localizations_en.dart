@@ -1068,6 +1068,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sliceRefunds => 'More came back than was spent';
 
   @override
+  String get sliceEven => 'Refunds equal the spending';
+
+  @override
   String get compareSame => 'Same as the previous period';
 
   @override

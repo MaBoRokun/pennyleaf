@@ -21,6 +21,7 @@ Future<void> exportFile(
   final l10n = context.l10n;
   final choice = await showModalBottomSheet<_Target>(
     context: context,
+    useRootNavigator: true,
     builder: (context) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,

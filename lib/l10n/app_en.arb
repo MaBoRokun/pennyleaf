@@ -511,6 +511,7 @@
     }
   },
   "sliceRefunds": "More came back than was spent",
+  "sliceEven": "Refunds equal the spending",
   "compareSame": "Same as the previous period",
   "compareMore": "{percent} more than the previous period",
   "@compareMore": {

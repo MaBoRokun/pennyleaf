@@ -291,7 +291,6 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
               final beside =
                   constraints.maxWidth >= 600 && constraints.maxHeight < 900;
               final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
-              final keypad = _keypad();
               if (beside) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,21 +299,25 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
                     if (!typing)
                       SizedBox(
                         width: 320,
-                        child: SingleChildScrollView(child: keypad),
+                        child: SingleChildScrollView(
+                          child: Column(children: [_keypad(), _saveBar()]),
+                        ),
                       ),
                   ],
                 );
               }
               // With large text a fixed keypad would leave no room for the
-              // form, so everything scrolls together.
-              if (constraints.maxHeight < 560 ||
-                  MediaQuery.textScalerOf(context).scale(10) > 15) {
-                return _form(footer: typing ? null : keypad);
-              }
+              // form. It then scrolls along, right below the amount.
+              final scrolls =
+                  constraints.maxHeight < 560 ||
+                  MediaQuery.textScalerOf(context).scale(10) > 15;
               return Column(
                 children: [
-                  Expanded(child: _form()),
-                  if (!typing) ContentWidth(child: keypad),
+                  Expanded(
+                    child: _form(keypad: scrolls && !typing ? _keypad() : null),
+                  ),
+                  if (!scrolls && !typing) ContentWidth(child: _keypad()),
+                  if (!typing) ContentWidth(child: _saveBar()),
                 ],
               );
             },
@@ -325,16 +328,20 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
   }
 
   Widget _keypad() => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: Space.s),
+    child: AmountKeypad(
+      hasDecimals: _activeCurrency.decimals > 0,
+      onKey: (key) => _controller.pressKey(key, _activeCurrency),
+      onClear: _controller.clearAmount,
+    ),
+  );
+
+  Widget _saveBar() => Padding(
     padding: const EdgeInsets.fromLTRB(Space.s, 0, Space.s, Space.s),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AmountKeypad(
-          hasDecimals: _activeCurrency.decimals > 0,
-          onKey: (key) => _controller.pressKey(key, _activeCurrency),
-          onClear: _controller.clearAmount,
-        ),
         if (_problem case final problem?)
           Padding(
             padding: const EdgeInsets.all(Space.xs),
@@ -356,7 +363,7 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
     ),
   );
 
-  Widget _form({Widget? footer}) {
+  Widget _form({Widget? keypad}) {
     final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.only(bottom: Space.m),
@@ -404,6 +411,7 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
             ),
             onPaste: _paste,
           ),
+        ?keypad,
         _chips(),
         if (_state.hasCategory) _categorySection(),
         if (widget.args.isRule || _state.repeat != null)
@@ -418,7 +426,6 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
                       _controller.change((s) => s.copyWith(repeat: () => null)),
           ),
         _details(),
-        ?footer,
       ],
     );
   }

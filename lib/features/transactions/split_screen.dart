@@ -40,7 +40,7 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
   late final List<_Part> _parts = [
     for (final s in widget.initial)
       _Part(s.categoryId, _text(s.minor * widget.total.minor.sign)),
-    if (widget.initial.length < 2) _Part(null, ''),
+    for (var i = widget.initial.length; i < 2; i++) _Part(null, ''),
   ];
 
   String _text(int minor) =>

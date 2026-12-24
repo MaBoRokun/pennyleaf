@@ -83,7 +83,10 @@ final class Formatter {
   String dayAndMonth(CalendarDate date) =>
       _dayAndMonth.format(date.toLocalDateTime());
 
-  String weekday(CalendarDate date) => _weekday.format(date.toLocalDateTime());
+  String weekday(CalendarDate date) => toBeginningOfSentenceCase(
+    _weekday.format(date.toLocalDateTime()),
+    locale,
+  );
 
   String monthShort(CalendarDate date) =>
       DateFormat.LLL(locale).format(date.toLocalDateTime());

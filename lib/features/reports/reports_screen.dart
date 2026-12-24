@@ -263,7 +263,9 @@ class _Categories extends ConsumerWidget {
                     color: categories[s.categoryIds.single]?.color ?? 9,
                   ),
             title: name(s),
-            subtitle: s.percent == null
+            subtitle: s.minor == 0
+                ? l10n.sliceEven
+                : s.percent == null
                 ? l10n.sliceRefunds
                 : format.percent(s.percent!),
             trailing: AmountText(Money(s.minor, report.currency)),

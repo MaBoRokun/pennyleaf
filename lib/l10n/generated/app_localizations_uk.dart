@@ -1094,6 +1094,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get sliceRefunds => 'Повернулося більше, ніж витрачено';
 
   @override
+  String get sliceEven => 'Повернення дорівнює витратам';
+
+  @override
   String get compareSame => 'Стільки ж, як за попередній період';
 
   @override

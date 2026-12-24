@@ -177,7 +177,7 @@ List<Object> sampleRecords(CalendarDate today, String languageCode) {
       'card',
       -19900,
       category: 'subscriptions',
-      payee: 'Music',
+      payee: t('Music', 'Музика'),
       ruleId: 'music',
     );
     add(
@@ -364,7 +364,14 @@ List<Object> sampleRecords(CalendarDate today, String languageCode) {
         t('Landlord', 'Орендодавець'),
         automatic: true,
       ),
-      rule('music', 9, -19900, 'subscriptions', 'Music', automatic: true),
+      rule(
+        'music',
+        9,
+        -19900,
+        'subscriptions',
+        t('Music', 'Музика'),
+        automatic: true,
+      ),
       budget('b-all', null, 4500000),
       budget('b-food', 'food', 1400000),
       budget('b-transport', 'transport', 150000, rollover: true),

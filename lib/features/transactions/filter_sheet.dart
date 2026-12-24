@@ -31,6 +31,7 @@ Future<TransactionFilter?> showFilterSheet(
   TransactionFilter current,
 ) => showModalBottomSheet<TransactionFilter>(
   context: context,
+  useRootNavigator: true,
   isScrollControlled: true,
   useSafeArea: true,
   builder: (_) => _FilterSheet(current),
@@ -103,7 +104,12 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.m),
+        padding: EdgeInsets.fromLTRB(
+          Space.m,
+          0,
+          Space.m,
+          Space.m + MediaQuery.paddingOf(context).bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,

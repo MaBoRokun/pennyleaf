@@ -47,28 +47,37 @@ Future<DateRange?> pickRange(BuildContext context, DateRange? initial) async {
 Future<T?> _pick<T>(BuildContext context, String title, List<Widget> rows) =>
     showModalBottomSheet<T>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (context) => ConstrainedBox(
         constraints: BoxConstraints(
           maxHeight: MediaQuery.sizeOf(context).height * 0.7,
         ),
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(bottom: Space.m),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.m, Space.s),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium,
+        child: SafeArea(
+          top: false,
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.only(bottom: Space.m),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.m,
+                  0,
+                  Space.m,
+                  Space.s,
+                ),
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
               ),
-            ),
-            ...rows,
-          ],
+              ...rows,
+            ],
+          ),
         ),
       ),
     );

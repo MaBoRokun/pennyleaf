@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/data/repositories/transactions_repository.dart';
 import 'package:pennyleaf/domain/entities.dart';
+import 'package:pennyleaf/features/transactions/keypad.dart';
 
 import '../support/app.dart';
 import '../support/world.dart';
@@ -272,6 +273,22 @@ void main() {
     );
     // The first one was just entered, so it does not wait for confirmation.
     expect((await saved(tester)).single.ruleId, rule.id);
+  });
+
+  testWidgets('at 200% text the keypad stays next to the amount', (
+    tester,
+  ) async {
+    await start(tester);
+    tester.useScreen(const Size(360, 640), textScale: 2);
+    await tester.push('/transaction/new');
+    final amount = tester.getRect(find.text('\u2212₴0'));
+    final keypad = tester.getRect(find.byType(AmountKeypad));
+    expect(keypad.top - amount.bottom, lessThan(40));
+    expect(find.text('Save').hitTestable(), findsOneWidget);
+    await tester.typeAmount('5');
+    await tester.tapText('Food');
+    await tester.tapText('Save');
+    expect(await saved(tester), hasLength(1));
   });
 
   testWidgets('rotation and split screen keep the input', (tester) async {

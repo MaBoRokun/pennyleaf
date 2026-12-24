@@ -63,7 +63,12 @@ class PickerField extends StatelessWidget {
               ? const Icon(Icons.lock_outline)
               : const Icon(Icons.expand_more),
         ),
-        child: Text(value, maxLines: 2, overflow: TextOverflow.ellipsis),
+        child: Text(
+          value,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
       ),
     ),
   );
@@ -72,6 +77,7 @@ class PickerField extends StatelessWidget {
 Future<Currency?> pickCurrency(BuildContext context) =>
     showModalBottomSheet<Currency>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const _CurrencySheet(),
@@ -104,29 +110,32 @@ class _CurrencySheetState extends State<_CurrencySheet> {
     ];
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.m),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: context.l10n.currencySearch,
-                prefixIcon: const Icon(Icons.search),
-              ),
-              onChanged: (text) => setState(() => _query = text),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: found.length,
-              itemBuilder: (context, i) => ListTile(
-                title: Text(found[i].code),
-                trailing: Text(format.symbol(found[i])),
-                onTap: () => Navigator.pop(context, found[i]),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.m),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: context.l10n.currencySearch,
+                  prefixIcon: const Icon(Icons.search),
+                ),
+                onChanged: (text) => setState(() => _query = text),
               ),
             ),
-          ),
-        ],
+            Expanded(
+              child: ListView.builder(
+                itemCount: found.length,
+                itemBuilder: (context, i) => ListTile(
+                  title: Text(found[i].code),
+                  trailing: Text(format.symbol(found[i])),
+                  onTap: () => Navigator.pop(context, found[i]),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

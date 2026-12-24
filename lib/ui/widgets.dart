@@ -457,11 +457,15 @@ class ContentWidth extends StatelessWidget {
   final double width;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: width),
-      child: child,
+  Widget build(BuildContext context) => SafeArea(
+    // Newer Android versions draw apps below the navigation bar.
+    top: false,
+    child: Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: width),
+        child: child,
+      ),
     ),
   );
 }

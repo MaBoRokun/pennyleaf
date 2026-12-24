@@ -65,6 +65,8 @@ void main() {
       await tester.tapTooltip('Filters');
       await tester.tapOn(find.widgetWithText(FilterChip, 'Expense'));
       await tester.enterField('Amount from', '100');
+      // The add button of the screen below must not cover the sheet.
+      expect(find.byTooltip('Add entry').hitTestable(), findsNothing);
       await tester.tapText('Show');
       expect(find.text('Coffee'), findsNothing);
       expect(find.text('Laptop'), findsOneWidget);

@@ -49,6 +49,27 @@ void main() {
     );
   }
 
+  testWidgets('nothing ends below the system navigation bar', (tester) async {
+    tester.useScreen(const Size(400, 900));
+    tester.view.padding = const FakeViewPadding(bottom: 96);
+    tester.view.viewPadding = const FakeViewPadding(bottom: 96);
+    final app = TestApp();
+    await app.prepareSample();
+    await tester.start(app);
+    for (final MapEntry(key: name, value: path) in screens.entries) {
+      await tester.open(path);
+      final lists = find.byWidgetPredicate(
+        (w) =>
+            w is Scrollable &&
+            axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+      );
+      for (var i = 0; i < lists.evaluate().length; i++) {
+        final bottom = tester.getRect(lists.at(i)).bottom;
+        expect(bottom, lessThanOrEqualTo(900 - 48), reason: name);
+      }
+    }
+  });
+
   testWidgets('reduced motion shows final values at once', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);

@@ -1865,6 +1865,12 @@ abstract class AppLocalizations {
   /// **'More came back than was spent'**
   String get sliceRefunds;
 
+  /// No description provided for @sliceEven.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds equal the spending'**
+  String get sliceEven;
+
   /// No description provided for @compareSame.
   ///
   /// In en, this message translates to:

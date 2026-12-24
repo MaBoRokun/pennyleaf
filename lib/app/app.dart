@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,12 +42,30 @@ class PennyleafApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => AmountPrivacy(
-        hidden: preferences.hideAmounts,
-        child: LockGate(child: _DataGate(child: child!)),
+      builder: (context, child) => AnnotatedRegion(
+        value: _systemBars(Theme.of(context)),
+        child: AmountPrivacy(
+          hidden: preferences.hideAmounts,
+          child: LockGate(child: _DataGate(child: child!)),
+        ),
       ),
     );
   }
+}
+
+/// Status and navigation bar in the colors of the app.
+SystemUiOverlayStyle _systemBars(ThemeData theme) {
+  final icons = theme.brightness == Brightness.dark
+      ? Brightness.light
+      : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: icons,
+    // iOS names the brightness of the background instead.
+    statusBarBrightness: theme.brightness,
+    systemNavigationBarColor: theme.colorScheme.surfaceContainerLow,
+    systemNavigationBarIconBrightness: icons,
+  );
 }
 
 /// Shows the app only when its database is open and set up.

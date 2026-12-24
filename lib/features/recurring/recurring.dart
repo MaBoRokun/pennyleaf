@@ -167,6 +167,7 @@ class _UpcomingTile extends ConsumerWidget {
     final rule = occurrence.rule;
     final path = await showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
       builder: (context) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,

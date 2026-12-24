@@ -70,7 +70,7 @@ class AppShell extends StatelessWidget {
               ),
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: shell),
+            Expanded(child: SafeArea(top: false, left: false, child: shell)),
           ],
         ),
       );
