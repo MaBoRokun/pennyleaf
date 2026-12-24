@@ -707,6 +707,7 @@
       }
     }
   },
+  "importNewAccountsText": "They start at zero. Set their opening balance later to get the right total.",
   "importNewCategories": "New categories: {names}",
   "@importNewCategories": {
     "placeholders": {

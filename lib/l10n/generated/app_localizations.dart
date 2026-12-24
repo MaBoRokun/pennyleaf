@@ -2309,6 +2309,12 @@ abstract class AppLocalizations {
   /// **'New accounts: {names}'**
   String importNewAccounts(String names);
 
+  /// No description provided for @importNewAccountsText.
+  ///
+  /// In en, this message translates to:
+  /// **'They start at zero. Set their opening balance later to get the right total.'**
+  String get importNewAccountsText;
+
   /// No description provided for @importNewCategories.
   ///
   /// In en, this message translates to:

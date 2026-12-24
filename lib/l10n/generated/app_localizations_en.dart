@@ -1340,6 +1340,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get importNewAccountsText =>
+      'They start at zero. Set their opening balance later to get the right total.';
+
+  @override
   String importNewCategories(String names) {
     return 'New categories: $names';
   }

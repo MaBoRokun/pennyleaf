@@ -43,6 +43,7 @@ void main() {
     await tester.reveal(find.text('Import 1 entry'));
     expect(find.text('1 new entry'), findsOneWidget);
     expect(find.text('New categories: Bread'), findsOneWidget);
+    expect(find.textContaining('They start at zero'), findsNothing);
     expect(find.text('Line 3: the amount is not readable'), findsOneWidget);
     expect(find.text('Apr 3, 2026 · Bread · Cash'), findsOneWidget);
     expect(await count(tester), 0);
@@ -92,6 +93,13 @@ void main() {
     await tester.tapText('Import 1 duplicate too');
     await tester.tapText('Import 2 entries');
     expect(await count(tester), 3);
+  });
+
+  testWidgets('says that new accounts start at zero', (tester) async {
+    await start(tester);
+    await import(tester, 'Date,Amount,Account\n2026-04-30,-12.50,Bank\n');
+    await tester.reveal(find.text('New accounts: Bank'));
+    expect(find.textContaining('They start at zero'), findsOneWidget);
   });
 
   testWidgets('an unreadable file is explained', (tester) async {
@@ -161,7 +169,22 @@ void main() {
     expect(find.text('The passwords are different.'), findsOneWidget);
     await tester.tapTooltip('Show password');
     await password('long enough', 'long enough');
-    await tester.tapText('Save to a file');
+
+    // Encrypting takes seconds on a phone. Nobody leaves or starts it twice.
+    // In test time it takes 300 ms.
+    await tester.tap(find.text('Save to a file'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Preparing the file…'), findsOneWidget);
+    await tester.tap(find.text('Create a backup'), warnIfMissed: false);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    // Longer than a dialog takes to fade out.
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Preparing the file…'), findsOneWidget);
+    expect(find.text('Create a backup'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Preparing the file…'), findsNothing);
     expect(app.files.saved.keys.single, endsWith('.pennyleaf'));
 
     ok(await tester.ledger.transactions.delete('1'));
@@ -171,11 +194,6 @@ void main() {
       await tester.enterText(find.byType(TextField), text);
       await tester.tapText('Continue');
       await tester.tapOn(find.widgetWithText(TextButton, 'Restore'));
-      // Key derivation pauses often, and only elapsed test time ends a pause.
-      while (find.text('Restoring…').evaluate().isNotEmpty) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      await tester.pumpAndSettle();
     }
 
     await restore('wrong password');

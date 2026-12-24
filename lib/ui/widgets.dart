@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/failure.dart';
@@ -549,6 +551,38 @@ Future<bool> confirm(
     ),
   );
   return agreed ?? false;
+}
+
+/// Covers the screen while [work] runs, so that nobody leaves in the middle or
+/// starts it twice.
+Future<T> showWorking<T>(
+  NavigatorState navigator,
+  String text,
+  Future<T> Function() work,
+) async {
+  final route = DialogRoute<void>(
+    context: navigator.context,
+    barrierDismissible: false,
+    builder: (_) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        content: Row(
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(width: Space.m),
+            Expanded(child: Semantics(liveRegion: true, child: Text(text))),
+          ],
+        ),
+      ),
+    ),
+  );
+  unawaited(navigator.push(route));
+  try {
+    return await work();
+  } finally {
+    // The work itself may have replaced the navigator.
+    if (navigator.mounted && route.isActive) navigator.removeRoute(route);
+  }
 }
 
 void showMessage(

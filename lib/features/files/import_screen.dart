@@ -124,12 +124,14 @@ class _Review extends ConsumerWidget {
             ),
             const SizedBox(height: Space.s),
             Text(l10n.importNewEntries(plan.transactions.length)),
-            if (plan.newAccounts.isNotEmpty)
+            if (plan.newAccounts.isNotEmpty) ...[
               Text(
                 l10n.importNewAccounts(
                   plan.newAccounts.map((a) => a.name).join(', '),
                 ),
               ),
+              Text(l10n.importNewAccountsText),
+            ],
             if (plan.newCategories.isNotEmpty)
               Text(
                 l10n.importNewCategories(

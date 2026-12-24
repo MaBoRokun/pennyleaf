@@ -369,6 +369,7 @@
   "importPreview": "Перегляд",
   "importNewEntries": "{count, plural, =0{Нових записів немає} one{{count} новий запис} few{{count} нові записи} many{{count} нових записів} other{{count} нового запису}}",
   "importNewAccounts": "Нові рахунки: {names}",
+  "importNewAccountsText": "Вони починаються з нуля. Щоб загальна сума була правильною, згодом укажіть їхній початковий баланс.",
   "importNewCategories": "Нові категорії: {names}",
   "importDuplicates": "{count, plural, one{Імпортувати і {count} дублікат} few{Імпортувати і {count} дублікати} many{Імпортувати і {count} дублікатів} other{Імпортувати і {count} дубліката}}",
   "importDuplicatesText": "Такі самі дата, сума, рахунок і отримувач уже є в застосунку.",

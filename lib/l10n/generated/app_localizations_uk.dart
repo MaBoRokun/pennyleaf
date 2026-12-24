@@ -1370,6 +1370,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get importNewAccountsText =>
+      'Вони починаються з нуля. Щоб загальна сума була правильною, згодом укажіть їхній початковий баланс.';
+
+  @override
   String importNewCategories(String names) {
     return 'Нові категорії: $names';
   }

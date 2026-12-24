@@ -41,9 +41,12 @@ Future<void> exportFile(
     ),
   );
   if (choice == null || !context.mounted) return;
-  showMessage(context, l10n.exportRunning);
   final name = ref.read(ledgerProvider).files.fileName(extension);
-  final result = await create();
+  final result = await showWorking(
+    Navigator.of(context, rootNavigator: true),
+    l10n.exportRunning,
+    create,
+  );
   if (!context.mounted) return;
   final bytes = switch (result) {
     Ok(:final value) => value,
@@ -63,12 +66,7 @@ Future<void> exportFile(
           await gateway.share(name, bytes, mimeType).then((_) => false),
       },
     );
-    if (!context.mounted) return;
-    if (saved) {
-      showMessage(context, l10n.exportSaved(name));
-    } else {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    }
+    if (saved && context.mounted) showMessage(context, l10n.exportSaved(name));
   } on Exception {
     if (context.mounted) showMessage(context, l10n.exportFailed);
   }

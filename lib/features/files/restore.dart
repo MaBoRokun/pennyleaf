@@ -7,6 +7,7 @@ import '../../domain/failure.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/failure_text.dart';
 import '../../ui/theme.dart';
+import '../../ui/widgets.dart';
 import '../lock/lock.dart';
 
 /// Asks for a backup file and its password and restores it. [prepare] runs in
@@ -21,10 +22,11 @@ Future<void> restoreBackup(
 }) async {
   final l10n = context.l10n;
   final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context, rootNavigator: true);
   final container = ProviderScope.containerOf(context, listen: false);
-  void say(String text) => messenger
+  void say(String text, {bool persist = false}) => messenger
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(text)));
+    ..showSnackBar(SnackBar(content: Text(text), persist: persist));
 
   final file = await container
       .read(lockProvider.notifier)
@@ -33,9 +35,16 @@ Future<void> restoreBackup(
   final password = await askPassword(context, isNew: false);
   if (password == null) return;
   if (prepare != null && !await prepare()) return;
-  say(l10n.restoreRunning);
   final Ledger ledger = container.read(ledgerProvider);
-  final result = await ledger.files.restoreBackup(file, password);
+  Future<Result<void>> run() => ledger.files.restoreBackup(file, password);
+  final Result<void> result;
+  if (navigator.mounted) {
+    result = await showWorking(navigator, l10n.restoreRunning, run);
+  } else {
+    // [prepare] opened another database, so there is no screen to cover.
+    say(l10n.restoreRunning, persist: true);
+    result = await run();
+  }
   say(switch (result) {
     Ok() => l10n.restoreDone,
     Err(:final failure) => failureText(l10n, failure),
