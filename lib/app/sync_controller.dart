@@ -60,6 +60,9 @@ final class SyncController extends Notifier<SyncStatus> {
   static const _longestRetry = Duration(minutes: 15);
 
   SyncEngine? _engine;
+
+  /// Owner of the open database.
+  String? _userId;
   Timer? _timer;
   Duration _planned = Duration.zero;
   int _failures = 0;
@@ -73,7 +76,8 @@ final class SyncController extends Notifier<SyncStatus> {
     if (service == null || session?.kind != SessionKind.account) {
       return const SyncOff();
     }
-    final ledger = session!.ledger;
+    _userId = session!.userId;
+    final ledger = session.ledger;
     final engine = _engine = SyncEngine(
       ledger.store,
       service.server,
@@ -113,6 +117,12 @@ final class SyncController extends Notifier<SyncStatus> {
     final engine = _engine;
     if (engine == null) return null;
     _timer?.cancel();
+    // After a session ended, somebody else may sign in while this database is
+    // still open. Its records must never reach another account.
+    if (ref.read(accountServiceProvider)?.user?.id != _userId) {
+      state = const SyncFailed(SyncProblem.signedOut);
+      return SyncProblem.signedOut;
+    }
     state = const SyncRunning();
     SyncProblem? problem;
     try {
@@ -193,7 +203,10 @@ final class SyncController extends Notifier<SyncStatus> {
   }
 
   Future<AccountProblem?> deleteAccount() async {
-    final problem = await ref.read(accountServiceProvider)!.deleteAccount();
+    final service = ref.read(accountServiceProvider)!;
+    // Only the account whose data is on the screen.
+    if (service.user?.id != _userId) return AccountProblem.failed;
+    final problem = await service.deleteAccount();
     if (problem == null) await _leave(keepData: false, end: () async {});
     return problem;
   }

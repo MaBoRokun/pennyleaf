@@ -90,6 +90,7 @@ Each row names the test that proves it. Paths are below `test/`.
 | Lost request, lost answer, repeated and late messages | Same result on all devices | `sync/simulation_test.dart`, `sync/engine_test.dart` |
 | Late copy of a refused message | Does not hide the correction | `sync/engine_test.dart` |
 | Session ended | Asks to sign in, data stays usable | `widget/sync_test.dart` |
+| Another person signs in on the phone | Their account gets none of the open data | `widget/sync_test.dart` |
 | A month offline | Sent in batches | `sync/engine_test.dart` |
 | Same record edited twice | The later one wins, the other is in the log | `sync/engine_test.dart` |
 | Deletion against edit | The deletion wins, the edit is in the log | `sync/engine_test.dart` |

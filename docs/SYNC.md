@@ -101,7 +101,8 @@ A newer data format stops sync with "Update the app". Local data stays usable.
 
 Each account has its own database file, and so has local data. Signing in offers
 to copy local data into the account; the account is fetched first, so nothing
-newer is replaced. Signing out asks whether to keep the file.
+newer is replaced. Signing out asks whether to keep the file. The engine only runs
+while the signed-in user owns the open file, so data cannot reach another account.
 
 ## Tests
 

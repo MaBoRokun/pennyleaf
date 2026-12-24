@@ -21,6 +21,7 @@ final class FakeAccount implements AccountService {
   final _events = StreamController<AccountEvent>.broadcast(sync: true);
   AccountProblem? problem;
   bool confirmsEmail = false;
+  String nextUserId = 'user1';
   bool deleted = false;
   final resetsFor = <String>[];
   String? newPassword;
@@ -39,7 +40,7 @@ final class FakeAccount implements AccountService {
 
   @override
   Future<AccountProblem?> signIn(String email, String password) async {
-    if (problem == null) user = (id: 'user1', email: email);
+    if (problem == null) user = (id: nextUserId, email: email);
     return problem;
   }
 
@@ -266,6 +267,39 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(server.records, contains(('account', 'a')));
+  });
+
+  testWidgets('data of one account never reaches another', (tester) async {
+    await start(tester);
+    await signIn(tester);
+    await tester.tapText('Cancel');
+    await tester.tapText('Start');
+    account_.server.offline = true;
+    ok(await tester.ledger.accounts.save(account('secret')));
+    await tester.pump(SyncController.changeDelay);
+
+    // The session ends, and somebody else signs in on this phone.
+    final other = FakeSyncServer();
+    account_.server
+      ..inner = other
+      ..offline = false;
+    account_.user = (id: 'user2', email: 'other@example.test');
+    await tester.pump(const Duration(minutes: 20));
+    await tester.pumpAndSettle();
+    expect(other.records, isEmpty);
+    await tester.open('/settings/sync');
+    await tester.tapText('Sync now');
+    expect(other.records, isEmpty);
+    expect(find.textContaining('Your session ended'), findsOneWidget);
+
+    account_.nextUserId = 'user2';
+    await signIn(tester);
+    expect(await tester.ledger.accounts.all(), isEmpty);
+    expect(app.preferences.value.accountUserId, 'user2');
+    expect(
+      app.databases.names,
+      containsAll(['account-user1', 'account-user2']),
+    );
   });
 
   testWidgets('deleting the account removes the copy on the device', (
