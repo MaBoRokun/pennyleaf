@@ -2276,7 +2276,7 @@ abstract class AppLocalizations {
   /// No description provided for @importEncodingAuto.
   ///
   /// In en, this message translates to:
-  /// **'Detect automatically'**
+  /// **'Automatic'**
   String get importEncodingAuto;
 
   /// No description provided for @importNeedsDateOrder.

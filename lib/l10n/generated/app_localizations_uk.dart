@@ -1338,7 +1338,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importEncoding => 'Кодування тексту';
 
   @override
-  String get importEncodingAuto => 'Визначити автоматично';
+  String get importEncodingAuto => 'Автоматично';
 
   @override
   String get importNeedsDateOrder =>

@@ -363,7 +363,7 @@
   "importDecimalComma": "Кома перед копійками",
   "importPositiveSpending": "Додатні суми — це витрати",
   "importEncoding": "Кодування тексту",
-  "importEncodingAuto": "Визначити автоматично",
+  "importEncodingAuto": "Автоматично",
   "importNeedsDateOrder": "Дати у файлі можна прочитати по-різному. Виберіть правильний порядок вище.",
   "importNeedsColumns": "Виберіть колонки з датою та сумою.",
   "importPreview": "Перегляд",

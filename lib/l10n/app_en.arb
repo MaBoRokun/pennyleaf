@@ -687,7 +687,7 @@
   "importDecimalComma": "Comma before decimals",
   "importPositiveSpending": "Positive amounts are spending",
   "importEncoding": "Text encoding",
-  "importEncodingAuto": "Detect automatically",
+  "importEncodingAuto": "Automatic",
   "importNeedsDateOrder": "Dates in this file can be read in more than one way. Choose the right order above.",
   "importNeedsColumns": "Choose the columns with the date and the amount.",
   "importPreview": "Preview",

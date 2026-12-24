@@ -1309,7 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importEncoding => 'Text encoding';
 
   @override
-  String get importEncodingAuto => 'Detect automatically';
+  String get importEncodingAuto => 'Automatic';
 
   @override
   String get importNeedsDateOrder =>
