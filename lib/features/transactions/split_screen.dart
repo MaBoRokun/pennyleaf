@@ -105,54 +105,43 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
             for (final (i, part) in _parts.indexed)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.s),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: PickerField(
-                        label: l10n.category,
-                        value:
-                            categories[part.categoryId]?.name ??
-                            l10n.chooseCategory,
-                        onTap: () async {
-                          final id = await pickCategory(
-                            context,
-                            categories.values,
-                            widget.kind,
-                          );
-                          if (id != null) setState(() => part.categoryId = id);
-                        },
-                      ),
+                child: _PartLayout(
+                  category: PickerField(
+                    label: l10n.category,
+                    value:
+                        categories[part.categoryId]?.name ??
+                        l10n.chooseCategory,
+                    onTap: () async {
+                      final id = await pickCategory(
+                        context,
+                        categories.values,
+                        widget.kind,
+                      );
+                      if (id != null) setState(() => part.categoryId = id);
+                    },
+                  ),
+                  amount: TextField(
+                    controller: part.controller,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
                     ),
-                    const SizedBox(width: Space.s),
-                    Expanded(
-                      flex: 2,
-                      child: TextField(
-                        controller: part.controller,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(fontFeatures: tabularFigures),
-                        decoration: InputDecoration(
-                          labelText: l10n.amount,
-                          errorText: amounts[i] == null
-                              ? l10n.amountInvalid
-                              : null,
-                        ),
-                        onChanged: (_) => setState(() {}),
-                      ),
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(fontFeatures: tabularFigures),
+                    decoration: InputDecoration(
+                      labelText: l10n.amount,
+                      errorText: amounts[i] == null ? l10n.amountInvalid : null,
                     ),
-                    IconButton(
-                      tooltip: l10n.splitRemove,
-                      onPressed: _parts.length < 2
-                          ? null
-                          : () => setState(
-                              () => _parts.removeAt(i).controller.dispose(),
-                            ),
-                      icon: const Icon(Icons.remove_circle_outline),
-                    ),
-                  ],
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  remove: IconButton(
+                    tooltip: l10n.splitRemove,
+                    onPressed: _parts.length < 2
+                        ? null
+                        : () => setState(
+                            () => _parts.removeAt(i).controller.dispose(),
+                          ),
+                    icon: const Icon(Icons.remove_circle_outline),
+                  ),
                 ),
               ),
             Wrap(
@@ -205,6 +194,46 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _PartLayout extends StatelessWidget {
+  const _PartLayout({
+    required this.category,
+    required this.amount,
+    required this.remove,
+  });
+
+  final Widget category;
+  final Widget amount;
+  final Widget remove;
+
+  @override
+  Widget build(BuildContext context) {
+    // Side by side, large text would cut the name of the category.
+    if (hasLargeText(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          category,
+          const SizedBox(height: Space.s),
+          Row(
+            children: [
+              Expanded(child: amount),
+              remove,
+            ],
+          ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(flex: 3, child: category),
+        const SizedBox(width: Space.s),
+        Expanded(flex: 2, child: amount),
+        remove,
+      ],
     );
   }
 }

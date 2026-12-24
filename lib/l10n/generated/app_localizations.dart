@@ -530,7 +530,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordRepeat.
   ///
   /// In en, this message translates to:
-  /// **'Repeat the password'**
+  /// **'Repeat it'**
   String get passwordRepeat;
 
   /// No description provided for @passwordTitle.
@@ -854,7 +854,7 @@ abstract class AppLocalizations {
   /// No description provided for @splitTitle.
   ///
   /// In en, this message translates to:
-  /// **'Split between categories'**
+  /// **'Split'**
   String get splitTitle;
 
   /// No description provided for @splitNeedsAmount.
@@ -2210,7 +2210,7 @@ abstract class AppLocalizations {
   /// No description provided for @importAccount.
   ///
   /// In en, this message translates to:
-  /// **'Account for rows without one'**
+  /// **'Default account'**
   String get importAccount;
 
   /// No description provided for @importColumn.

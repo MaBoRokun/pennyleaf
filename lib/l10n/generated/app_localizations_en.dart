@@ -270,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
-  String get passwordRepeat => 'Repeat the password';
+  String get passwordRepeat => 'Repeat it';
 
   @override
   String get passwordTitle => 'Password of this backup';
@@ -439,7 +439,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get split => 'Split';
 
   @override
-  String get splitTitle => 'Split between categories';
+  String get splitTitle => 'Split';
 
   @override
   String get splitNeedsAmount => 'Enter the total first.';
@@ -1274,7 +1274,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importMapping => 'What is in each column?';
 
   @override
-  String get importAccount => 'Account for rows without one';
+  String get importAccount => 'Default account';
 
   @override
   String importColumn(String number) {

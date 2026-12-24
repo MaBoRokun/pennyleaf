@@ -11,6 +11,7 @@ import '../../domain/money.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/pickers.dart';
 import '../../ui/theme.dart';
+import '../../ui/widgets.dart';
 
 extension FilterCopy on TransactionFilter {
   TransactionFilter withText(String text) => TransactionFilter(
@@ -92,6 +93,12 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
       minMinor: _minor(_min),
       maxMinor: _minor(_max),
     ),
+  );
+
+  Widget _amount(TextEditingController controller, String label) => TextField(
+    controller: controller,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    decoration: InputDecoration(labelText: label),
   );
 
   @override
@@ -209,25 +216,18 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
               ),
             ),
             const SizedBox(height: Space.s),
-            Row(
-              children: [
-                for (final (controller, label) in [
-                  (_min, l10n.amountFrom),
-                  (_max, l10n.amountTo),
-                ]) ...[
-                  Expanded(
-                    child: TextField(
-                      controller: controller,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      decoration: InputDecoration(labelText: label),
-                    ),
-                  ),
-                  if (controller == _min) const SizedBox(width: Space.s),
+            if (hasLargeText(context)) ...[
+              _amount(_min, l10n.amountFrom),
+              const SizedBox(height: Space.s),
+              _amount(_max, l10n.amountTo),
+            ] else
+              Row(
+                children: [
+                  Expanded(child: _amount(_min, l10n.amountFrom)),
+                  const SizedBox(width: Space.s),
+                  Expanded(child: _amount(_max, l10n.amountTo)),
                 ],
-              ],
-            ),
+              ),
             if (tags.isNotEmpty) ...[
               const SizedBox(height: Space.m),
               Text(l10n.tags, style: Theme.of(context).textTheme.labelLarge),

@@ -9,6 +9,10 @@ import 'failure_text.dart';
 import 'icons.dart';
 import 'theme.dart';
 
+/// Large text needs layouts that stack what is otherwise side by side.
+bool hasLargeText(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(10) > 13;
+
 /// Whether amounts are hidden below this point in the tree.
 class AmountPrivacy extends InheritedWidget {
   const AmountPrivacy({required this.hidden, required super.child, super.key});
@@ -158,7 +162,7 @@ class AmountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+    final large = hasLargeText(context);
     final titles = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -367,8 +371,7 @@ class ChoiceBar<T extends Object> extends StatelessWidget {
   final ValueChanged<T> onSelected;
 
   @override
-  Widget build(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(10) > 13
+  Widget build(BuildContext context) => hasLargeText(context)
       ? SizedBox(
           width: double.infinity,
           child: Wrap(

@@ -90,6 +90,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       textInputAction: TextInputAction.search,
                       decoration: InputDecoration(
                         hintText: l10n.searchHint,
+                        hintMaxLines: 3,
                         prefixIcon: const Icon(Icons.search),
                         isDense: true,
                       ),

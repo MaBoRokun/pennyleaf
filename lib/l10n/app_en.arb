@@ -86,7 +86,7 @@
   "restoreRunning": "Restoring…",
   "restoreDone": "Your data is restored.",
   "password": "Password",
-  "passwordRepeat": "Repeat the password",
+  "passwordRepeat": "Repeat it",
   "passwordTitle": "Password of this backup",
   "passwordNewTitle": "Protect the backup",
   "passwordWarning": "Without this password nobody can open the backup, including you. It cannot be reset.",
@@ -147,7 +147,7 @@
   "category": "Category",
   "chooseCategory": "Choose",
   "split": "Split",
-  "splitTitle": "Split between categories",
+  "splitTitle": "Split",
   "splitNeedsAmount": "Enter the total first.",
   "splitTotal": "Total: {amount}",
   "@splitTotal": {
@@ -669,7 +669,7 @@
   "importDoneText": "They are in your list now.",
   "importOwnFile": "This file was made by Pennyleaf, so no settings are needed.",
   "importMapping": "What is in each column?",
-  "importAccount": "Account for rows without one",
+  "importAccount": "Default account",
   "importColumn": "Column {number}",
   "@importColumn": {
     "placeholders": {

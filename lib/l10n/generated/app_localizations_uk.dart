@@ -275,7 +275,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get password => 'Пароль';
 
   @override
-  String get passwordRepeat => 'Повторіть пароль';
+  String get passwordRepeat => 'Повторіть';
 
   @override
   String get passwordTitle => 'Пароль цієї копії';
@@ -444,7 +444,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get split => 'Розділити';
 
   @override
-  String get splitTitle => 'Розподіл за категоріями';
+  String get splitTitle => 'Розподіл';
 
   @override
   String get splitNeedsAmount => 'Спершу введіть загальну суму.';
@@ -623,7 +623,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleNew => 'Новий регулярний запис';
 
   @override
-  String get ruleEdit => 'Змінити регулярний запис';
+  String get ruleEdit => 'Регулярний запис';
 
   @override
   String splitInto(int count) {
@@ -723,7 +723,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accountAdd => 'Додати рахунок';
 
   @override
-  String get accountEdit => 'Змінити рахунок';
+  String get accountEdit => 'Рахунок';
 
   @override
   String get accountsEmptyTitle => 'Де ваші гроші?';
@@ -843,7 +843,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get categoryAdd => 'Додати категорію';
 
   @override
-  String get categoryEdit => 'Змінити категорію';
+  String get categoryEdit => 'Категорія';
 
   @override
   String get categoriesEmptyTitle => 'Категорій немає';
@@ -885,7 +885,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get budgetAdd => 'Додати бюджет';
 
   @override
-  String get budgetEdit => 'Змінити бюджет';
+  String get budgetEdit => 'Бюджет';
 
   @override
   String budgetEditNamed(String name) {
@@ -1303,7 +1303,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importMapping => 'Що в кожній колонці?';
 
   @override
-  String get importAccount => 'Рахунок для рядків без рахунку';
+  String get importAccount => 'Типовий рахунок';
 
   @override
   String importColumn(String number) {

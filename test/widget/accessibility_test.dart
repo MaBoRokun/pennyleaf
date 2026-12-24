@@ -1,6 +1,11 @@
+import 'dart:convert';
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/data/preferences.dart';
+import 'package:pennyleaf/l10n/l10n.dart';
+import 'package:pennyleaf/ui/widgets.dart';
 
 import '../support/app.dart';
 import '../support/screens.dart';
@@ -47,6 +52,48 @@ void main() {
         }
       },
     );
+  }
+
+  for (final language in ['uk', 'en']) {
+    testWidgets('large text is not cut, $language', (tester) async {
+      tester.useScreen(const Size(360, 640), textScale: 2);
+      final l10n = lookupAppLocalizations(Locale(language));
+      final app = TestApp(preferences: Preferences(languageCode: language));
+      await app.prepareSample(language);
+      app.files.toPick = utf8.encode(
+        'Date,Amount,Payee,Account\n03/04/2026,-12.50,Bakery,Bank\n',
+      );
+      await tester.start(app);
+
+      /// Rows of a list are summaries. Their full text is one tap away.
+      Iterable<String> cut() => find
+          .byType(RichText)
+          .evaluate()
+          .where((e) => e.findAncestorWidgetOfExactType<AmountRow>() == null)
+          .map((e) => e.renderObject)
+          .whereType<RenderParagraph>()
+          .where((p) => p.hasSize && p.didExceedMaxLines)
+          .map((p) => p.text.toPlainText());
+
+      for (final MapEntry(key: name, value: path) in screens.entries) {
+        await tester.open(path);
+        expect(cut(), isEmpty, reason: name);
+      }
+      await tester.tapText(l10n.importChoose);
+      expect(cut(), isEmpty, reason: 'import mapping');
+      await tester.open('/transactions');
+      await tester.tapTooltip(l10n.filters);
+      expect(cut(), isEmpty, reason: 'filters');
+      await tester.open('/settings/backup');
+      await tester.tapText(l10n.backupCreate);
+      expect(cut(), isEmpty, reason: 'password');
+      await tester.tapText(l10n.cancel);
+      await tester.push('/transaction/new');
+      await tester.typeAmount('100');
+      await tester.tapText(l10n.split);
+      expect(cut(), isEmpty, reason: 'split');
+      expect(tester.takeException(), isNull);
+    });
   }
 
   testWidgets('nothing ends below the system navigation bar', (tester) async {
