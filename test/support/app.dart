@@ -66,11 +66,15 @@ final class MemoryDatabases implements DatabaseOpener {
 final class MemoryPreferences implements PreferencesStore {
   MemoryPreferences([this.value = const Preferences()]);
   Preferences value;
+  bool full = false;
 
   @override
   Preferences read() => value;
   @override
-  Future<void> write(Preferences value) async => this.value = value;
+  Future<void> write(Preferences value) async {
+    if (full) throw const FileSystemException('No space left on device');
+    this.value = value;
+  }
 }
 
 final class FakeFiles implements FileGateway {

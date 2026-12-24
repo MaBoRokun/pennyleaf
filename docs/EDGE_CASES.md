@@ -74,6 +74,8 @@ Each row names the test that proves it. Paths are below `test/`.
 |---|---|---|
 | Killed with unsaved input | The draft comes back | `widget/editor_test.dart` |
 | Killed during a write, import, restore or upgrade | State before the write | `data/crash_test.dart` |
+| Killed right after changing a setting | The change is stored completely or not at all | `data/preferences_test.dart` |
+| A setting cannot be stored | The switch goes back | `widget/lock_test.dart` |
 | Return after the chosen delay | Locked | `widget/lock_test.dart` |
 | File picker open | No lock loop; locks after five minutes | `widget/lock_test.dart` |
 | Biometrics locked out or missing, no device credential | Explained, content stays hidden | `widget/lock_test.dart` |

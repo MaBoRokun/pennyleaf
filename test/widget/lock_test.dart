@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/data/platform/platform.dart';
 import 'package:pennyleaf/data/preferences.dart';
 
@@ -178,6 +178,15 @@ void main() {
     expect(app.preferences.value.lockEnabled, isFalse);
 
     app.auth.available = true;
+    app.preferences.full = true;
+    await tester.tapText('App lock');
+    final lock = find.widgetWithText(SwitchListTile, 'App lock');
+    expect(
+      tester.widget<SwitchListTile>(lock).value,
+      isFalse,
+      reason: 'not stored, so it must not look switched on',
+    );
+    app.preferences.full = false;
     await tester.tapText('App lock');
     expect(app.preferences.value.lockEnabled, isTrue);
     await tester.tapText('At once');

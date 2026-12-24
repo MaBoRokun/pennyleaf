@@ -48,9 +48,16 @@ final class PreferencesController extends Notifier<Preferences> {
   @override
   Preferences build() => ref.watch(preferencesStoreProvider).read();
 
-  Future<void> update(Preferences Function(Preferences) change) {
-    state = change(state);
-    return ref.read(preferencesStoreProvider).write(state);
+  /// Shows the change at once. If it cannot be stored it is taken back, so that
+  /// no switch promises something that is gone after a restart.
+  Future<void> update(Preferences Function(Preferences) change) async {
+    final before = state;
+    final after = state = change(before);
+    try {
+      await ref.read(preferencesStoreProvider).write(after);
+    } on Exception {
+      if (identical(state, after)) state = before;
+    }
   }
 }
 
