@@ -49,7 +49,7 @@ from your own data.
 | `dart run tool/verify.dart` | All checks: generated code, format, analysis, tests, coverage, builds |
 | `dart run tool/verify.dart --no-builds` | The same without the Android and web builds |
 | `flutter test` | Unit, widget and golden tests |
-| `flutter test integration_test` | The main journeys on a connected device |
+| `flutter test integration_test` | The main journeys on an emulator. **Removes an installed Pennyleaf and its data** |
 | `flutter test test/golden --update-goldens` | New golden images, on Windows |
 | `flutter run -d chrome -t lib/main_demo.dart` | The web demo |
 | `dart run build_runner build` | Database code after a change |

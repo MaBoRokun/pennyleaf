@@ -14,6 +14,9 @@ import 'package:pennyleaf/data/preferences.dart';
 /// preferences, isolates and notifications. Only two system dialogs are
 /// replaced, because a test cannot operate them: the file picker and the
 /// fingerprint prompt.
+///
+/// It needs a device without Pennyleaf. Flutter removes the app after the run,
+/// together with its data.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final files = _Files();
