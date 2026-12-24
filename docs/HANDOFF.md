@@ -155,7 +155,7 @@ Nothing here was started. You would need:
 
 | Platform | State |
 |---|---|
-| Android | Built, tested and used on emulators only, also as a release build. The system PIN prompt, a scheduled reminder, a budget notification and the system dialogs for saving, sharing and opening files were checked there. No physical phone, no fingerprint sensor, nothing newer than Android 14. |
+| Android | Built, tested and used on emulators only, also as a release build. The system PIN prompt, a reminder for a recurring entry, a budget notification and the system dialogs for saving, sharing and opening files were checked there. No physical phone, no fingerprint sensor, nothing newer than Android 14. |
 | iOS | **Unverified.** Never built. Needs a Mac or CI. |
 | Web demo | Built and opened in desktop Chrome from a local server. Not published. |
 | Sync server | The SQL, its tests and the client library ran against PGlite, a Postgres in Node, with a small stand-in for Supabase's web layer. Real Supabase, real email and real sign-in links: **unverified**. |
@@ -163,6 +163,7 @@ Nothing here was started. You would need:
 
 Also unverified:
 
-- That a reminder arrives at its time. Android has it scheduled; nobody waited for
-  it.
+- Reminders on phones that end apps to save power. On the Android 12 emulator a
+  reminder arrived with the app closed, and the next ones were scheduled again
+  after a restart. Android may deliver them up to an hour after 9:00.
 - TalkBack and VoiceOver by ear. Labels, targets and contrast are tested.
