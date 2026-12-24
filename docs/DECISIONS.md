@@ -68,11 +68,13 @@ separately end up with one set. Rejected: random IDs, which would double them.
 The parser has about 50 lines and knows the line number of each row, which the
 error report needs. Rejected: the `csv` package, which does not report lines.
 
-## PBKDF2 for backups
+## Argon2id for backups
 
-It is in the maintained `cryptography` package and uses the browser's own
-implementation on the web. Rejected: Argon2id, which is stronger against graphics
-cards but only available in pure Dart there.
+It comes from the maintained `cryptography` package with the values that OWASP
+recommends. Guessing passwords is expensive on graphics cards, because every guess
+needs memory. Rejected: PBKDF2 with the 600,000 rounds that OWASP recommends. In
+Dart it took about twelve seconds on the emulator. Browsers have it built in, but
+the web is only a demo.
 
 ## Goldens on Windows
 

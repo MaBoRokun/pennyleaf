@@ -7,7 +7,7 @@
 | Database on the phone | Encrypted file (SQLite3 Multiple Ciphers, ChaCha20-Poly1305) with a random 256-bit key |
 | The key | Android keystore or iOS keychain, through `flutter_secure_storage` |
 | Sign-in session | The same secure storage instead of the library's plain preferences |
-| Backup file | AES-256-GCM, key from the password with PBKDF2-HMAC-SHA256, 600,000 rounds, random salt |
+| Backup file | AES-256-GCM, key from the password with Argon2id (19 MiB, 2 passes), random salt |
 | Data on the way to the server | HTTPS. A build with an `http` address does not start, except debug builds for a local server |
 | Data on the server | Row level security; writes only through one function that takes the user from the session |
 | Screen content | App lock, hidden in the app switcher, "hide amounts" |

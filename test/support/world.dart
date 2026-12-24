@@ -74,7 +74,6 @@ final class World {
     clock: clock,
     newId: newId,
     transactions: transactions,
-    backupIterations: 10,
   );
   late final sync = SyncRepository(store, clock: clock, newId: newId);
   late final settings = SettingsRepository(store, clock: clock, newId: newId);

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:cryptography/dart.dart';
 
 import '../../domain/failure.dart';
 import '../records.dart';
@@ -12,7 +13,6 @@ import '../records.dart';
 /// ```text
 /// "PENNYLEAF"  9 bytes   file type
 /// version      1 byte    format of everything that follows
-/// iterations   4 bytes   PBKDF2-HMAC-SHA256 rounds, big endian
 /// salt        16 bytes
 /// nonce       12 bytes
 /// length       4 bytes   ciphertext bytes, so a cut file is recognized
@@ -23,20 +23,27 @@ import '../records.dart';
 abstract final class BackupCodec {
   static const version = 1;
 
-  /// OWASP's recommendation for PBKDF2-HMAC-SHA256.
-  static const defaultIterations = 600000;
+  /// OWASP's recommendation for Argon2id. Files of version 1 always use it, so
+  /// other values need a new version. It runs in the background already, so it
+  /// needs neither isolates nor pauses of its own.
+  static const _keyDerivation = DartArgon2id(
+    memory: 19 * 1024,
+    iterations: 2,
+    parallelism: 1,
+    hashLength: 32,
+    maxIsolates: 0,
+    blocksPerProcessingChunk: -1,
+  );
 
   static final _magic = ascii.encode('PENNYLEAF');
-  static const _headerLength = 9 + 1 + 4 + 16 + 12 + 4;
+  static const _headerLength = 9 + 1 + 16 + 12 + 4;
   static const _tagLength = 16;
 
   static Future<Uint8List> encode(
     Map<RecordType, List<StoredRecord>> records,
-    String password, {
-    int iterations = defaultIterations,
-    Random? random,
-  }) async {
-    final source = random ?? Random.secure();
+    String password,
+  ) async {
+    final source = Random.secure();
     List<int> bytes(int n) => [for (var i = 0; i < n; i++) source.nextInt(256)];
     final plain = utf8.encode(
       jsonEncode({
@@ -56,13 +63,12 @@ abstract final class BackupCodec {
     final header = BytesBuilder()
       ..add(_magic)
       ..addByte(version)
-      ..add(_uint32(iterations))
       ..add(salt)
       ..add(nonce)
       ..add(_uint32(plain.length));
     final box = await AesGcm.with256bits().encrypt(
       plain,
-      secretKey: await _key(password, salt, iterations),
+      secretKey: await _key(password, salt),
       nonce: nonce,
       aad: header.toBytes(),
     );
@@ -83,24 +89,20 @@ abstract final class BackupCodec {
     }
     if (file[9] > version) throw const BackupTooNew();
     final data = ByteData.sublistView(file);
-    final iterations = data.getUint32(10);
-    final length = data.getUint32(42);
-    // An absurd round count in a damaged header would hang the app.
-    if (file.length != _headerLength + length + _tagLength ||
-        iterations < 1 ||
-        iterations > 10000000) {
+    final length = data.getUint32(38);
+    if (file.length != _headerLength + length + _tagLength) {
       throw const BackupUnreadable();
     }
-    final salt = file.sublist(14, 30);
+    final salt = file.sublist(10, 26);
     final List<int> plain;
     try {
       plain = await AesGcm.with256bits().decrypt(
         SecretBox(
           file.sublist(_headerLength, _headerLength + length),
-          nonce: file.sublist(30, 42),
+          nonce: file.sublist(26, 38),
           mac: Mac(file.sublist(_headerLength + length)),
         ),
-        secretKey: await _key(password, salt, iterations),
+        secretKey: await _key(password, salt),
         aad: file.sublist(0, _headerLength),
       );
     } on SecretBoxAuthenticationError {
@@ -130,11 +132,8 @@ abstract final class BackupCodec {
     }
   }
 
-  static Future<SecretKey> _key(String password, List<int> salt, int rounds) =>
-      Pbkdf2.hmacSha256(
-        iterations: rounds,
-        bits: 256,
-      ).deriveKeyFromPassword(password: password, nonce: salt);
+  static Future<SecretKey> _key(String password, List<int> salt) =>
+      _keyDerivation.deriveKeyFromPassword(password: password, nonce: salt);
 
   static Uint8List _uint32(int value) =>
       Uint8List(4)..buffer.asByteData().setUint32(0, value);

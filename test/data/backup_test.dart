@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -66,8 +67,11 @@ void main() {
     failed<BackupUnreadable>(
       await w.files.restoreBackup(changed(0, 0), 'right'),
     );
+    failed<BackupPasswordWrong>(
+      await w.files.restoreBackup(changed(10, file[10] ^ 1), 'right'),
+    );
     failed<BackupUnreadable>(
-      await w.files.restoreBackup(changed(10, 255), 'right'),
+      await w.files.restoreBackup(changed(38, 255), 'right'),
     );
     failed<BackupTooNew>(await w.files.restoreBackup(changed(9, 2), 'right'));
     expect(await contents(w), before);
@@ -75,14 +79,10 @@ void main() {
 
   test('an authentic file with broken references is refused', () async {
     final before = await contents(w);
-    final file = await BackupCodec.encode(
-      {
-        for (final type in RecordType.values) type: <StoredRecord>[],
-        RecordType.transaction: [(value: expense('t', -1), deleted: false)],
-      },
-      'p',
-      iterations: 10,
-    );
+    final file = await BackupCodec.encode({
+      for (final type in RecordType.values) type: <StoredRecord>[],
+      RecordType.transaction: [(value: expense('t', -1), deleted: false)],
+    }, 'p');
     failed<BackupUnreadable>(await w.files.restoreBackup(file, 'p'));
     expect(await contents(w), before);
   });
@@ -101,21 +101,17 @@ void main() {
     await target.close();
   });
 
-  test('the same input and seed give a stable format', () async {
-    // Version 1 files must stay readable by every later version.
-    final file = await BackupCodec.encode(
-      {
-        for (final type in RecordType.values) type: <StoredRecord>[],
-        RecordType.setting: [
-          (value: const Setting('baseCurrency', 'UAH'), deleted: false),
-        ],
-      },
-      'password',
-      iterations: 10,
+  test('files of version 1 stay readable', () async {
+    // Written by another program with other implementations of Argon2id and
+    // AES-GCM. If this fails, people can no longer open their backups.
+    final file = base64Decode(
+      'UEVOTllMRUFGAQABAgMEBQYHCAkKCwwNDg9kZWZnaGlqa2xtbm8AAACGe7DoFQ+/p2aZ'
+      'F/IhxTaasDsKzfxLkJfRHAwFf48sVgTj1TaVIcTW4mV6bLcEhq67ezBgWUAl0i/ayZe4'
+      'jN8vKUevy8Z9wJddRsgbKcKU7SFDU64igPcQ9exK5t6TZB7F6KgF8XN96eKrznX72wzc'
+      'onVal0VKzdm74AO1lebnYzMuBi0eePhVM4N+z2+xEHYImf6rR+J4',
     );
-    final records = await BackupCodec.decode(file, 'password');
+    final records = await BackupCodec.decode(file, 'пароль');
     expect((records[RecordType.setting]!.single.value as Setting).value, 'UAH');
-    expect(String.fromCharCodes(file.take(9)), 'PENNYLEAF');
-    expect(file[9], 1);
+    expect(records.keys, RecordType.values);
   });
 }

@@ -156,6 +156,9 @@ final class TestApp {
   final privacy = FakePrivacy();
   final reminders = FakeReminders();
   AccountService? account;
+
+  /// Slow background work ends when this completes.
+  Future<void>? backgroundWork;
   int _nextId = 0;
 
   CalendarDate get today => CalendarDate.of(now);
@@ -205,9 +208,10 @@ final class TestApp {
       remindersProvider.overrideWithValue(reminders),
       accountServiceProvider.overrideWithValue(account),
       clockProvider.overrideWithValue(() => now),
-      backgroundProvider.overrideWithValue(
-        <M, R>(task, message) async => task(message),
-      ),
+      backgroundProvider.overrideWithValue(<M, R>(task, message) async {
+        await backgroundWork;
+        return task(message);
+      }),
       idGeneratorProvider.overrideWithValue(() => 'test-${_nextId++}'),
     ],
     child: const PennyleafApp(),

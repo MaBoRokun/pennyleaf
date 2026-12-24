@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -170,19 +171,21 @@ void main() {
     await tester.tapTooltip('Show password');
     await password('long enough', 'long enough');
 
-    // Encrypting takes seconds on a phone. Nobody leaves or starts it twice.
-    // In test time it takes 300 ms.
+    // Nobody leaves or starts it twice while it takes long.
+    final work = Completer<void>();
+    app.backgroundWork = work.future;
     await tester.tap(find.text('Save to a file'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Preparing the file…'), findsOneWidget);
     await tester.tap(find.text('Create a backup'), warnIfMissed: false);
     await tester.binding.handlePopRoute();
-    await tester.pump();
-    // Longer than a dialog takes to fade out.
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text('Preparing the file…'), findsOneWidget);
     expect(find.text('Create a backup'), findsOneWidget);
+    expect(app.files.saved, isEmpty);
+    work.complete();
     await tester.pumpAndSettle();
     expect(find.text('Preparing the file…'), findsNothing);
     expect(app.files.saved.keys.single, endsWith('.pennyleaf'));

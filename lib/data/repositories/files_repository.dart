@@ -28,14 +28,10 @@ final class FilesRepository extends Repository {
     required super.newId,
     required this.transactions,
     this.background = runInBackground,
-    this.backupIterations = BackupCodec.defaultIterations,
   });
 
   final TransactionsRepository transactions;
   final Background background;
-
-  /// Lower only in tests; the value is stored in each file.
-  final int backupIterations;
 
   String fileName(String extension) => 'pennyleaf-$today.$extension';
 
@@ -140,7 +136,7 @@ final class FilesRepository extends Repository {
     final records = {
       for (final type in RecordType.values) type: await store.list(type),
     };
-    return background(_encodeBackup, (records, password, backupIterations));
+    return background(_encodeBackup, (records, password));
   });
 
   /// Checks the whole file first, then replaces everything in one database
@@ -180,8 +176,8 @@ CsvPlan _plan((CsvInspection, CsvMapping, CsvContext) input) =>
     planImport(input.$1, input.$2, input.$3);
 
 Future<Uint8List> _encodeBackup(
-  (Map<RecordType, List<StoredRecord>>, String, int) input,
-) => BackupCodec.encode(input.$1, input.$2, iterations: input.$3);
+  (Map<RecordType, List<StoredRecord>>, String) input,
+) => BackupCodec.encode(input.$1, input.$2);
 
 Future<Map<RecordType, List<StoredRecord>>> _decodeBackup(
   (Uint8List, String) input,
