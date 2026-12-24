@@ -63,6 +63,8 @@ void main() {
     }
     final db = await files.open('local');
     expect((await db.select(db.accounts).get()).single.name, 'Secret wallet');
+    final cipher = await db.customSelect('PRAGMA cipher').getSingle();
+    expect(cipher.data.values.single, 'chacha20', reason: 'docs/SECURITY.md');
     await db.close();
   });
 

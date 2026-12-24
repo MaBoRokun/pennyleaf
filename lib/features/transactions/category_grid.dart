@@ -65,6 +65,10 @@ class CategoryGrid extends StatelessWidget {
       ),
       label: Text(c.name),
       selected: isSelected,
+      // Subcategories share the tint of the open category beside them.
+      backgroundColor: c.parentId == null
+          ? null
+          : scheme.primaryContainer.withValues(alpha: 0.35),
       selectedColor: scheme.primaryContainer,
       onSelected: (_) => onSelected(c.id),
     );

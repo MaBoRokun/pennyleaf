@@ -67,6 +67,18 @@ void main() {
     expect(mine.single.payee, 'Mine');
   });
 
+  testWidgets('samples follow the language', (tester) async {
+    tester.useScreen(const Size(400, 900));
+    await tester.start(TestApp());
+    await tester.tapText('Explore with sample data');
+    expect(find.text('Main card'), findsWidgets);
+    await tester.open('/settings');
+    await tester.tapText('Українська');
+    await tester.open('/');
+    expect(find.text('Основна картка'), findsWidgets);
+    expect(find.text('Main card'), findsNothing);
+  });
+
   testWidgets('a lost key leads to recovery, not to deleted data', (
     tester,
   ) async {

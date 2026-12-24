@@ -107,19 +107,23 @@ final class SessionController extends AsyncNotifier<Session> {
     return Session(kind, ledger, userId: userId);
   }
 
-  /// Samples end today, so they are written again on another day.
+  /// Samples end today and are in one language, so they are written again on
+  /// another day or after a change of language.
   Future<void> _fillSample(Ledger ledger) async {
     final today = ledger.settings.today;
     final marker = await ledger.settings.draft('sample');
-    if (marker?['day'] == '$today') return;
     final language = _language();
+    if (marker?['day'] == '$today' && marker?['language'] == language) return;
     await ledger.store.db.transaction(() async {
       await ledger.store.clear();
       await ledger.store.insertAll([
         for (final r in sampleRecords(today, language))
           (value: r, deleted: false),
       ]);
-      await ledger.settings.saveDraft('sample', {'day': '$today'});
+      await ledger.settings.saveDraft('sample', {
+        'day': '$today',
+        'language': language,
+      });
     });
   }
 

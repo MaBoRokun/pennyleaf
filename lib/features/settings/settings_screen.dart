@@ -175,8 +175,14 @@ class SettingsScreen extends ConsumerWidget {
                       ChoiceChip(
                         label: Text(label),
                         selected: preferences.languageCode == code,
-                        onSelected: (_) =>
-                            update((p) => p.copyWith(languageCode: () => code)),
+                        onSelected: (_) async {
+                          await update(
+                            (p) => p.copyWith(languageCode: () => code),
+                          );
+                          if (session?.kind == SessionKind.sample) {
+                            ref.read(sessionProvider.notifier).retry();
+                          }
+                        },
                       ),
                   ],
                 ),

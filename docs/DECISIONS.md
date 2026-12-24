@@ -65,7 +65,7 @@ separately end up with one set. Rejected: random IDs, which would double them.
 
 ## CSV without a package
 
-The parser has about 60 lines and knows the line number of each row, which the
+The parser has about 50 lines and knows the line number of each row, which the
 error report needs. Rejected: the `csv` package, which does not report lines.
 
 ## PBKDF2 for backups
