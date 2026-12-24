@@ -35,13 +35,15 @@ Future<void> restoreBackup(
   final password = await askPassword(context, isNew: false);
   if (password == null) return;
   if (prepare != null && !await prepare()) return;
+  // If [prepare] opened another database, the screen changes in this frame.
+  await WidgetsBinding.instance.endOfFrame;
   final Ledger ledger = container.read(ledgerProvider);
   Future<Result<void>> run() => ledger.files.restoreBackup(file, password);
   final Result<void> result;
   if (navigator.mounted) {
     result = await showWorking(navigator, l10n.restoreRunning, run);
   } else {
-    // [prepare] opened another database, so there is no screen to cover.
+    // The screen that started this is gone, so there is nothing to cover.
     say(l10n.restoreRunning, persist: true);
     result = await run();
   }

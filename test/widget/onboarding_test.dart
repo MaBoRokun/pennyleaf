@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pennyleaf/data/database_opener.dart';
@@ -98,6 +100,36 @@ void main() {
     await tester.tapText('Start over');
     expect(app.databases.setAsideCalled, isTrue);
     expect(find.text('Know where your money goes'), findsOneWidget);
+  });
+
+  testWidgets('a backup brings the data back after a lost key', (tester) async {
+    tester.useScreen(const Size(400, 900));
+    final app = TestApp();
+    await tester.runAsync(() async {
+      final source = World();
+      await source.seed();
+      ok(await source.transactions.save(expense('1', -500, payee: 'Bakery')));
+      app.files.toPick = ok(await source.files.createBackup('password'));
+      await source.close();
+    });
+    app.databases.problem = DatabaseProblem.keyLost;
+    await tester.start(app);
+
+    final work = Completer<void>();
+    app.backgroundWork = work.future;
+    await tester.tapText('Restore from a backup');
+    await tester.enterText(find.byType(TextField), 'password');
+    await tester.tapText('Continue');
+    expect(app.databases.setAsideCalled, isFalse);
+    await tester.tapText('Start over');
+    expect(app.databases.setAsideCalled, isTrue);
+    // The new, empty database is open, and the restore is still running.
+    await tester.pump(const Duration(seconds: 30));
+    expect(find.text('Restoring…'), findsOneWidget);
+    work.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Your data is restored.'), findsOneWidget);
+    expect(find.text('Bakery'), findsOneWidget);
   });
 
   testWidgets('a problem that goes away does not cost anything', (

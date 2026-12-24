@@ -64,6 +64,9 @@ Each row names the test that proves it. Paths are below `test/`.
 | Cells starting with `=`, `+`, `-`, `@` | Neutralized, and restored on import | `data/csv_test.dart` |
 | Own export imported again | Recognized as duplicates | `data/csv_test.dart` |
 | Wrong password, cut file, newer version, no storage | Current data stays | `data/backup_test.dart` |
+| Leaving or starting twice while a backup is made or restored | Not possible; progress is shown | `widget/files_test.dart` |
+| Restoring a backup after the key was lost | The data is back | `widget/onboarding_test.dart` |
+| Backup written by an earlier version | Can be read | `data/backup_test.dart` |
 
 ## Platform and life cycle
 
