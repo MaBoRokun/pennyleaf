@@ -53,6 +53,8 @@ void main() {
     // First launch and first account.
     await tester.until(find.text('Know where your money goes'));
     await tester.tapText('Start');
+    // The database is filled with the first settings and categories.
+    await tester.until(find.text('Add account'));
     await tester.tapText('Add account');
     await tester.fill('Name', 'Wallet');
     await tester.fill('Opening balance', '1000');
