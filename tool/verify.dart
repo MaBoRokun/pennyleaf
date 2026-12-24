@@ -20,6 +20,7 @@ Future<void> main(List<String> arguments) async {
     'lib',
     'test',
     'integration_test',
+    'benchmark',
     'tool',
   ]);
   final analyze = _run('Analyze', 'flutter', ['analyze', '--fatal-infos']);

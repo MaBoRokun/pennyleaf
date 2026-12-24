@@ -321,6 +321,7 @@ class _Accounts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final accounts = ref.watch(accountsProvider).value ?? const [];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
           context.l10n.accounts,
@@ -345,6 +346,7 @@ class _Recent extends ConsumerWidget {
     );
     final items = recent.value ?? const [];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
           l10n.recent,

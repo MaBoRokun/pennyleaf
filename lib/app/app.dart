@@ -60,6 +60,11 @@ class _DataGate extends ConsumerWidget {
     final session = ref.watch(sessionProvider);
     if (session.isLoading) return const BrandScreen();
     if (session.hasError) {
+      // Only in debug builds, because a message could contain user data.
+      assert(() {
+        debugPrint('Opening failed: ${session.error}\n${session.stackTrace}');
+        return true;
+      }());
       final problem = switch (session.error) {
         DatabaseUnavailable(:final problem) => problem,
         _ => DatabaseProblem.unreadable,
