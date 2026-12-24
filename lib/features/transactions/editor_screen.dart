@@ -164,8 +164,9 @@ class _EditorFormState extends ConsumerState<_EditorForm> {
     final l10n = context.l10n;
     final transactions = ref.read(ledgerProvider).transactions;
     final messenger = ScaffoldMessenger.of(context);
+    final result = await transactions.delete(_state.id);
+    if (!mounted || !succeeded(context, result)) return;
     await _controller.discardDraft();
-    await transactions.delete(_state.id);
     if (!mounted) return;
     messenger
       ..hideCurrentSnackBar()

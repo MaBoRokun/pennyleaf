@@ -113,8 +113,11 @@ class _BudgetFormState extends ConsumerState<_BudgetForm> {
       action: l10n.delete,
     );
     if (!agreed) return;
-    await ref.read(ledgerProvider).planning.deleteBudget(widget.existing!.id);
-    if (mounted) context.pop();
+    final result = await ref
+        .read(ledgerProvider)
+        .planning
+        .deleteBudget(widget.existing!.id);
+    if (mounted && succeeded(context, result)) context.pop();
   }
 
   @override

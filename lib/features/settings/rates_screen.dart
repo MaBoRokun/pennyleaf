@@ -88,9 +88,13 @@ class RatesScreen extends ConsumerWidget {
                         trailing: IconButton(
                           tooltip: l10n.delete,
                           icon: const Icon(Icons.delete_outline),
-                          onPressed: () {
+                          onPressed: () async {
                             final planning = ref.read(ledgerProvider).planning;
-                            planning.deleteRate(r);
+                            final result = await planning.deleteRate(r);
+                            if (!context.mounted ||
+                                !succeeded(context, result)) {
+                              return;
+                            }
                             showMessage(
                               context,
                               l10n.rateDeleted,

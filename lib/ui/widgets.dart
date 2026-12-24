@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/failure.dart';
 import '../domain/money.dart';
 import '../l10n/l10n.dart';
+import 'failure_text.dart';
 import 'icons.dart';
 import 'theme.dart';
 
@@ -502,6 +504,15 @@ class PeriodSwitcher extends StatelessWidget {
       ),
     ],
   );
+}
+
+/// Shows why [result] failed. Returns whether it worked.
+bool succeeded(BuildContext context, Result<Object?> result) {
+  if (result case Err(:final failure)) {
+    showMessage(context, failureText(context.l10n, failure));
+    return false;
+  }
+  return true;
 }
 
 /// Asks before something that cannot be undone. Returns true on agreement.

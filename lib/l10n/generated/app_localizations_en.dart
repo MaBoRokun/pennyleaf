@@ -199,7 +199,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeRestore => 'Restore a backup';
 
   @override
-  String get sampleBanner => 'You are looking at sample data.';
+  String get sampleBanner =>
+      'You are looking at sample data. It starts over every day.';
 
   @override
   String get sampleLeave => 'Use my own';

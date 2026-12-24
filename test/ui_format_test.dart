@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart'
+    show GlobalMaterialLocalizations, Locale;
 import 'package:pennyleaf/app/filter_query.dart';
 import 'package:pennyleaf/data/repositories/transactions_repository.dart';
 import 'package:pennyleaf/domain/amount_input.dart';
@@ -41,6 +43,15 @@ void main() {
         );
         expect((result as AmountValue).minor, minor, reason: f.locale);
       }
+    }
+  });
+
+  test('calendars start on the usual day of each language', () async {
+    for (final (code, day) in [('uk', 1), ('en', 0)]) {
+      final l10n = await GlobalMaterialLocalizations.delegate.load(
+        Locale(code),
+      );
+      expect(l10n.firstDayOfWeekIndex, day);
     }
   });
 

@@ -178,6 +178,22 @@ final class PlanningRepository extends Repository {
     return [for (final r in rows) ruleFromRow(r)];
   }
 
+  /// Rules whose accounts still exist. Another device may have deleted an
+  /// account while this rule was created; such a rule rests until it is edited.
+  Future<List<RecurringRule>> _workingRules() async {
+    final accounts = await (db.select(
+      db.accounts,
+    )..where((a) => a.deleted.not())).get();
+    final ids = {for (final a in accounts) a.id};
+    return [
+      for (final rule in await rules())
+        if (ids.contains(rule.template.accountId) &&
+            (rule.template.toAccountId == null ||
+                ids.contains(rule.template.toAccountId)))
+          rule,
+    ];
+  }
+
   Stream<List<RecurringRule>> watchRules() => watch([db.recurringRules], rules);
 
   /// Creates every missed occurrence of automatic rules once, in date order.
@@ -186,7 +202,7 @@ final class PlanningRepository extends Repository {
   /// already there. Deleted entries still count as created.
   Future<Result<int>> createDue() => write(() async {
     final due = <Occurrence>[
-      for (final rule in await rules())
+      for (final rule in await _workingRules())
         if (rule.automatic)
           for (final date in await _missing(rule, today))
             (rule: rule, date: date),
@@ -219,6 +235,7 @@ final class PlanningRepository extends Repository {
   /// every rule within [days].
   Stream<({List<Occurrence> waiting, List<Occurrence> upcoming})>
   watchOccurrences({int days = 31}) => watch([
+    db.accounts,
     db.recurringRules,
     db.transactions,
   ], () => occurrences(days: days));
@@ -228,7 +245,7 @@ final class PlanningRepository extends Repository {
   }) async {
     final waiting = <Occurrence>[];
     final upcoming = <Occurrence>[];
-    for (final rule in await rules()) {
+    for (final rule in await _workingRules()) {
       for (final date in await _missing(rule, today.addDays(days))) {
         if (date > today) {
           upcoming.add((rule: rule, date: date));

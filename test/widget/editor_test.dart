@@ -221,6 +221,24 @@ void main() {
     expect(await saved(tester), hasLength(2));
   });
 
+  testWidgets('a failed deletion is not reported as done', (tester) async {
+    await start(tester);
+    ok(
+      await tester.ledger.transactions.save(
+        expense('t', -100, accountId: 'cash', payee: 'Kiosk'),
+      ),
+    );
+    await tester.push('/transaction/t');
+    await tester.ledger.store.db.customStatement(
+      'CREATE TRIGGER full BEFORE UPDATE ON transactions '
+      "BEGIN SELECT RAISE(ABORT, 'no'); END",
+    );
+    await tester.tapTooltip('Delete');
+    expect(find.text('Entry deleted'), findsNothing);
+    expect(find.textContaining('Something went wrong'), findsOneWidget);
+    expect(find.text('Edit entry'), findsOneWidget);
+  });
+
   testWidgets('pastes an amount with spaces, comma and sign', (tester) async {
     await start(tester);
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -255,6 +273,31 @@ void main() {
     // The first one was just entered, so it does not wait for confirmation.
     expect((await saved(tester)).single.ruleId, rule.id);
   });
+
+  testWidgets('rotation and split screen keep the input', (tester) async {
+    await start(tester);
+    await tester.push('/transaction/new');
+    await tester.typeAmount('42');
+    await tester.enterField('Note', 'kept');
+    for (final size in const [Size(900, 400), Size(400, 420), Size(400, 900)]) {
+      tester.view.physicalSize = size * 2;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.reveal(find.text('\u2212₴42'));
+      expect(find.text('\u2212₴42'), findsOneWidget);
+      await tester.reveal(find.text('kept'));
+      expect(find.text('kept'), findsOneWidget);
+    }
+  });
+
+  testWidgets('the iOS back swipe cannot lose input', (tester) async {
+    await start(tester);
+    await tester.push('/transaction/new');
+    await tester.typeAmount('42');
+    await tester.dragFrom(const Offset(2, 300), const Offset(350, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('\u2212₴42'), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('a deleted entry shows a clear message', (tester) async {
     await start(tester);

@@ -41,13 +41,26 @@ void main() {
     );
     await tester.open('/settings');
     await tester.tapText('Explore with sample data');
-    expect(find.text('You are looking at sample data.'), findsOneWidget);
+    expect(
+      find.text('You are looking at sample data. It starts over every day.'),
+      findsOneWidget,
+    );
     expect(find.text('Main card'), findsWidgets);
     expect(app.preferences.value.session, SessionKind.sample);
     await tester.ledger.accounts.setArchived('card', archived: true);
 
+    // Real data must not end up in the samples, which are replaced daily.
+    await tester.open('/settings');
+    await tester.reveal(find.text('Export to CSV'));
+    expect(find.text('Backup'), findsNothing);
+    expect(find.text('Import from CSV'), findsNothing);
+    await tester.open('/');
+
     await tester.tapText('Use my own');
-    expect(find.text('You are looking at sample data.'), findsNothing);
+    expect(
+      find.text('You are looking at sample data. It starts over every day.'),
+      findsNothing,
+    );
     final mine = await tester.ledger.transactions.list(
       const TransactionFilter(),
     );

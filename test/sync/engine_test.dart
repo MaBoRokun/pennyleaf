@@ -312,6 +312,18 @@ void main() {
     await local.close();
   });
 
+  test('a month offline is sent in several batches', () async {
+    await a.w.db.transaction(() async {
+      for (var i = 0; i < 450; i++) {
+        await a.w.store.put(expense('t$i', -1));
+      }
+    });
+    await a.sync();
+    await b.sync();
+    expect((await a.w.sync.counts()).waiting, 0);
+    expect(await b.w.balance('a'), -450);
+  });
+
   test('dismissing removes a conflict', () async {
     ok(await a.w.transactions.save(expense('t', -100, payee: 'a')));
     ok(await b.w.transactions.save(expense('t', -100, payee: 'b')));

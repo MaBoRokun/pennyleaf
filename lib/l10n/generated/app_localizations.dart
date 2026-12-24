@@ -398,7 +398,7 @@ abstract class AppLocalizations {
   /// No description provided for @sampleBanner.
   ///
   /// In en, this message translates to:
-  /// **'You are looking at sample data.'**
+  /// **'You are looking at sample data. It starts over every day.'**
   String get sampleBanner;
 
   /// No description provided for @sampleLeave.

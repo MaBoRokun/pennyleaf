@@ -81,6 +81,32 @@ void main() {
     failed<NotFound>(await w.transactions.delete('nope'));
   });
 
+  test('no storage left gives a clear failure and no partial entry', () async {
+    final pages = await w.db.customSelect('PRAGMA page_count').getSingle();
+    await w.db.customStatement(
+      'PRAGMA max_page_count = ${pages.read<int>('page_count')}',
+    );
+    late Result<Transaction> result;
+    var saved = 0;
+    do {
+      result = await w.transactions.save(
+        expense('t$saved', -1, note: 'x' * 1000, tags: ['a$saved', 'b']),
+      );
+      if (result is Ok) saved++;
+    } while (result is Ok && saved < 200);
+    failed<StorageFull>(result);
+    expect(await ids(const TransactionFilter()), hasLength(saved));
+    expect(await w.balance('a'), -saved);
+  });
+
+  test('a date is stored as written, without time or zone', () async {
+    ok(await w.transactions.save(expense('t', -1, date: '2026-03-29')));
+    final row = await w.db
+        .customSelect('SELECT date FROM transactions')
+        .getSingle();
+    expect(row.read<String>('date'), '2026-03-29');
+  });
+
   test('refuses a total that is not exact on web', () async {
     ok(await w.transactions.save(expense('t', -maxAmountMinor)));
     await w.db.customStatement(

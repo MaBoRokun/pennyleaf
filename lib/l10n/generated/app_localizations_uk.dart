@@ -204,7 +204,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get welcomeRestore => 'Відновити резервну копію';
 
   @override
-  String get sampleBanner => 'Ви переглядаєте приклад даних.';
+  String get sampleBanner =>
+      'Ви переглядаєте приклад даних. Щодня він починається спочатку.';
 
   @override
   String get sampleLeave => 'До моїх даних';

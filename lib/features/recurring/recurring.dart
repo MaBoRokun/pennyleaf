@@ -259,6 +259,10 @@ class _RuleTile extends ConsumerWidget {
       ),
     );
     if (deleteFuture == null) return;
-    await planning.deleteRule(rule.id, deleteFuture: deleteFuture);
+    final result = await planning.deleteRule(
+      rule.id,
+      deleteFuture: deleteFuture,
+    );
+    if (context.mounted) succeeded(context, result);
   }
 }

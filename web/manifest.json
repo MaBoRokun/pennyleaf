@@ -1,12 +1,11 @@
 {
-    "name": "pennyleaf",
-    "short_name": "pennyleaf",
+    "name": "Pennyleaf",
+    "short_name": "Pennyleaf",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F5F7F4",
+    "theme_color": "#1B5E42",
+    "description": "A private personal finance tracker. Demo with sample data.",
     "prefer_related_applications": false,
     "icons": [
         {

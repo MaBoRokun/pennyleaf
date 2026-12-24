@@ -96,6 +96,18 @@ void main() {
     expect(await w.accounts.transactionCount('b'), 2);
   });
 
+  test('daily changes add up to the balance', () async {
+    ok(await w.transactions.save(expense('t1', -300)));
+    ok(await w.transactions.save(expense('t2', -200)));
+    ok(await w.transactions.save(transfer('t3', 'b', 'a', 50)));
+    ok(await w.transactions.save(expense('t4', -7, date: '2026-01-01')));
+    final changes = await w.accounts.changes('a');
+    expect(changes.map((c) => ('${c.date}', c.minor)), [
+      ('2026-01-01', -7),
+      ('2026-03-10', -450),
+    ]);
+  });
+
   test('a stream emits again after a transaction changes', () async {
     final balances = w.accounts.watchAll().map(
       (all) => all.first.balance.minor,

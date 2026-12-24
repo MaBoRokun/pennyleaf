@@ -125,6 +125,15 @@ void main() {
       failed<NotFound>(await w.planning.deleteRule('x', deleteFuture: false));
     });
 
+    test('a rule for an account deleted elsewhere rests', () async {
+      ok(await w.planning.saveRule(rule()));
+      // As sync writes it: the account is gone, the rule is not.
+      await w.store.write(account('a'), deleted: true);
+      expect(ok(await w.planning.createDue()), 0);
+      expect((await w.planning.occurrences()).upcoming, isEmpty);
+      expect(await w.planning.rules(), hasLength(1));
+    });
+
     test('an invalid rule is refused', () async {
       failed<InvalidTransaction>(await w.planning.saveRule(rule(minor: 0)));
     });

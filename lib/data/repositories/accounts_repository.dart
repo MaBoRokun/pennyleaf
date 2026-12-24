@@ -260,16 +260,18 @@ final class AccountsRepository extends Repository {
     );
   }
 
-  /// Every change of one account: date and signed amount, oldest first.
+  /// What each day changed on one account, oldest first. Adding up in the
+  /// database keeps years of entries from crossing the isolate border.
   Future<List<({CalendarDate date, int minor})>> changes(String id) async {
     final rows = await db
         .customSelect(
+          'SELECT date, SUM(minor) AS minor FROM ('
           'SELECT date, minor FROM transactions '
           'WHERE account_id = ?1 AND deleted = 0 '
           'UNION ALL '
           'SELECT date, to_minor FROM transactions '
           'WHERE to_account_id = ?1 AND to_account_id IS NOT NULL '
-          'AND deleted = 0 ORDER BY 1',
+          'AND deleted = 0) GROUP BY date ORDER BY date',
           variables: [Variable(id)],
         )
         .get();

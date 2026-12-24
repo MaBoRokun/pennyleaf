@@ -64,7 +64,7 @@
   "welcomeStart": "Start",
   "welcomeSample": "Explore with sample data",
   "welcomeRestore": "Restore a backup",
-  "sampleBanner": "You are looking at sample data.",
+  "sampleBanner": "You are looking at sample data. It starts over every day.",
   "sampleLeave": "Use my own",
   "demoBanner": "Web demo with sample data. App lock, reminders and sync work only in the phone app.",
   "recoveryTitle": "Your data cannot be opened",

@@ -8,11 +8,20 @@ import '../domain/money.dart';
 /// Turns values into text for one locale. It works on integer digits, so an
 /// amount never passes through a `double`.
 final class Formatter {
-  Formatter(this.locale)
+  /// Creating the formats below is slow compared with using them, and every
+  /// list row needs them, so there is one formatter per locale.
+  factory Formatter(String locale) => _cache[locale] ??= Formatter._(locale);
+
+  Formatter._(this.locale)
     : _symbols = NumberFormat.decimalPattern(locale).symbols;
+
+  static final _cache = <String, Formatter>{};
 
   final String locale;
   final NumberSymbols _symbols;
+  late final _date = DateFormat.yMMMd(locale);
+  late final _dayAndMonth = DateFormat.MMMd(locale);
+  late final _weekday = DateFormat.MMMMEEEEd(locale);
 
   String get decimalSeparator => _symbols.DECIMAL_SEP;
   String get groupSeparator => _symbols.GROUP_SEP;
@@ -69,14 +78,12 @@ final class Formatter {
 
   String percent(int value) => '$value%';
 
-  String date(CalendarDate date) =>
-      DateFormat.yMMMd(locale).format(date.toLocalDateTime());
+  String date(CalendarDate date) => _date.format(date.toLocalDateTime());
 
   String dayAndMonth(CalendarDate date) =>
-      DateFormat.MMMd(locale).format(date.toLocalDateTime());
+      _dayAndMonth.format(date.toLocalDateTime());
 
-  String weekday(CalendarDate date) =>
-      DateFormat.MMMMEEEEd(locale).format(date.toLocalDateTime());
+  String weekday(CalendarDate date) => _weekday.format(date.toLocalDateTime());
 
   String monthShort(CalendarDate date) =>
       DateFormat.LLL(locale).format(date.toLocalDateTime());

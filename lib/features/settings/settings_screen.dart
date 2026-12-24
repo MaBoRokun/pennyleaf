@@ -21,6 +21,10 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final demo = ref.watch(isDemoProvider);
+    // Samples are written again every day. Restoring or importing real data
+    // there would lose it, so both are only offered for the user's own data.
+    final ownData =
+        demo || ref.watch(sessionProvider).value?.kind != SessionKind.sample;
     final session = ref.watch(sessionProvider).value;
     final preferences = ref.watch(preferencesProvider);
     final ledger = ref.watch(ledgerSettingsProvider).value;
@@ -55,7 +59,11 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () async {
                   final currency = await pickCurrency(context);
                   if (currency != null) {
-                    await ref.read(ledgerProvider).settings.setBase(currency);
+                    final result = await ref
+                        .read(ledgerProvider)
+                        .settings
+                        .setBase(currency);
+                    if (context.mounted) succeeded(context, result);
                   }
                 },
               ),
@@ -66,10 +74,11 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () async {
                   final day = await _pickDay(context, ledger.monthStartDay);
                   if (day != null) {
-                    await ref
+                    final result = await ref
                         .read(ledgerProvider)
                         .settings
                         .setMonthStartDay(day);
+                    if (context.mounted) succeeded(context, result);
                   }
                 },
               ),
@@ -99,11 +108,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
             SectionHeader(l10n.settingsData),
-            _Link(
-              icon: Icons.lock_outline,
-              title: l10n.backupTitle,
-              route: Routes.backup,
-            ),
+            if (ownData)
+              _Link(
+                icon: Icons.lock_outline,
+                title: l10n.backupTitle,
+                route: Routes.backup,
+              ),
             ListTile(
               leading: const Icon(Icons.table_view_outlined),
               title: Text(l10n.exportCsv),
@@ -116,11 +126,12 @@ class SettingsScreen extends ConsumerWidget {
                 create: ref.read(ledgerProvider).files.exportAllCsv,
               ),
             ),
-            _Link(
-              icon: Icons.upload_file,
-              title: l10n.importCsv,
-              route: Routes.importCsv,
-            ),
+            if (ownData)
+              _Link(
+                icon: Icons.upload_file,
+                title: l10n.importCsv,
+                route: Routes.importCsv,
+              ),
             if (ref.watch(accountServiceProvider) != null)
               _Link(icon: Icons.sync, title: l10n.sync, route: Routes.sync),
             SectionHeader(l10n.settingsLook),
