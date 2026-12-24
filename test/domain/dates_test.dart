@@ -113,16 +113,17 @@ void main() {
         ['2026-01-02', '2026-01-03'],
       );
     });
-    test('finds the next occurrence', () {
+    test('every fourth year on 29 February', () {
       final s = Schedule(
         frequency: Frequency.yearly,
         interval: 4,
         start: d('2024-02-29'),
         until: d('2032-12-31'),
       );
-      expect(s.nextOnOrAfter(d('2020-01-01')), d('2024-02-29'));
-      expect(s.nextOnOrAfter(d('2024-03-01')), d('2028-02-29'));
-      expect(s.nextOnOrAfter(d('2032-03-01')), isNull);
+      final end = d('2090-01-01');
+      expect(s.between(d('2020-01-01'), end).first, d('2024-02-29'));
+      expect(s.between(d('2024-03-01'), end).first, d('2028-02-29'));
+      expect(s.between(d('2032-03-01'), end), isEmpty);
     });
     forAll('a window returns the same dates as filtering from the start', (r) {
       final start = d('2020-01-01').addDays(r.nextInt(800));
@@ -141,10 +142,6 @@ void main() {
         s.between(start, to).where((date) => date >= from).toList(),
       );
       expect(window.toSet(), hasLength(window.length));
-      expect(
-        s.nextOnOrAfter(from),
-        s.between(from, d('2090-01-01')).firstOrNull,
-      );
     });
     test('occurrence IDs depend only on rule and date', () {
       expect(occurrenceId('r', d('2026-01-31')), 'r_2026-01-31');

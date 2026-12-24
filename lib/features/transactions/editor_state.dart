@@ -33,9 +33,6 @@ final class EditorArgs {
   /// Edits one occurrence of a rule that has not been created yet.
   final String? occurrence;
 
-  bool get isPlainNew =>
-      transactionId == null && !isRule && copyOf == null && occurrence == null;
-
   @override
   bool operator ==(Object other) =>
       other is EditorArgs &&

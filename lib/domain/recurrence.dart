@@ -40,12 +40,6 @@ final class Schedule {
     }
   }
 
-  CalendarDate? nextOnOrAfter(CalendarDate from) {
-    // The longest gap is `interval` years; leap days cannot lengthen it.
-    final start = from > this.start ? from : this.start;
-    return between(from, start.addMonths(12 * interval + 1)).firstOrNull;
-  }
-
   /// An index at or slightly before the first occurrence on or after [from],
   /// so an old daily rule does not walk through years of dates.
   int _firstIndexNear(CalendarDate from) {
