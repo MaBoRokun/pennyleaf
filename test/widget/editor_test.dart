@@ -39,6 +39,17 @@ void main() {
     expect(find.text('\u2212₴12.50'), findsWidgets);
   });
 
+  testWidgets('subcategories appear next to their category', (tester) async {
+    await start(tester);
+    await tester.tapTooltip('Add entry');
+    await tester.typeAmount('3');
+    await tester.tapText('Food');
+    expect(find.text('Groceries').hitTestable(), findsOneWidget);
+    await tester.tapText('Groceries');
+    await tester.tapText('Save');
+    expect((await saved(tester)).single.splits.single.categoryId, 'groceries');
+  });
+
   testWidgets('a double tap on Save creates one entry', (tester) async {
     await start(tester);
     await tester.tapTooltip('Add entry');

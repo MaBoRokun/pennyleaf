@@ -5,7 +5,8 @@ import '../../ui/icons.dart';
 import '../../ui/theme.dart';
 
 /// Main categories as chips. Choosing one that has subcategories shows those
-/// below; the main category itself stays a valid choice.
+/// right after it, where the finger already is. The main category itself stays
+/// a valid choice.
 class CategoryGrid extends StatelessWidget {
   const CategoryGrid({
     required this.categories,
@@ -28,46 +29,24 @@ class CategoryGrid extends StatelessWidget {
     ];
     final current = categories[selected];
     final open = current?.parentId ?? current?.id;
-    final children = [
-      for (final c in active)
-        if (open != null && c.parentId == open) c,
-    ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.m),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            spacing: Space.s,
-            runSpacing: Space.xs,
-            children: [
-              for (final c in active)
-                if (c.parentId == null) _chip(context, c, c.id == open),
-            ],
-          ),
-          AnimatedSize(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 160),
-            alignment: Alignment.topLeft,
-            child: children.isEmpty
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      start: Space.m,
-                      top: Space.xs,
-                    ),
-                    child: Wrap(
-                      spacing: Space.s,
-                      runSpacing: Space.xs,
-                      children: [
-                        for (final c in children)
-                          _chip(context, c, c.id == selected),
-                      ],
-                    ),
-                  ),
-          ),
-        ],
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          spacing: Space.s,
+          runSpacing: Space.xs,
+          children: [
+            for (final c in active)
+              if (c.parentId == null) ...[
+                _chip(context, c, c.id == open),
+                if (c.id == open)
+                  for (final child in active)
+                    if (child.parentId == open)
+                      _chip(context, child, child.id == selected),
+              ],
+          ],
+        ),
       ),
     );
   }

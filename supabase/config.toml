@@ -18,6 +18,10 @@ site_url = "io.github.maborokun.pennyleaf://auth"
 additional_redirect_urls = ["io.github.maborokun.pennyleaf://auth"]
 minimum_password_length = 8
 
+# The server tests create many users in a short time.
+[auth.rate_limit]
+sign_in_sign_ups = 300
+
 [auth.email]
 enable_signup = true
 # The tests sign up without reading mail. Decide this again for a real project.
