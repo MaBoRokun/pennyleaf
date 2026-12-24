@@ -1,0 +1,24 @@
+# Local Supabase stack for development and tests. Only the values that differ
+# from the defaults, or that matter for the app, are listed.
+project_id = "pennyleaf"
+
+[api]
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "io.github.maborokun.pennyleaf://auth"
+# Links in emails may only lead back into the app.
+additional_redirect_urls = ["io.github.maborokun.pennyleaf://auth"]
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+# The tests sign up without reading mail. Decide this again for a real project.
+enable_confirmations = false
