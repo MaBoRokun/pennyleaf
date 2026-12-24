@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -172,8 +173,13 @@ final class EditorController extends AsyncNotifier<EditorState> {
   void change(EditorState Function(EditorState) update) {
     final current = state.value;
     if (current == null || current.saving) return;
-    final next = update(current).copyWith(changed: true);
-    state = AsyncData(next);
+    final next = update(current);
+    // Pressing a key that does nothing is not an unsaved change.
+    if (jsonEncode(next.toDraft()) == jsonEncode(current.toDraft())) {
+      state = AsyncData(next);
+      return;
+    }
+    state = AsyncData(next.copyWith(changed: true));
     if (!args.isRule) _keepDraft(next);
   }
 

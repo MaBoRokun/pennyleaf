@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edit => 'Edit';
 
   @override
-  String get close => 'Close';
-
-  @override
   String get retry => 'Try again';
 
   @override

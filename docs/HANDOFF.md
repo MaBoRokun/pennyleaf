@@ -155,14 +155,15 @@ Nothing here was started. You would need:
 
 | Platform | State |
 |---|---|
-| Android | Built, tested and used on emulators only. No physical phone. |
+| Android | Built, tested and used on emulators only, also as a release build. The system PIN prompt, a scheduled reminder and a budget notification were checked there. No physical phone, no fingerprint sensor, nothing newer than Android 14. |
 | iOS | **Unverified.** Never built. Needs a Mac or CI. |
 | Web demo | Built and opened in desktop Chrome from a local server. Not published. |
 | Sync server | The SQL, its tests and the client library ran against PGlite, a Postgres in Node, with a small stand-in for Supabase's web layer. Real Supabase, real email and real sign-in links: **unverified**. |
 | CI, Pages and release workflows | Written, never run. |
 
-Also unverified, because an emulator without a person cannot show it:
+Also unverified:
 
-- The system prompts for fingerprint and files. Tests replace them.
-- That a scheduled reminder really appears. The scheduling call was tested.
+- The system dialogs for opening, saving and sharing files. Tests replace them.
+- That a reminder arrives at its time. Android has it scheduled; nobody waited for
+  it.
 - TalkBack and VoiceOver by ear. Labels, targets and contrast are tested.

@@ -105,8 +105,8 @@ final class DatabaseFiles implements DatabaseOpener {
     return key;
   }
 
-  /// Moves unreadable files aside for a fresh start. They are kept, because a
-  /// later version or a specialist may still recover them.
+  /// Moves unreadable files aside for a fresh start. They are kept together
+  /// with their key, because a specialist may still recover them.
   @override
   Future<void> setAside(DateTime now) async {
     final directory = await _directory();
@@ -114,6 +114,14 @@ final class DatabaseFiles implements DatabaseOpener {
       p.join(directory.path, 'unreadable-${now.millisecondsSinceEpoch}'),
     );
     await target.create();
+    try {
+      if (await keys.read(_keyName) case final key?) {
+        // The fresh start replaces the key under the usual name.
+        await keys.write('${_keyName}_${now.millisecondsSinceEpoch}', key);
+      }
+    } on Exception {
+      // The key is lost anyway. The files are still worth keeping.
+    }
     for (final f in directory.listSync().whereType<File>()) {
       if (p.basename(f.path).contains('.db')) {
         await f.rename(p.join(target.path, p.basename(f.path)));

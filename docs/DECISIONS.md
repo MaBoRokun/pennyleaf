@@ -19,6 +19,16 @@ Resolved and built together on 24 December 2026 with Flutter 3.50.4 and Dart
 Android: AGP 9.3.1, Gradle 9.5.0, compileSdk 37 because the notification plugin
 needs it. `android.builtInKotlin=false` is what the Flutter 3.50 template sets.
 
+## Suggested packages that are not used
+
+- `drift_flutter`: opening the database here has to tell a lost key from a damaged
+  file, so `lib/data/open_database.dart` opens it directly.
+- `csv`: see below.
+- `mocktail`: small fakes were enough.
+- `cupertino_ui`: the adaptive dialogs and switches of `material_ui` cover what
+  the app needs.
+- `http` is an addition, already used by Supabase. The app needs its error type.
+
 ## Encryption with SQLite3 Multiple Ciphers
 
 `sqlite3` 3.x downloads a build with encryption when `pubspec.yaml` asks for

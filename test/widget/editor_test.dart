@@ -240,6 +240,20 @@ void main() {
     expect(find.text('Edit entry'), findsOneWidget);
   });
 
+  testWidgets('a key without effect is not an unsaved change', (tester) async {
+    await start(tester);
+    ok(
+      await tester.ledger.transactions.save(
+        expense('t', -12345, accountId: 'cash', payee: 'Kiosk'),
+      ),
+    );
+    await tester.push('/transaction/t');
+    await tester.typeAmount('9');
+    await tester.tapTooltip('Close');
+    expect(find.text('Discard changes?'), findsNothing);
+    expect(find.text('You have an unsaved entry.'), findsNothing);
+  });
+
   testWidgets('pastes an amount with spaces, comma and sign', (tester) async {
     await start(tester);
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

@@ -107,6 +107,24 @@ void main() {
     expect(directory.listSync().whereType<Directory>(), hasLength(1));
   });
 
+  test('a fresh start keeps the old key with the old files', () async {
+    await saveAccount();
+    final old = keys.values['database_key'];
+    final now = DateTime(2026);
+    await files.setAside(now);
+    await (await files.open('local')).close();
+    expect(keys.values['database_key'], isNot(old));
+    expect(keys.values['database_key_${now.millisecondsSinceEpoch}'], old);
+
+    // With both, the data can still be read.
+    keys.values['database_key'] = old!;
+    final aside = directory.listSync().whereType<Directory>().single;
+    final rescued = DatabaseFiles(keys: keys, directory: () async => aside);
+    final db = await rescued.open('local');
+    expect((await db.select(db.accounts).get()).single.name, 'Secret wallet');
+    await db.close();
+  });
+
   test('a key left from an earlier install is replaced', () async {
     keys.values['database_key'] = 'ab' * 32;
     await (await files.open('local')).close();

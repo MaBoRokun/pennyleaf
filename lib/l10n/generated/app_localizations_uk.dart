@@ -28,9 +28,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get edit => 'Змінити';
 
   @override
-  String get close => 'Закрити';
-
-  @override
   String get retry => 'Спробувати ще раз';
 
   @override
