@@ -12,7 +12,8 @@ What only the owner can do, in order. Steps 3 to 5 are optional.
   35**. The plugins need that NDK. Remove them in Android Studio, SDK Manager, if
   you do not want them.
 - Git had no repository here, so one was created. Commits use the identity
-  `MaBoRokun`, set for this repository only. There is no remote.
+  `MaBoRokun`, set for this repository only. The remote is
+  <https://github.com/MaBoRokun/pennyleaf>.
 
 To use the downloaded Flutter in a PowerShell window:
 
@@ -38,8 +39,8 @@ Or install Flutter yourself: <https://docs.flutter.dev/install>.
 
 ### iPhone
 
-You need a Mac with Xcode and an Apple ID. The project has never been built for
-iOS.
+You need a Mac with Xcode and an Apple ID. CI builds the app for iOS and tests it
+on a simulator, but nobody has run it on an iPhone.
 
 1. `open ios/Runner.xcworkspace`
 2. Select **Runner** on the left, the target **Runner**, then **Signing &
@@ -50,23 +51,15 @@ iOS.
 5. Check by hand: Face ID lock, the picture in the app switcher, a reminder, and
    saving and opening a backup file.
 
-## 2. Put it on GitHub
+## 2. Publish the web demo
 
-1. Create an empty repository named `pennyleaf` at <https://github.com/new>. Do not
-   add a README.
-2. Run:
+The code is on GitHub, and CI runs after every push to `main`. The demo needs one
+setting that only you can turn on; until then the workflow **Web demo** fails.
 
-   ```powershell
-   git remote add origin https://github.com/MaBoRokun/pennyleaf.git
-   git push -u origin main
-   ```
-
-3. Open the **Actions** tab and wait for **CI**. It has never run. It covers what
-   could not be checked here: the iOS build and tests, and the database tests
-   against a real Supabase in Docker.
-4. Settings, Pages, **Source**: choose **GitHub Actions**. Then run the workflow
-   **Web demo** again. The address is `https://maborokun.github.io/pennyleaf/`.
-   Add it to the README after you have opened it once.
+1. In the repository: Settings, Pages, **Source**: choose **GitHub Actions**.
+2. Actions, **Web demo**, open the newest run and choose **Re-run all jobs**.
+3. Open `https://maborokun.github.io/pennyleaf/`. If it works, add the address to
+   the README.
 
 ## 3. Optional: sync
 
@@ -156,10 +149,10 @@ Nothing here was started. You would need:
 | Platform | State |
 |---|---|
 | Android | Built, tested and used on emulators only, also as a release build. The system PIN prompt, a reminder for a recurring entry, a budget notification and the system dialogs for saving, sharing and opening files were checked there. No physical phone, no fingerprint sensor, nothing newer than Android 14. |
-| iOS | **Unverified.** Never built. Needs a Mac or CI. |
+| iOS | CI makes a release build and passes the integration tests on an iPhone simulator. Never run on an iPhone or used by hand: Face ID, reminders, file dialogs and the picture in the app switcher are **unverified**. |
 | Web demo | Built and opened in desktop Chrome from a local server. Not published. |
-| Sync server | The SQL, its tests and the client library ran against PGlite, a Postgres in Node, with a small stand-in for Supabase's web layer. Real Supabase, real email and real sign-in links: **unverified**. |
-| CI, Pages and release workflows | Written, never run. |
+| Sync server | CI starts Supabase in Docker, runs the database tests and syncs two devices through it. A hosted project, real email and real sign-in links: **unverified**. |
+| Workflows | CI runs. **Web demo** waits for step 2. **Release** has never run. |
 
 Also unverified:
 

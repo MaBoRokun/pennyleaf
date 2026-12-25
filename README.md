@@ -92,7 +92,8 @@ The local database is the single source of truth. More in
 
 ## Known limits
 
-- iOS has never been built or run. See [Handoff](docs/HANDOFF.md).
+- iOS is built and tested on a simulator only, never on an iPhone. See
+  [Handoff](docs/HANDOFF.md).
 - No bank connections and no automatic exchange rates, by design.
 - Synced data is not end-to-end encrypted.
 - The web version is a demo with sample data.
