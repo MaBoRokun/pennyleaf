@@ -345,10 +345,10 @@ Future<void> loadFonts({bool segoe = false}) async {
       'C:/Windows/Fonts/seguisb.ttf',
       'C:/Windows/Fonts/segoeuib.ttf',
     ] else ...[
-      'roboto-regular.ttf',
-      'roboto-medium.ttf',
-      'roboto-bold.ttf',
+      'Roboto-Regular.ttf',
+      'Roboto-Medium.ttf',
+      'Roboto-Bold.ttf',
     ],
   ]);
-  await load('MaterialIcons', ['materialicons-regular.otf']);
+  await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
 }
