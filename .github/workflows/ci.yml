@@ -87,8 +87,19 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter build ios --release --no-codesign
+      # Flutter 3.50 can miss the start of the app on a simulator and then waits
+      # forever: https://github.com/flutter/flutter/issues/181771. This applies the
+      # official fix. Remove the step once the Flutter version contains it.
+      - name: Repair the start of tests on a simulator
+        run: |
+          cd "$FLUTTER_ROOT"
+          curl -fsSL -o "$RUNNER_TEMP/fix.patch" https://github.com/flutter/flutter/commit/c3ed85ef987759ee54a6bce275490cde2a238dc1.patch
+          # A cached Flutter may already have it.
+          if ! git apply --reverse --check "$RUNNER_TEMP/fix.patch" 2> /dev/null; then
+            git apply "$RUNNER_TEMP/fix.patch"
+            rm bin/cache/flutter_tools.stamp
+          fi
       - name: Run integration tests on a simulator
-        # Flutter waits forever if the app does not start.
         timeout-minutes: 25
         run: |
           DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
