@@ -27,6 +27,7 @@ Future<void> main(List<String> arguments) async {
   final tests = _run('Unit and widget tests', 'flutter', [
     'test',
     '--coverage',
+    '--reporter=failures-only',
   ]);
   _report(await format);
   _report(await analyze);
@@ -195,8 +196,5 @@ void _report(_Outcome outcome) {
     '${ok ? 'OK    ' : 'FAILED'}   ${outcome.name} (${outcome.time.inSeconds} s)',
   );
   if (ok) return;
-  final lines = outcome.output.trim().split('\n');
-  stdout.writeln(
-    lines.skip(lines.length > 60 ? lines.length - 60 : 0).join('\n'),
-  );
+  stdout.writeln(outcome.output.trim());
 }
