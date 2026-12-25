@@ -52,12 +52,15 @@ on a simulator, but nobody has run it on an iPhone.
 
 ## 2. Publish the web demo
 
-The code is on GitHub, and CI runs after every push to `main`. The demo needs one
-setting that only you can turn on; until then the workflow **Web demo** fails.
+The code is on GitHub, and CI runs after every push to `main`. The demo is not
+published: the workflow **Web demo** is skipped until you turn it on.
 
 1. In the repository: Settings, Pages, **Source**: choose **GitHub Actions**.
-2. Actions, **Web demo**, open the newest run and choose **Re-run all jobs**.
-3. Open `https://maborokun.github.io/pennyleaf/`. If it works, add the address to
+2. Settings, Secrets and variables, Actions, **Variables**, **New repository
+   variable**: name `PUBLISH_DEMO`, value `true`.
+3. The next push to `main` publishes the demo once CI has passed. Without a push:
+   Actions, **CI**, open the newest run and choose **Re-run all jobs**.
+4. Open `https://maborokun.github.io/pennyleaf/`. If it works, add the address to
    the README.
 
 ## 3. Optional: sync
