@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +11,9 @@ import 'package:pennyleaf/data/open_database.dart';
 import 'package:pennyleaf/data/platform/device_platform.dart';
 import 'package:pennyleaf/data/platform/platform.dart';
 import 'package:pennyleaf/data/preferences.dart';
+import 'package:pennyleaf/data/records.dart';
+import 'package:pennyleaf/domain/currency.dart';
+import 'package:pennyleaf/domain/entities.dart' show Account, AccountType;
 
 /// The main journeys on a device, with the real encrypted database, keystore,
 /// preferences, isolates and notifications. Only two system dialogs are
@@ -17,8 +22,13 @@ import 'package:pennyleaf/data/preferences.dart';
 ///
 /// It needs a device without Pennyleaf. Flutter removes the app after the run,
 /// together with its data.
+///
+/// All device tests are in this file, because Flutter builds, installs and
+/// starts the app once per file, and a start on a simulator can hang.
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // Device tests have no time limit by default.
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized().defaultTestTimeout =
+      const Timeout(Duration(minutes: 10));
   final files = _Files();
   final auth = _Auth();
 
@@ -164,6 +174,32 @@ void main() {
     await const DeviceScreenPrivacy().setHidden(hidden: true);
     await const DeviceScreenPrivacy().setHidden(hidden: false);
     expect(await LocalDeviceAuth().canAuthenticate(), isA<bool>());
+  });
+
+  testWidgets('the device stores data encrypted with a key it can reopen', (
+    _,
+  ) async {
+    final files = DatabaseFiles(keys: const SecureKeyStore());
+    for (final run in [1, 2]) {
+      final db = await files.open('encryption_check');
+      if (run == 1) {
+        await RecordStore(db).put(
+          Account(
+            id: 'a',
+            name: 'Secret wallet',
+            type: AccountType.cash,
+            currency: Currency.of('UAH'),
+          ),
+        );
+      }
+      expect(await db.select(db.accounts).get(), hasLength(1));
+      await db.close();
+    }
+    final File file = await files.file('encryption_check');
+    final bytes = String.fromCharCodes(file.readAsBytesSync());
+    expect(bytes, isNot(contains('Secret wallet')));
+    expect(bytes, isNot(contains('SQLite format 3')));
+    await files.delete('encryption_check');
   });
 }
 

@@ -88,6 +88,8 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter build ios --release --no-codesign
       - name: Run integration tests on a simulator
+        # Flutter waits forever if the app does not start.
+        timeout-minutes: 25
         run: |
           DEVICE=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$DEVICE"
