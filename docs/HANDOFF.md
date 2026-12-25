@@ -11,8 +11,7 @@ What only the owner can do, in order. Steps 3 to 5 are optional.
   (`%LOCALAPPDATA%\Android\Sdk`): **NDK 28.2.13676358** and **Android SDK Platform
   35**. The plugins need that NDK. Remove them in Android Studio, SDK Manager, if
   you do not want them.
-- Git had no repository here, so one was created. Commits use the identity
-  `MaBoRokun`, set for this repository only. The remote is
+- Git had no repository here, so one was created. The remote is
   <https://github.com/MaBoRokun/pennyleaf>.
 
 To use the downloaded Flutter in a PowerShell window:
